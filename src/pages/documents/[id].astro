@@ -1,0 +1,94 @@
+---
+import NewTabLink from '../../components/NewTabLink.astro';
+import Base from '../../layouts/Base.astro';
+import { getLibrary, newestFirst } from '../../lib/content.ts';
+import { findPassage, segment } from '../../lib/match.ts';
+import type { Doc } from '../../lib/schema.ts';
+import { href, showText } from '../../lib/site.ts';
+
+export function getStaticPaths() {
+  return [...getLibrary().documents.values()]
+    .filter((doc) => doc.text)
+    .map((doc) => ({ params: { id: doc.id }, props: { doc } }));
+}
+const { doc } = Astro.props as { doc: Doc };
+const library = getLibrary();
+const author = library.people.get(doc.author)!;
+const text = doc.text!;
+
+const quoted = [...library.quotes.values()].filter((quote) => quote.document === doc.id);
+const seen = new Set<string>();
+const parts = segment(
+  text,
+  quoted.map((quote) => ({ id: quote.id, spans: findPassage(text, quote.passage ?? quote.key) ?? [] })),
+).map((part) => {
+  // Each quote's link lands on the first piece of it. Pieces can belong to several quotes.
+  const starts = part.ids.filter((id) => !seen.has(id));
+  starts.forEach((id) => seen.add(id));
+  return { text: showText(part.text), marked: part.ids.length > 0, starts };
+});
+
+// Every story that quotes this document, with the quotes it uses.
+const quotedIds = new Set(quoted.map((quote) => quote.id));
+const stories = newestFirst(library.stories.values())
+  .map((story) => ({
+    story,
+    used: story.groups.flatMap((group) => group.replies.map((reply) => reply.quote)).filter((id) => quotedIds.has(id)),
+  }))
+  .filter(({ used }) => used.length > 0);
+---
+<Base title={doc.title} description={`The full text of ${doc.title} by ${author.name}, ${doc.date}.`}>
+  {stories.length > 0 && (
+    <nav class="back" aria-label="Back to the story">
+      <div class="wrap">
+        {stories.map(({ story, used }) => (
+          <a href={href(`/stories/${story.id}/#r-${used[0]}`)} data-story={story.id} data-quotes={used.join(' ')}>Back to the story<span class="title">: {story.question}</span></a>
+        ))}
+      </div>
+    </nav>
+  )}
+  <article class="wrap">
+    <header>
+      <h1>{doc.title}</h1>
+      <p class="by">{author.name}, {doc.date}</p>
+      {doc.disputed && <p><strong>Disputed authorship:</strong> {doc.disputed}</p>}
+      {doc.note && <p class="quiet">{doc.note}</p>}
+      <p class="links">
+        <NewTabLink href={doc.archiveUrl}>Original source: {doc.archiveName}</NewTabLink>
+        {doc.secondSourceUrl && <NewTabLink href={doc.secondSourceUrl}>Compare with another source</NewTabLink>}
+      </p>
+    </header>
+    <div class="document-text">{parts.map((part) =>
+      part.marked
+        ? <mark id={part.starts[0] && `q-${part.starts[0]}`}>{part.starts.slice(1).map((id) => <span id={`q-${id}`}></span>)}{part.text}</mark>
+        : part.text
+    )}</div>
+  </article>
+</Base>
+
+<script>
+  // Coming from a story? Show only the way back to it, and to the exact quote.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.back a')];
+  const from = links.find((link) => link.dataset.story === new URLSearchParams(location.search).get('story'));
+  if (from) links.forEach((link) => (link.hidden = link !== from));
+  const quote = location.hash.replace(/^#q-/, '');
+  for (const link of links) {
+    if (link.dataset.quotes!.split(' ').includes(quote)) link.hash = `r-${quote}`;
+  }
+</script>
+
+<style>
+  .back { position: sticky; top: 0; z-index: 1; background: var(--cover); }
+  .back .wrap { display: grid; justify-items: start; gap: 0.2rem; padding-block: 0.8rem; }
+  .back a { color: var(--on-cover); font-weight: 650; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .back a[hidden] { display: none; }
+  .back a:focus-visible { outline-color: var(--on-cover); outline-offset: -2px; }
+  .title { font-weight: 400; }
+  article { max-width: 44rem; padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+  header { display: grid; gap: 0.75rem; justify-items: center; text-align: center; padding-bottom: 2rem; border-bottom: 1px solid var(--line); }
+  h1 { font: 700 clamp(2rem, 1.4rem + 2.4vw, 3.125rem)/1.08 var(--serif); letter-spacing: -0.025em; text-wrap: balance; }
+  .by { font-size: 1.125rem; }
+  .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem 1.25rem; }
+  .document-text { margin-top: 2rem; font: 400 1.1875rem/1.7 var(--serif); white-space: pre-line; }
+  mark, mark span { scroll-margin-top: 30vh; }
+</style>

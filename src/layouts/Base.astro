@@ -1,0 +1,64 @@
+---
+import '@fontsource-variable/public-sans';
+import '@fontsource-variable/source-serif-4/opsz.css';
+import '../styles/global.css';
+import { href } from '../lib/site.ts';
+
+interface Props {
+  title?: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const fullTitle = title ? `${title} | Wisdom Reprinted` : 'Wisdom Reprinted';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title ?? 'Wisdom Reprinted'} />
+    <meta property="og:description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <script is:inline>
+      // Runs before the page is drawn, so the saved theme never flashes.
+      document.documentElement.dataset.js = '';
+      try {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="masthead">
+      <div class="wrap">
+        <a class="wordmark" href={href('/')}>Wisdom Reprinted</a>
+        <button class="theme" type="button">Use dark colors</button>
+      </div>
+    </header>
+    <main id="content"><slot /></main>
+    <footer>
+      <div class="wrap">
+        <p>Every quote is checked word for word against its source. This site takes no side, and never claims to know what a speaker would think of today's news.</p>
+      </div>
+    </footer>
+    <script>
+      const root = document.documentElement;
+      const button = document.querySelector<HTMLButtonElement>('.theme')!;
+      const system = matchMedia('(prefers-color-scheme: dark)');
+      const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : system.matches);
+      const label = () => (button.textContent = isDark() ? 'Use light colors' : 'Use dark colors');
+      button.addEventListener('click', () => {
+        root.dataset.theme = isDark() ? 'light' : 'dark';
+        try {
+          localStorage.setItem('theme', root.dataset.theme);
+        } catch {}
+        label();
+      });
+      system.addEventListener('change', label);
+      label();
+    </script>
+  </body>
+</html>

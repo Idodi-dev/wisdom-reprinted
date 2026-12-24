@@ -1,0 +1,5 @@
+name: Modern Voice
+born: 1900
+died: 1960
+bio: Sample biography.
+poll: { source: Sample poll, url: https://example.com/poll, date: "2026", known: 90, positive: 80 }

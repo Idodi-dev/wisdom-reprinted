@@ -1,0 +1,12 @@
+name: Franklin D. Roosevelt
+born: 1882
+died: 1945
+bio: >-
+  The 32nd president, elected four times, who led the country through the Great
+  Depression and most of the Second World War.
+poll:
+  source: YouGov Ratings
+  url: https://yougov.com/en-us/ratings/historical-figures
+  date: Q3 2026
+  known: 94
+  positive: 67

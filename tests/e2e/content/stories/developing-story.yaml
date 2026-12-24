@@ -1,0 +1,21 @@
+topic: AI
+question: Is this the developing sample?
+eventDate: 2026-12-01
+checkedOn: 2026-12-10
+status: developing
+summary: "This sample summary exists only for automated tests and describes nothing real. It has to be between sixty and one hundred and twenty words long, because the same editorial rules that protect the real stories also apply to the samples. That keeps the tests honest, since they exercise the site exactly as it is published. The rest of this sentence simply adds a few more words to reach the minimum."
+background:
+  - { heading: What happened, text: "This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests." }
+sources:
+  - { name: Sample court, url: https://example.com/ruling, kind: official }
+groups:
+  - heading: One sample argument
+    replies:
+      - { quote: first, link: Sample link note. }
+      - { quote: zephyr, link: Sample link note. }
+  - heading: Another argument
+    replies:
+      - { quote: overlap, link: Sample link note. }
+      - { quote: protected, link: Sample link note. }
+updates:
+  - { "on": 2026-12-10, text: Sample update. }

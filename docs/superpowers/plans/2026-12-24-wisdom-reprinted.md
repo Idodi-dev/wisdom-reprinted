@@ -27,7 +27,7 @@
 - Work in a short local folder path. The session's scratch path is so long that Windows programs already fail in it.
 - One branch and pull request per day (`day-1` to `day-4`). Only the owner's approval merges to `main`.
 - Quotes: key sentence and passage match the saved text word for word. Passage up to 330 words. Copyrighted excerpts up to 60 words, with no passage.
-- Stories: summary of 60 to 120 words; 4 to 8 replies as the aim, 2 as the minimum; at least two groups or a stated exception.
+- Stories: summary of 60 to 120 words; background of 150 to 450 words; group headings up to 5 words; 4 to 8 replies as the aim, 2 as the minimum; at least two groups or a stated exception.
 - News: one official document, or two independent news outlets.
 - Wider voices: known by at least 60%, viewed positively by at least 60% of those who know them, died at least 50 years ago.
 - Never state which side a speaker would take today. Group headings name arguments, never parties.
@@ -77,8 +77,8 @@ docs/            morning-draft.md
 **Interfaces:**
 - Produces: `href(path: string, base?: string): string`; npm scripts `dev`, `test`, `check`, `build`, `test:e2e`.
 
-- [ ] **Step 1:** Create a short local folder path with a minimal Astro project, and copy in the spec and this plan. Set `site` to `https://idodi-dev.github.io` and `base` to `/wisdom-reprinted`. If npm reports a TypeScript version conflict with `@astrojs/check`, use the newest version that package accepts.
-- [ ] **Step 2: Write the failing test**
+- [x] **Step 1:** Create a short local folder path with a minimal Astro project, and copy in the spec and this plan. Set `site` to `https://idodi-dev.github.io` and `base` to `/wisdom-reprinted`. If npm reports a TypeScript version conflict with `@astrojs/check`, use the newest version that package accepts.
+- [x] **Step 2: Write the failing test**
 
 ```ts
 test('href adds the base exactly once', () => {
@@ -88,11 +88,11 @@ test('href adds the base exactly once', () => {
 });
 ```
 
-- [ ] **Step 3:** Run `npm test`. Expected: FAIL, `href` not found.
-- [ ] **Step 4:** Implement `href` in `src/lib/site.ts`. `base` defaults to `import.meta.env.BASE_URL`.
-- [ ] **Step 5:** Run `npm test` and `npm run build`. Expected: both pass.
-- [ ] **Step 6:** Add `ci.yml` (on pull requests: `npm ci`, `npm test`, `npm run build`). Add `deploy.yml` from Astro's GitHub Pages guide (`actions/checkout@v7`, `withastro/action@v6`, `actions/deploy-pages@v5`), triggered by `workflow_dispatch` **only** until Task 11.
-- [ ] **Step 7:** Commit to `main`, create the public repository `wisdom-reprinted` with `gh repo create`, push, then branch to `day-1`.
+- [x] **Step 3:** Run `npm test`. Expected: FAIL, `href` not found.
+- [x] **Step 4:** Implement `href` in `src/lib/site.ts`. `base` defaults to `import.meta.env.BASE_URL`.
+- [x] **Step 5:** Run `npm test` and `npm run build`. Expected: both pass.
+- [x] **Step 6:** Add `ci.yml` (on pull requests: `npm ci`, `npm test`, `npm run build`). Add `deploy.yml` from Astro's GitHub Pages guide (`actions/checkout@v7`, `withastro/action@v6`, `actions/deploy-pages@v5`), triggered by `workflow_dispatch` **only** until Task 11.
+- [x] **Step 7:** Commit to `main`, create the public repository `wisdom-reprinted` with `gh repo create`, push, then branch to `day-1`.
 
 ### Task 2: Matching quotes to their sources
 
@@ -105,7 +105,7 @@ test('href adds the base exactly once', () => {
   - `segment(text: string, marks: { id: string; spans: Span[] }[]): { text: string; ids: string[] }[]`
   - `wordCount(s: string): number`
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```ts
 const src = 'The accumulation of all powers,\nlegislative, executive, and judiciary, in the\nsame hands, may justly be pronounced the very definition of tyranny. Don\'t _yield_.';
@@ -137,9 +137,9 @@ test('overlapping marks keep every character once', () => {
 });
 ```
 
-- [ ] **Step 2:** Run `npm test`. Expected: FAIL.
-- [ ] **Step 3:** Implement. Normalize both sides (collapse whitespace, straighten quotes, treat `--` as an em dash, drop `_`) while keeping an array that maps each normalized character to its original offset. Search piece by piece, starting each search after the previous match.
-- [ ] **Step 4:** Run `npm test`. Expected: PASS. Commit.
+- [x] **Step 2:** Run `npm test`. Expected: FAIL.
+- [x] **Step 3:** Implement. Normalize both sides (collapse whitespace, straighten quotes, treat `--` as an em dash, drop `_`) while keeping an array that maps each normalized character to its original offset. Search piece by piece, starting each search after the previous match.
+- [x] **Step 4:** Run `npm test`. Expected: PASS. Commit.
 
 ### Task 3: Content files and editorial rules
 
@@ -168,8 +168,8 @@ interface Library { people; documents; quotes; stories: Map<string, …> }
 interface Problem { level: 'error' | 'warning'; rule: string; file: string; message: string }
 ```
 
-- [ ] **Step 1:** In `fixture.ts`, write `goodLibrary(): Library`: one valid story with two groups and four replies, core and wider speakers, and one copyrighted document.
-- [ ] **Step 2: Write the failing tests.** `validate(goodLibrary(), today)` returns `[]`. Then use `test.each`, with one row per rule that breaks the fixture in that single way and expects that `rule`:
+- [x] **Step 1:** In `fixture.ts`, write `goodLibrary(): Library`: one valid story with two groups and four replies, core and wider speakers, and one copyrighted document.
+- [x] **Step 2: Write the failing tests.** `validate(goodLibrary(), today)` returns `[]`. Then use `test.each`, with one row per rule that breaks the fixture in that single way and expects that `rule`:
 
 | Rule | Level | Broken when |
 |---|---|---|
@@ -193,10 +193,10 @@ interface Problem { level: 'error' | 'warning'; rule: string; file: string; mess
 
 Also assert the exact edges: known 60 with positive 36 passes; known 61 with positive 36 fails.
 
-- [ ] **Step 3:** Run `npm test`. Expected: FAIL.
-- [ ] **Step 4:** Implement. `loadLibrary` throws an error naming the file and field when the YAML doesn't fit the schema.
-- [ ] **Step 5:** `check-content.ts` prints problems grouped by file and exits 1 on any error. Make `npm run build` run `check` first.
-- [ ] **Step 6:** Run `npm test`. Expected: PASS. Change one word of a fixture quote on disk and confirm `npm run check` exits 1. Commit.
+- [x] **Step 3:** Run `npm test`. Expected: FAIL.
+- [x] **Step 4:** Implement. `loadLibrary` throws an error naming the file and field when the YAML doesn't fit the schema.
+- [x] **Step 5:** `check-content.ts` prints problems grouped by file and exits 1 on any error. Make `npm run build` run `check` first.
+- [x] **Step 6:** Run `npm test`. Expected: PASS. Change one word of a fixture quote on disk and confirm `npm run check` exits 1. Commit.
 
 ### Task 4: First story, Executive Power
 
@@ -214,9 +214,9 @@ Also assert the exact edges: known 60 with positive 36 passes; known 61 with pos
 6. Reread the story asking, "Could a reader tell which side we're on?" Fix it if so. Vary which kind of argument comes first from story to story.
 7. Run `npm run check`. List rejected quotes and the reasons in the pull request.
 
-- [ ] **Step 1:** Follow the procedure for the June 29, 2026 Supreme Court ruling on removing FTC commissioners. Use the Court's opinion as the official source.
-- [ ] **Step 2:** Start from Federalist 70 (Hamilton) and Federalist 47 (Madison). Also read Federalist 77, where Hamilton discusses the Senate's part in removing officials, because it may complicate using him as the pro-president voice.
-- [ ] **Step 3:** Run `npm run check`. Expected: no errors. Commit.
+- [x] **Step 1:** Follow the procedure for the June 29, 2026 Supreme Court ruling on removing FTC commissioners. Use the Court's opinion as the official source.
+- [x] **Step 2:** Start from Federalist 70 (Hamilton) and Federalist 47 (Madison). Also read Federalist 77, where Hamilton discusses the Senate's part in removing officials, because it may complicate using him as the pro-president voice.
+- [x] **Step 3:** Run `npm run check`. Expected: no errors. Commit.
 
 ### Task 5: Story and document pages
 
@@ -226,9 +226,9 @@ Also assert the exact edges: known 60 with positive 36 passes; known 61 with pos
 - Consumes: `loadLibrary`, `findPassage`, `segment`, `href`.
 - Produces: `isStale(status, checkedOn: string, now: Date): boolean`; reply anchors `#r-<quoteId>`; document anchors `#q-<quoteId>`; `StoryCard` with prop `story: Story`.
 
-**Look:** use the frontend-design skill within these limits. Source Serif 4 for quotes and Public Sans for the rest, both self-hosted through Fontsource. Light: background `#FFFFFF`, text `#16191D`, accent `#1F5F5B`. Dark: `#14171A`, `#E8EAEC`, `#7CC4BC`. Reading column up to 68 characters wide. The theme follows the device, with a button that remembers a choice.
+**Look:** use the frontend-design skill within these limits. Source Serif 4 for quotes and Public Sans for the rest, both self-hosted through Fontsource. Light: background `#FBF6EC`, text `#2A1F16`, accent `#7A4A20`, cover `#D8BD94`. Dark: `#1C1713`, `#F0E6D6`, `#DEB57D`, `#4A3522`. Reading column up to 68 characters wide. The theme follows the device, with a button that remembers a choice.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```ts
 // unit
@@ -247,10 +247,10 @@ e2e tests in `story.spec.ts`:
   - `stale notice needs no rebuild`: with the browser clock 30 days ahead, a developing test story shows "may be out of date".
   - `full document highlights the quote`: following "Full document" lands on a visible `mark#q-<id>`.
 
-- [ ] **Step 2:** Run `npm test` and `npm run test:e2e`. Expected: FAIL.
-- [ ] **Step 3:** Build `Reply.astro` on native `<details>`/`<summary>`. Button text: `See it in context · N words`, changing to `Close passage` when open. A key sentence that starts in lowercase is shown with a leading `...`. Copyrighted quotes have no `<details>`, and "Full document" goes to `archiveUrl`.
-- [ ] **Step 4:** Build both pages in the spec's order. The stale notice is in the HTML but hidden, and a small inline script reveals it using `isStale`'s 14-day rule. That way it works even if nobody rebuilds the site. The home page lists `StoryCard`s by `eventDate`, newest first.
-- [ ] **Step 5:** Run all tests. Expected: PASS. Commit and open the `day-1` pull request.
+- [x] **Step 2:** Run `npm test` and `npm run test:e2e`. Expected: FAIL.
+- [x] **Step 3:** Build `Reply.astro` on native `<details>`/`<summary>`. Button text: `See it in context · N words`, changing to `Close passage` when open. A key sentence that starts in lowercase is shown with a leading `...`. Copyrighted quotes have no `<details>`, and "Full document" goes to `archiveUrl`.
+- [x] **Step 4:** Build both pages in the spec's order. The stale notice is in the HTML but hidden, and a small inline script reveals it using `isStale`'s 14-day rule. That way it works even if nobody rebuilds the site. The home page lists `StoryCard`s by `eventDate`, newest first.
+- [x] **Step 5:** Run all tests. Expected: PASS. Commit and open the `day-1` pull request.
 - [ ] **Step 6: OWNER** Show the story page on desktop and phone sizes. Ask about look, tone and the length of the notes. Apply changes before writing more stories.
 
 ---

@@ -2,3 +2,25 @@
 export function href(path: string, base: string = import.meta.env.BASE_URL): string {
   return `${base.replace(/\/+$/, '')}/${path.replace(/^\/+/, '')}`;
 }
+
+const DAY = 24 * 60 * 60 * 1000;
+
+/** A developing story nobody has checked for more than 14 days may be out of date. */
+export function isStale(status: string, checkedOn: string, now: Date): boolean {
+  return status === 'developing' && now.getTime() - Date.parse(checkedOn) >= 15 * DAY;
+}
+
+/** '2026-06-29' becomes 'June 29, 2026'. */
+export function formatDate(date: string): string {
+  return new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(date));
+}
+
+/** Plain-text marks from the archives, shown as proper typography. The words never change. */
+export function showText(text: string): string {
+  return text.replaceAll('--', '—').replaceAll('_', '');
+}
+
+/** A key line that starts mid-sentence gets a leading ellipsis. */
+export function showKey(key: string): string {
+  return (/^\p{Ll}/u.test(key) ? '...' : '') + showText(key);
+}

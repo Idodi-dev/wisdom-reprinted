@@ -1,6 +1,6 @@
 # Wisdom Reprinted: design
 
-*Status: approved December 24, 2026.*
+*Status: approved December 24, 2026. Page design revised the same day after feedback on the first story.*
 
 The purpose, goals and news-first approach come from you. The exact numbers, rules, page details and tools are my calls, for you to correct. **(proposed)** marks additions you may not expect, so check those first.
 
@@ -59,42 +59,35 @@ Stories are ordered by event date, newest first. Each has one topic, and the tab
 
 ### Story page
 
-1. Topic, event date, last-checked date, and "Developing" or "Settled".
-2. A headline written as a question.
-3. A factual summary of 60 to 120 words, with its news sources listed.
-4. Replies, grouped under two or more headings that name the argument, such as "The case for a strong executive" and "The danger of concentrated power".
-5. A log of updates and corrections.
+1. A colored cover with the topic, date, headline question and a summary of 60 to 120 words, all centered.
+2. **The story:** 150 to 450 words of plain-language background under short headings, written for someone new to the subject. News sources, status and last-checked date follow.
+3. **The past weighs in:** a change of background color, and one or two sentences saying these people faced a similar question and were not talking about this news.
+4. Replies, grouped under two or more headings of up to 5 words, such as "For more control" and "For more limits". The first two groups sit side by side on wide screens, so neither leads.
+5. A log of updates and corrections, when there are any.
 
 ### Each reply
 
-Closed, which is the default:
+From most to least prominent:
 
-```
-"...may justly be pronounced the very definition of tyranny."
-James Madison · Federalist No. 47 · 1788 · Own words
+1. The year, speaker and document.
+2. The key sentence, in large type.
+3. **Why it matters today:** the question it shares with this story, in medium type.
+4. **What was happening then:** what the speaker was addressing, including anything that complicates the quote, in small type.
+5. A "See it in context" button, which unfolds the full passage (up to about 300 words) in place with the key sentence highlighted. Every passage starts closed, and opening one leaves the others alone.
+6. The proof label (**Own words**, or **Quoting another writer** with the name), a link to the full document, and a link to share the quote.
 
-Then      What he was addressing, in one or two sentences.
-The link  The question it shares with this story.
-
-[ + See it in context · 140 words ]    Full document
-```
-
-- **See it in context** unfolds the full passage (up to about 300 words) in place. The key sentence stays highlighted inside it, so readers see what surrounds it. The same button closes it.
-- Every passage starts closed. Opening one leaves the others alone.
-- It works by keyboard and without JavaScript.
-- **Then** includes anything that complicates the quote.
-- The proof label is **Own words** or **Quoting another**, naming the original author.
+It works by keyboard, and passages open without JavaScript.
 
 ### Other pages
 
-- **Document:** the full letter or paper, with the quoted passage highlighted and a link to the archive. For copyrighted works, "Full document" goes to an authorized copy elsewhere instead.
+- **Document:** the full letter or paper, with the quoted passage highlighted and a link to the archive. It opens in a new tab and keeps a "Back to the story" bar in view, which returns to the same quote. All outside links also open in new tabs. For copyrighted works, "Full document" goes to an authorized copy elsewhere instead.
 - **Person:** short biography, all their quotes and the stories they reply to.
 - **How we choose:** the proof, relevance and neutrality rules below.
 - **Commonly misattributed:** famous quotes that fail the proof rule. **(proposed)**
 
 ### Look
 
-Serif type for quotes, plain sans-serif for everything else, generous spacing and one accent color. No carousels, pop-ups or scroll effects. It must work well on phones, by keyboard, and in light and dark modes.
+A restrained magazine style. Heavy sans-serif type for the present, serif for the past, a cream and light brown palette (warm dark brown in dark mode), and one printing-inspired touch: the site name, years and main past heading look printed twice, slightly out of line. No carousels, pop-ups or scroll effects. It must work well on phones, by keyboard, and in light and dark modes.
 
 ## Editorial rules
 
