@@ -87,7 +87,7 @@ It works by keyboard, and passages open without JavaScript.
 
 ### Look
 
-A restrained magazine style. Heavy sans-serif type for the present, serif for the past, a deep green cover, and one printing-inspired touch: the site name, years and main past heading look printed twice, slightly out of line. No carousels, pop-ups or scroll effects. It must work well on phones, by keyboard, and in light and dark modes.
+A restrained magazine style. Heavy sans-serif type for the present, serif for the past, a cream and light brown palette (warm dark brown in dark mode), and one printing-inspired touch: the site name, years and main past heading look printed twice, slightly out of line. No carousels, pop-ups or scroll effects. It must work well on phones, by keyboard, and in light and dark modes.
 
 ## Editorial rules
 

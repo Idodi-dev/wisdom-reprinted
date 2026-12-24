@@ -226,7 +226,7 @@ Also assert the exact edges: known 60 with positive 36 passes; known 61 with pos
 - Consumes: `loadLibrary`, `findPassage`, `segment`, `href`.
 - Produces: `isStale(status, checkedOn: string, now: Date): boolean`; reply anchors `#r-<quoteId>`; document anchors `#q-<quoteId>`; `StoryCard` with prop `story: Story`.
 
-**Look:** use the frontend-design skill within these limits. Source Serif 4 for quotes and Public Sans for the rest, both self-hosted through Fontsource. Light: background `#FFFFFF`, text `#16191D`, accent `#1F5F5B`. Dark: `#14171A`, `#E8EAEC`, `#7CC4BC`. Reading column up to 68 characters wide. The theme follows the device, with a button that remembers a choice.
+**Look:** use the frontend-design skill within these limits. Source Serif 4 for quotes and Public Sans for the rest, both self-hosted through Fontsource. Light: background `#FBF6EC`, text `#2A1F16`, accent `#7A4A20`, cover `#D8BD94`. Dark: `#1C1713`, `#F0E6D6`, `#DEB57D`, `#4A3522`. Reading column up to 68 characters wide. The theme follows the device, with a button that remembers a choice.
 
 - [x] **Step 1: Write the failing tests**
 

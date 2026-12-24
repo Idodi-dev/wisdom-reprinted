@@ -1,16 +1,17 @@
-/* The present speaks in Public Sans; the past speaks in Source Serif. */
+/* Cream and light brown, like old paper, with modern type.
+   The present speaks in Public Sans; the past speaks in Source Serif. */
 :root {
   color-scheme: light dark;
-  --paper: light-dark(#ffffff, #14171a);
-  --ink: light-dark(#16191d, #e8eaec);
-  --quiet: light-dark(#59616a, #a3abb3);
-  --line: light-dark(#d9dde1, #30363c);
-  --accent: light-dark(#1f5f5b, #7cc4bc);
-  --wash: light-dark(#eef5f4, #1b2526);
-  --mark: light-dark(#cfe5e2, #24504c);
-  --cover: #17413e;
-  --on-cover: #ffffff;
-  --on-cover-quiet: #c3dcd9;
+  --paper: light-dark(#fbf6ec, #1c1713);
+  --ink: light-dark(#2a1f16, #f0e6d6);
+  --quiet: light-dark(#685747, #b9a993);
+  --line: light-dark(#e0d2bb, #3d3229);
+  --accent: light-dark(#7a4a20, #deb57d);
+  --wash: light-dark(#f2e7d4, #272019);
+  --mark: light-dark(#e7cfa4, #5b4426);
+  --cover: light-dark(#d8bd94, #4a3522);
+  --on-cover: light-dark(#2a1c10, #fbf3e4);
+  --on-cover-quiet: light-dark(#563c22, #dcc6a5);
   --sans: 'Public Sans Variable', system-ui, sans-serif;
   --serif: 'Source Serif 4 Variable', Georgia, serif;
   --measure: 68ch;
