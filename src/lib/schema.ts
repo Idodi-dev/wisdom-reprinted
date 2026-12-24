@@ -51,6 +51,8 @@ export const storySchema = z.strictObject({
   checkedOn: text,
   status: z.enum(['developing', 'settled']),
   summary: text,
+  /** Plain-language background, for readers who are new to the subject. */
+  background: z.array(z.strictObject({ heading: text, text })).min(1),
   sources: z.array(z.strictObject({ name: text, url: z.url(), kind: z.enum(['official', 'news']) })).min(1),
   groups: z
     .array(z.strictObject({ heading: text, replies: z.array(z.strictObject({ quote: text, link: text })).min(1) }))

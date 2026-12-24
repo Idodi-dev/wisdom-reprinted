@@ -4,13 +4,42 @@ eventDate: 2026-06-29
 checkedOn: 2026-12-24
 status: settled
 summary: >-
-  On June 29, 2026, the Supreme Court ruled 6-3 that a president can remove members of the
-  Federal Trade Commission at will. President Trump had dismissed commissioner Rebecca
-  Slaughter in March 2025, although the law allowed removal only for "inefficiency, neglect
-  of duty, or malfeasance in office." Chief Justice Roberts wrote that officials who use
-  executive power must answer to the president. In dissent, Justice Sotomayor wrote that
-  Congress may limit the reasons for removing them. The Court said its opinion should not be
-  read to decide the same question for the Federal Reserve.
+  The Supreme Court ruled 6-3 on June 29, 2026 that a president can fire the leaders of the
+  Federal Trade Commission without giving one of the reasons listed in law. The case began
+  when President Trump dismissed commissioner Rebecca Slaughter in March 2025. The decision
+  ends a rule that had protected the heads of independent agencies for about 90 years.
+background:
+  - heading: What is the FTC?
+    text: >-
+      The Federal Trade Commission is the agency that goes after scams, deceptive business
+      practices and companies that unfairly block competition. Congress created it in 1914 and
+      put five commissioners in charge instead of one director. The president nominates them,
+      the Senate confirms them, and each serves a seven-year term. No more than three can
+      belong to the same party. The law also said a president could remove one only for
+      "inefficiency, neglect of duty, or malfeasance in office." Agencies with this kind of
+      protection are often called independent.
+  - heading: How the case began
+    text: >-
+      In 1935, the Supreme Court ruled that President Franklin D. Roosevelt could not fire an
+      FTC commissioner over policy differences. That ruling stood for about 90 years. Then
+      President Trump dismissed Slaughter, a Democratic commissioner, saying her service did
+      not fit his administration's priorities. She sued to get her job back, and a federal
+      judge sided with her, pointing to the 1935 decision. The government took the case to the
+      Supreme Court.
+  - heading: What the justices said
+    text: >-
+      Chief Justice Roberts wrote for the majority. The Constitution gives executive power to
+      the president, he reasoned, so the president must be able to remove the officials who
+      use it. Otherwise, voters could not hold the president responsible for what those
+      officials do. Justice Sotomayor disagreed, joined by Justices Kagan and Jackson. In her
+      view, the Constitution lets Congress limit the reasons for removing commissioners, and
+      the country had long relied on that understanding.
+  - heading: What happens next
+    text: >-
+      The FTC is not the only agency with this kind of protection, so the ruling could
+      reach further. The Court left some questions open, including whether the same rule applies to
+      the Federal Reserve, which sets interest rates. The larger argument is much older. In
+      1789, the very first Congress debated who should be able to remove a government official.
 sources:
   - name: "Supreme Court of the United States: Trump v. Slaughter (PDF)"
     url: https://www.supremecourt.gov/opinions/25pdf/609us2r62_g314.pdf
@@ -22,22 +51,22 @@ sources:
     url: https://news.ballotpedia.org/2026/07/01/u-s-supreme-court-rules-6-3-for-presidential-removal-of-independent-agency-commissioners/
     kind: news
 groups:
-  - heading: The case for one person in charge
+  - heading: For more control
     replies:
+      - quote: hamilton-blame-is-shifted
+        link: >-
+          When a group makes the decision, who takes the blame? The same question comes up
+          when an agency is led by several commissioners instead of one official.
       - quote: madison-chain-of-dependence
         link: >-
           Should voters be able to hold the president responsible for every official who
           carries out the law? Madison describes a single line of responsibility from the
           lowest officer up to the public.
-      - quote: hamilton-blame-is-shifted
-        link: >-
-          When a group makes the decision, who takes the blame? The same question comes up
-          when an agency is led by several commissioners instead of one official.
       - quote: roosevelt-tools-of-management
         link: >-
           Can a president manage the government without authority over all of its parts?
           Roosevelt raised this about the independent agencies of his own day.
-  - heading: The case for some independence
+  - heading: For more limits
     replies:
       - quote: madison-comptroller
         link: >-
@@ -47,7 +76,7 @@ groups:
         link: >-
           Is government steadier when a president needs someone else's agreement to replace
           officials? Hamilton counted that kind of stability as an advantage.
-  - heading: A warning that cuts both ways
+  - heading: A warning to both
     replies:
       - quote: madison-definition-of-tyranny
         link: >-

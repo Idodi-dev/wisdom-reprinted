@@ -59,6 +59,9 @@ describe('errors', () => {
     ['question', 'headline is not a question', (l) => (story(l).question = 'They should decide.')],
     ['summary-length', 'summary is under 60 words', (l) => (story(l).summary = words(59))],
     ['summary-length', 'summary is over 120 words', (l) => (story(l).summary = words(121))],
+    ['background-length', 'background is under 150 words', (l) => (story(l).background = [{ heading: 'H', text: words(149) }])],
+    ['background-length', 'background is over 450 words', (l) => (story(l).background = [{ heading: 'H', text: words(451) }])],
+    ['heading-length', 'group heading is over 5 words', (l) => (story(l).groups[0]!.heading = words(6))],
     ['note-length', 'context note is over 60 words', (l) => (quote(l, 'one').then = words(61))],
     ['note-length', 'link note is over 60 words', (l) => (story(l).groups[0]!.replies[0]!.link = words(61))],
     ['dates', 'impossible date', (l) => (story(l).eventDate = '2026-02-30')],
@@ -90,6 +93,8 @@ describe('exact edges are allowed', () => {
     ['died exactly 50 years ago', (l) => (voice(l).died = 1976)],
     ['60-word summary', (l) => (story(l).summary = words(60))],
     ['120-word summary', (l) => (story(l).summary = words(120))],
+    ['150-word background', (l) => (story(l).background = [{ heading: 'H', text: words(150) }])],
+    ['450-word background', (l) => (story(l).background = [{ heading: 'H', text: words(450) }])],
     ['two news sites instead of an official source', (l) => {
       story(l).sources = [
         { name: 'A', url: 'https://a.example/1', kind: 'news' },

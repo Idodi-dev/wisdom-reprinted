@@ -15,6 +15,7 @@ const ESSENTIAL = new Set([
 const MAX_PASSAGE = 330;
 const MAX_COPYRIGHTED = 60;
 const MAX_NOTE = 60;
+const MAX_HEADING = 5;
 const DAY = 24 * 60 * 60 * 1000;
 
 /** Check the editorial rules. Any error stops the site from being published. */
@@ -103,6 +104,11 @@ function checkStory(story: Story, lib: Library, today: Date, report: Report) {
   if (!story.question.endsWith('?')) report('question', 'The headline must be a question.');
   const length = wordCount(story.summary);
   if (length < 60 || length > 120) report('summary-length', `The summary is ${length} words; it must be 60 to 120.`);
+  const background = story.background.reduce((total, part) => total + wordCount(part.text), 0);
+  if (background < 150 || background > 450) report('background-length', `The background is ${background} words; it must be 150 to 450.`);
+  for (const { heading } of story.groups) {
+    if (wordCount(heading) > MAX_HEADING) report('heading-length', `"${heading}" is over ${MAX_HEADING} words.`);
+  }
   checkDates(story, today, report);
 }
 

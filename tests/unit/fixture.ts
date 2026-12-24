@@ -49,6 +49,7 @@ export function goodLibrary(): Library {
       {
         id: 'story', topic: 'World', question: 'Who should decide?', eventDate: '2026-12-01',
         checkedOn: '2026-12-20', status: 'settled', summary: words(80),
+        background: [{ heading: 'What happened', text: words(100) }, { heading: 'What changes', text: words(100) }],
         sources: [{ name: 'The Court', url: 'https://court.example/opinion', kind: 'official' }],
         groups: [
           { heading: 'One argument', replies: [{ quote: 'one', link: 'A link.' }, { quote: 'two', link: 'A link.' }] },

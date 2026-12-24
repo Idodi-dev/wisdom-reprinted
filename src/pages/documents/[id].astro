@@ -1,4 +1,5 @@
 ---
+import NewTabLink from '../../components/NewTabLink.astro';
 import Base from '../../layouts/Base.astro';
 import { getLibrary, newestFirst } from '../../lib/content.ts';
 import { findPassage, segment } from '../../lib/match.ts';
@@ -27,38 +28,67 @@ const parts = segment(
   return { text: showText(part.text), marked: part.ids.length > 0, starts };
 });
 
+// Every story that quotes this document, with the quotes it uses.
 const quotedIds = new Set(quoted.map((quote) => quote.id));
-const stories = newestFirst(library.stories.values()).filter((story) =>
-  story.groups.some((group) => group.replies.some((reply) => quotedIds.has(reply.quote))),
-);
+const stories = newestFirst(library.stories.values())
+  .map((story) => ({
+    story,
+    used: story.groups.flatMap((group) => group.replies.map((reply) => reply.quote)).filter((id) => quotedIds.has(id)),
+  }))
+  .filter(({ used }) => used.length > 0);
 ---
 <Base title={doc.title} description={`The full text of ${doc.title} by ${author.name}, ${doc.date}.`}>
-  <header>
-    <h1>{doc.title}</h1>
-    <p class="by">{author.name}, {doc.date}</p>
-    {doc.disputed && <p><strong>Disputed authorship:</strong> {doc.disputed}</p>}
-    {doc.note && <p class="quiet">{doc.note}</p>}
-    <p class="links">
-      <a href={doc.archiveUrl}>Source: {doc.archiveName}</a>
-      {doc.secondSourceUrl && <a href={doc.secondSourceUrl}>Compare with another source</a>}
-    </p>
-    {stories.length > 0 && (
-      <p class="quiet">Highlighted passages are quoted in {stories.map((story, i) => <>{i > 0 && ', '}<a href={href(`/stories/${story.id}/`)}>{story.question}</a></>)}</p>
-    )}
-  </header>
-  <div class="document-text">{parts.map((part) =>
-    part.marked
-      ? <mark id={part.starts[0] && `q-${part.starts[0]}`}>{part.starts.slice(1).map((id) => <span id={`q-${id}`}></span>)}{part.text}</mark>
-      : part.text
-  )}</div>
+  {stories.length > 0 && (
+    <nav class="back" aria-label="Back to the story">
+      <div class="wrap">
+        {stories.map(({ story, used }) => (
+          <a href={href(`/stories/${story.id}/#r-${used[0]}`)} data-story={story.id} data-quotes={used.join(' ')}>Back to the story<span class="title">: {story.question}</span></a>
+        ))}
+      </div>
+    </nav>
+  )}
+  <article class="wrap">
+    <header>
+      <h1>{doc.title}</h1>
+      <p class="by">{author.name}, {doc.date}</p>
+      {doc.disputed && <p><strong>Disputed authorship:</strong> {doc.disputed}</p>}
+      {doc.note && <p class="quiet">{doc.note}</p>}
+      <p class="links">
+        <NewTabLink href={doc.archiveUrl}>Original source: {doc.archiveName}</NewTabLink>
+        {doc.secondSourceUrl && <NewTabLink href={doc.secondSourceUrl}>Compare with another source</NewTabLink>}
+      </p>
+    </header>
+    <div class="document-text">{parts.map((part) =>
+      part.marked
+        ? <mark id={part.starts[0] && `q-${part.starts[0]}`}>{part.starts.slice(1).map((id) => <span id={`q-${id}`}></span>)}{part.text}</mark>
+        : part.text
+    )}</div>
+  </article>
 </Base>
 
+<script>
+  // Coming from a story? Show only the way back to it, and to the exact quote.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.back a')];
+  const from = links.find((link) => link.dataset.story === new URLSearchParams(location.search).get('story'));
+  if (from) links.forEach((link) => (link.hidden = link !== from));
+  const quote = location.hash.replace(/^#q-/, '');
+  for (const link of links) {
+    if (link.dataset.quotes!.split(' ').includes(quote)) link.hash = `r-${quote}`;
+  }
+</script>
+
 <style>
-  header, .document-text { max-width: var(--measure); }
-  header { display: grid; gap: 0.75rem; padding-bottom: 2rem; border-bottom: 1px solid var(--line); }
-  h1 { font: 600 clamp(1.875rem, 1.4rem + 2vw, 2.75rem)/1.12 var(--serif); letter-spacing: -0.02em; text-wrap: balance; }
+  .back { position: sticky; top: 0; z-index: 1; background: var(--cover); }
+  .back .wrap { display: grid; justify-items: start; gap: 0.2rem; padding-block: 0.8rem; }
+  .back a { color: var(--on-cover); font-weight: 650; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .back a[hidden] { display: none; }
+  .back a:focus-visible { outline-color: var(--on-cover); outline-offset: -2px; }
+  .title { font-weight: 400; }
+  article { max-width: 44rem; padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+  header { display: grid; gap: 0.75rem; justify-items: center; text-align: center; padding-bottom: 2rem; border-bottom: 1px solid var(--line); }
+  h1 { font: 700 clamp(2rem, 1.4rem + 2.4vw, 3.125rem)/1.08 var(--serif); letter-spacing: -0.025em; text-wrap: balance; }
   .by { font-size: 1.125rem; }
-  .links { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; }
+  .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem 1.25rem; }
   .document-text { margin-top: 2rem; font: 400 1.1875rem/1.7 var(--serif); white-space: pre-line; }
-  mark { scroll-margin-top: 30vh; }
+  mark, mark span { scroll-margin-top: 30vh; }
 </style>

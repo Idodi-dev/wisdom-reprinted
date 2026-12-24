@@ -46,11 +46,48 @@ test('the out-of-date notice needs no rebuild', async ({ page }) => {
   await expect(notice).toBeHidden();
 });
 
-test('the full document highlights the quote', async ({ page }) => {
+test('the full document opens in a new tab, highlighted, with a way back', async ({ page, context }) => {
   await page.goto(story);
-  await page.locator('#r-first').getByRole('link', { name: 'Full document' }).click();
-  await expect(page).toHaveURL(/documents\/sample-paper\/#q-first$/);
-  await expect(page.locator('mark#q-first')).toBeInViewport();
+  const [tab] = await Promise.all([
+    context.waitForEvent('page'),
+    page.locator('#r-zephyr').getByRole('link', { name: 'Read the full document (opens in a new tab)' }).click(),
+  ]);
+  await expect(tab).toHaveURL(/documents\/sample-paper\/\?story=settled-story#q-zephyr$/);
+  await expect(tab.locator('mark#q-zephyr')).toBeInViewport();
+  // The way back stays in reach even when the quote is far down a long document.
+  const back = tab.getByRole('link', { name: /^Back to the story/ });
+  await expect(back).toHaveCount(1);
+  await expect(back).toBeInViewport();
+  await back.click();
+  await expect(tab).toHaveURL(/stories\/settled-story\/#r-zephyr$/);
+  await expect(tab.locator('#r-zephyr')).toBeInViewport();
+  await expect(page).toHaveURL(/stories\/settled-story\/$/);
+});
+
+test('a document opened directly links to every story that quotes it', async ({ page }) => {
+  await page.goto('documents/sample-paper/');
+  await expect(page.getByRole('link', { name: /^Back to the story/ })).toHaveCount(2);
+});
+
+test('every outside link opens in a new tab and says so', async ({ page }) => {
+  for (const path of [story, 'documents/sample-paper/']) {
+    await page.goto(path);
+    const outside = page.locator('main a[href^="https://"]');
+    expect(await outside.count()).toBeGreaterThan(0);
+    for (const link of await outside.all()) {
+      await expect(link).toHaveAttribute('target', '_blank');
+      await expect(link).toHaveAccessibleName(/\(opens in a new tab\)$/);
+    }
+  }
+});
+
+test('the page explains why old quotes answer a new story', async ({ page }) => {
+  await page.goto(story);
+  await expect(page.getByRole('heading', { name: 'The past weighs in' })).toBeVisible();
+  await expect(page.getByText('They were not talking about this news')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'What happened' })).toBeVisible();
+  const reply = page.locator('#r-first');
+  await expect(reply.getByRole('heading')).toHaveText(['James Madison', 'Why it matters today', 'What was happening then']);
 });
 
 test('overlapping quotes are both reachable and no text repeats', async ({ page }) => {
@@ -64,7 +101,7 @@ test('a copyrighted quote has no passage and links to an authorized copy', async
   await page.goto(story);
   const reply = page.locator('#r-protected');
   await expect(reply.locator('details')).toHaveCount(0);
-  await expect(reply.getByRole('link', { name: 'Full document' })).toHaveAttribute('href', 'https://example.com/speech');
+  await expect(reply.getByRole('link', { name: /^Read the full document/ })).toHaveAttribute('href', 'https://example.com/speech');
   await expect(reply.locator('blockquote')).toContainText('...a short protected excerpt');
 });
 

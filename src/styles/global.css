@@ -8,6 +8,9 @@
   --accent: light-dark(#1f5f5b, #7cc4bc);
   --wash: light-dark(#eef5f4, #1b2526);
   --mark: light-dark(#cfe5e2, #24504c);
+  --cover: #17413e;
+  --on-cover: #ffffff;
+  --on-cover-quiet: #c3dcd9;
   --sans: 'Public Sans Variable', system-ui, sans-serif;
   --serif: 'Source Serif 4 Variable', Georgia, serif;
   --measure: 68ch;
@@ -24,7 +27,7 @@ body {
   font: 400 1.0625rem/1.6 var(--sans);
   overflow-wrap: break-word;
 }
-h1, h2, h3, p, ul, blockquote { margin: 0; }
+h1, h2, h3, h4, h5, p, ul, blockquote { margin: 0; }
 a { color: var(--accent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
@@ -34,20 +37,32 @@ mark { background: var(--mark); color: inherit; padding: 0.08em 0; box-decoratio
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 1rem; top: 1rem; background: var(--paper); padding: 0.5rem 1rem; z-index: 1; }
 
-.masthead { border-bottom: 1px solid var(--line); }
-.masthead .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.1rem; }
-.wordmark { font: 600 1.375rem/1.2 var(--serif); letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.masthead .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; padding-block: 1.15rem; }
+/* Type printed twice, slightly out of line, like a second pass through the press. */
+.wordmark { grid-column: 2; font: 700 clamp(1.5rem, 1.2rem + 1.4vw, 2.125rem)/1.1 var(--serif); letter-spacing: -0.02em; color: var(--ink); text-decoration: none; text-shadow: 0.07em 0.06em 0 var(--mark); }
 .wordmark:hover { color: var(--accent); }
 
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-.theme { font-size: 0.9375rem; color: var(--quiet); padding: 0.5rem 0; }
+.theme { justify-self: end; font-size: 0.9375rem; color: var(--quiet); padding: 0.5rem 0; }
 .theme:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.18em; }
 html:not([data-js]) .theme { display: none; }
+@media (max-width: 40rem) {
+  .masthead .wrap { grid-template-columns: 1fr auto; }
+  .wordmark { grid-column: 1; font-size: 1.375rem; white-space: nowrap; }
+}
 
-main { padding-block: clamp(2.25rem, 6vw, 4.5rem) 5rem; }
-footer { border-top: 1px solid var(--line); color: var(--quiet); font-size: 0.9375rem; padding-block: 2rem 3rem; }
-footer p { max-width: var(--measure); }
+footer { color: var(--quiet); font-size: 0.9375rem; padding-block: 2.5rem 3rem; text-align: center; }
+footer p { max-width: 36rem; margin-inline: auto; text-wrap: balance; }
+
+/* The opening of every page: today's question, on a colored cover. */
+.cover { background: var(--cover); color: var(--on-cover); text-align: center; padding-block: clamp(2.75rem, 7vw, 5.5rem); }
+.cover h1 { max-width: 20ch; margin-inline: auto; font-size: clamp(2.125rem, 1.3rem + 3.7vw, 4rem); line-height: 1.06; letter-spacing: -0.032em; font-weight: 800; text-wrap: balance; }
+.cover .lead { max-width: 40rem; margin: 1.6rem auto 0; font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem); line-height: 1.55; text-wrap: pretty; }
+.cover .dateline { justify-content: center; color: var(--on-cover-quiet); margin-bottom: 1.1rem; }
+.cover :focus-visible { outline-color: var(--on-cover); }
 
 .quiet { color: var(--quiet); font-size: 0.9375rem; }
-.dateline { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
-.topic { color: var(--accent); font-weight: 650; }
+.dateline { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.9375rem; }
+.topic { font-weight: 700; }

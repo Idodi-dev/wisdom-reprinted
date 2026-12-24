@@ -27,7 +27,7 @@
 - Work in a short local folder path. The session's scratch path is so long that Windows programs already fail in it.
 - One branch and pull request per day (`day-1` to `day-4`). Only the owner's approval merges to `main`.
 - Quotes: key sentence and passage match the saved text word for word. Passage up to 330 words. Copyrighted excerpts up to 60 words, with no passage.
-- Stories: summary of 60 to 120 words; 4 to 8 replies as the aim, 2 as the minimum; at least two groups or a stated exception.
+- Stories: summary of 60 to 120 words; background of 150 to 450 words; group headings up to 5 words; 4 to 8 replies as the aim, 2 as the minimum; at least two groups or a stated exception.
 - News: one official document, or two independent news outlets.
 - Wider voices: known by at least 60%, viewed positively by at least 60% of those who know them, died at least 50 years ago.
 - Never state which side a speaker would take today. Group headings name arguments, never parties.
