@@ -11,8 +11,9 @@
     "preview": "astro preview",
     "test": "vitest run",
     "typecheck": "astro check",
-    "build": "astro check && astro build",
-    "test:e2e": "playwright test"
+    "build": "npm run check && astro check && astro build",
+    "test:e2e": "playwright test",
+    "check": "node scripts/check-content.ts"
   },
   "dependencies": {
     "@fontsource-variable/public-sans": "^5.3.1",
