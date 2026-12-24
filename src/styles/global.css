@@ -1,0 +1,53 @@
+/* The present speaks in Public Sans; the past speaks in Source Serif. */
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#ffffff, #14171a);
+  --ink: light-dark(#16191d, #e8eaec);
+  --quiet: light-dark(#59616a, #a3abb3);
+  --line: light-dark(#d9dde1, #30363c);
+  --accent: light-dark(#1f5f5b, #7cc4bc);
+  --wash: light-dark(#eef5f4, #1b2526);
+  --mark: light-dark(#cfe5e2, #24504c);
+  --sans: 'Public Sans Variable', system-ui, sans-serif;
+  --serif: 'Source Serif 4 Variable', Georgia, serif;
+  --measure: 68ch;
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--sans);
+  overflow-wrap: break-word;
+}
+h1, h2, h3, p, ul, blockquote { margin: 0; }
+a { color: var(--accent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+mark { background: var(--mark); color: inherit; padding: 0.08em 0; box-decoration-break: clone; }
+
+.wrap { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--paper); padding: 0.5rem 1rem; z-index: 1; }
+
+.masthead { border-bottom: 1px solid var(--line); }
+.masthead .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.1rem; }
+.wordmark { font: 600 1.375rem/1.2 var(--serif); letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+.wordmark:hover { color: var(--accent); }
+
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.theme { font-size: 0.9375rem; color: var(--quiet); padding: 0.5rem 0; }
+.theme:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.18em; }
+html:not([data-js]) .theme { display: none; }
+
+main { padding-block: clamp(2.25rem, 6vw, 4.5rem) 5rem; }
+footer { border-top: 1px solid var(--line); color: var(--quiet); font-size: 0.9375rem; padding-block: 2rem 3rem; }
+footer p { max-width: var(--measure); }
+
+.quiet { color: var(--quiet); font-size: 0.9375rem; }
+.dateline { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.topic { color: var(--accent); font-weight: 650; }

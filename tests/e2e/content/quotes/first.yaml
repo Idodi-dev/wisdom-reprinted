@@ -1,0 +1,6 @@
+person: james-madison
+document: sample-paper
+key: "The key sentence sits in the middle--right here."
+passage: "A first sentence sets the scene. The key sentence sits in the middle--right here. A last sentence follows it."
+then: Sample context for this quote.
+proof: own

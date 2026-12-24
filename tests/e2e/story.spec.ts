@@ -1,0 +1,88 @@
+import { expect, test } from '@playwright/test';
+
+const story = 'stories/settled-story/';
+const passage = '#r-first details.passage';
+
+test('passages start closed', async ({ page }) => {
+  await page.goto(story);
+  await expect(page.locator('details.passage')).toHaveCount(3);
+  await expect(page.locator('details.passage[open]')).toHaveCount(0);
+});
+
+test('a passage opens by keyboard and leaves the others closed', async ({ page }) => {
+  await page.goto(story);
+  await page.locator(`${passage} summary`).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('details.passage[open]')).toHaveCount(1);
+  await expect(page.locator(`${passage} mark`)).toHaveText('The key sentence sits in the middle—right here.');
+  await expect(page.locator(`${passage} summary`)).toHaveText('Close passage', { useInnerText: true });
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('a passage still opens', async ({ page }) => {
+    await page.goto(story);
+    await page.locator(`${passage} summary`).click();
+    await expect(page.locator(`${passage} mark`)).toBeVisible();
+  });
+});
+
+test('a shared link opens its passage', async ({ page }) => {
+  await page.goto(`${story}#r-zephyr`);
+  await expect(page.locator('#r-zephyr details.passage')).toHaveAttribute('open', '');
+  await expect(page.locator('details.passage[open]')).toHaveCount(1);
+  await expect(page.locator('#r-zephyr')).toBeInViewport();
+});
+
+test('the out-of-date notice needs no rebuild', async ({ page }) => {
+  const notice = page.getByText('may be out of date');
+  await page.clock.setFixedTime(new Date('2026-12-20T12:00:00Z'));
+  await page.goto('stories/developing-story/');
+  await expect(notice).toBeHidden();
+  await page.clock.setFixedTime(new Date('2027-01-20T12:00:00Z'));
+  await page.goto('stories/developing-story/');
+  await expect(notice).toBeVisible();
+  await page.goto(story);
+  await expect(notice).toBeHidden();
+});
+
+test('the full document highlights the quote', async ({ page }) => {
+  await page.goto(story);
+  await page.locator('#r-first').getByRole('link', { name: 'Full document' }).click();
+  await expect(page).toHaveURL(/documents\/sample-paper\/#q-first$/);
+  await expect(page.locator('mark#q-first')).toBeInViewport();
+});
+
+test('overlapping quotes are both reachable and no text repeats', async ({ page }) => {
+  await page.goto('documents/sample-paper/#q-overlap');
+  await expect(page.locator('#q-overlap')).toBeInViewport();
+  const text = await page.locator('.document-text').innerText();
+  expect(text.match(/A last sentence follows it\./g)).toHaveLength(1);
+});
+
+test('a copyrighted quote has no passage and links to an authorized copy', async ({ page }) => {
+  await page.goto(story);
+  const reply = page.locator('#r-protected');
+  await expect(reply.locator('details')).toHaveCount(0);
+  await expect(reply.getByRole('link', { name: 'Full document' })).toHaveAttribute('href', 'https://example.com/speech');
+  await expect(reply.locator('blockquote')).toContainText('...a short protected excerpt');
+});
+
+test('the home page lists stories, newest first', async ({ page }) => {
+  await page.goto('');
+  await expect(page.locator('main h2')).toHaveText(['Is this the developing sample?', 'Is this the settled sample?']);
+  await page.getByRole('link', { name: 'Is this the settled sample?' }).click();
+  await expect(page.locator('h1')).toHaveText('Is this the settled sample?');
+});
+
+test('the light and dark choice is remembered', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('');
+  const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  const light = await background();
+  await page.getByRole('button', { name: 'Use dark colors' }).click();
+  expect(await background()).not.toBe(light);
+  await page.reload();
+  expect(await background()).not.toBe(light);
+  await expect(page.getByRole('button', { name: 'Use light colors' })).toBeVisible();
+});

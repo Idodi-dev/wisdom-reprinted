@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getLibrary, newestFirst } from '../../lib/content.ts';
+import { findPassage, segment } from '../../lib/match.ts';
+import type { Doc } from '../../lib/schema.ts';
+import { href, showText } from '../../lib/site.ts';
+
+export function getStaticPaths() {
+  return [...getLibrary().documents.values()]
+    .filter((doc) => doc.text)
+    .map((doc) => ({ params: { id: doc.id }, props: { doc } }));
+}
+const { doc } = Astro.props as { doc: Doc };
+const library = getLibrary();
+const author = library.people.get(doc.author)!;
+const text = doc.text!;
+
+const quoted = [...library.quotes.values()].filter((quote) => quote.document === doc.id);
+const seen = new Set<string>();
+const parts = segment(
+  text,
+  quoted.map((quote) => ({ id: quote.id, spans: findPassage(text, quote.passage ?? quote.key) ?? [] })),
+).map((part) => {
+  // Each quote's link lands on the first piece of it. Pieces can belong to several quotes.
+  const starts = part.ids.filter((id) => !seen.has(id));
+  starts.forEach((id) => seen.add(id));
+  return { text: showText(part.text), marked: part.ids.length > 0, starts };
+});
+
+const quotedIds = new Set(quoted.map((quote) => quote.id));
+const stories = newestFirst(library.stories.values()).filter((story) =>
+  story.groups.some((group) => group.replies.some((reply) => quotedIds.has(reply.quote))),
+);
+---
+<Base title={doc.title} description={`The full text of ${doc.title} by ${author.name}, ${doc.date}.`}>
+  <header>
+    <h1>{doc.title}</h1>
+    <p class="by">{author.name}, {doc.date}</p>
+    {doc.disputed && <p><strong>Disputed authorship:</strong> {doc.disputed}</p>}
+    {doc.note && <p class="quiet">{doc.note}</p>}
+    <p class="links">
+      <a href={doc.archiveUrl}>Source: {doc.archiveName}</a>
+      {doc.secondSourceUrl && <a href={doc.secondSourceUrl}>Compare with another source</a>}
+    </p>
+    {stories.length > 0 && (
+      <p class="quiet">Highlighted passages are quoted in {stories.map((story, i) => <>{i > 0 && ', '}<a href={href(`/stories/${story.id}/`)}>{story.question}</a></>)}</p>
+    )}
+  </header>
+  <div class="document-text">{parts.map((part) =>
+    part.marked
+      ? <mark id={part.starts[0] && `q-${part.starts[0]}`}>{part.starts.slice(1).map((id) => <span id={`q-${id}`}></span>)}{part.text}</mark>
+      : part.text
+  )}</div>
+</Base>
+
+<style>
+  header, .document-text { max-width: var(--measure); }
+  header { display: grid; gap: 0.75rem; padding-bottom: 2rem; border-bottom: 1px solid var(--line); }
+  h1 { font: 600 clamp(1.875rem, 1.4rem + 2vw, 2.75rem)/1.12 var(--serif); letter-spacing: -0.02em; text-wrap: balance; }
+  .by { font-size: 1.125rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; }
+  .document-text { margin-top: 2rem; font: 400 1.1875rem/1.7 var(--serif); white-space: pre-line; }
+  mark { scroll-margin-top: 30vh; }
+</style>

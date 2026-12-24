@@ -1,0 +1,6 @@
+person: modern-voice
+document: sample-speech
+key: "a short protected excerpt"
+then: Sample context for this quote.
+proof: own
+check: { url: https://example.com/speech, by: Sample checker, on: 2026-12-01 }

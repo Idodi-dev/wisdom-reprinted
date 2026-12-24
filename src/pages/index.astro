@@ -1,7 +1,16 @@
 ---
+import StoryCard from '../components/StoryCard.astro';
+import Base from '../layouts/Base.astro';
+import { getLibrary, newestFirst } from '../lib/content.ts';
+
+const stories = newestFirst(getLibrary().stories.values());
 ---
-<!doctype html>
-<html lang="en">
-  <head><meta charset="utf-8" /><title>Wisdom Reprinted</title></head>
-  <body><h1>Wisdom Reprinted</h1></body>
-</html>
+<Base description="Today's news, answered with proven quotes from influential Americans.">
+  <h1>Old words for present questions</h1>
+  <div class="stories">{stories.map((story) => <StoryCard story={story} />)}</div>
+</Base>
+
+<style>
+  h1 { font: 400 clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem)/1.3 var(--serif); color: var(--quiet); }
+  .stories { margin-top: 2.5rem; display: grid; gap: 3.5rem; }
+</style>

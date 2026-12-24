@@ -1,0 +1,27 @@
+---
+import { getLibrary } from '../lib/content.ts';
+import type { Story } from '../lib/schema.ts';
+import { formatDate, href } from '../lib/site.ts';
+
+interface Props {
+  story: Story;
+}
+const { story } = Astro.props;
+const { people, quotes } = getLibrary();
+const replies = story.groups.flatMap((group) => group.replies);
+const speakers = [...new Set(replies.map((reply) => people.get(quotes.get(reply.quote)!.person)!.name))];
+---
+<article>
+  <p class="dateline quiet"><span class="topic">{story.topic}</span><time datetime={story.eventDate}>{formatDate(story.eventDate)}</time></p>
+  <h2><a href={href(`/stories/${story.id}/`)}>{story.question}</a></h2>
+  <p>{story.summary}</p>
+  <p class="voices">{replies.length} replies from {new Intl.ListFormat('en-US').format(speakers)}</p>
+</article>
+
+<style>
+  article { max-width: var(--measure); display: grid; gap: 0.7rem; }
+  h2 { font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.125rem); line-height: 1.2; letter-spacing: -0.02em; font-weight: 700; text-wrap: balance; }
+  h2 a { color: inherit; text-decoration: none; }
+  h2 a:hover { color: var(--accent); }
+  .voices { font-family: var(--serif); font-size: 1.125rem; }
+</style>
