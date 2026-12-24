@@ -1,0 +1,214 @@
+# Wisdom Reprinted: design
+
+*Status: approved December 24, 2026.*
+
+The purpose, goals and news-first approach come from you. The exact numbers, rules, page details and tools are my calls, for you to correct. **(proposed)** marks additions you may not expect, so check those first.
+
+## What it is and why
+
+A website that links past wisdom to present struggles. Each page starts with a verifiable, current news story in politics, geopolitics, economics or social life. Widely respected American voices, with the founders at the center, then "reply" in their own proven words. Readers can go on to the full letter or paper.
+
+It should feel more modern than Goodreads or A-Z Quotes without being flashy.
+
+## Goals
+
+- News stories lead, and are as current as accuracy allows.
+- Each story has a good selection of quotes, some a paragraph or two long.
+- Every quote is proven to belong to its speaker and clears a relevance bar.
+- Every quote has a short note on its original context.
+- Readers can read the full source document, on the site or through a link.
+- The site shows no overall opinion on AI, the president or anything else.
+
+## Not in the first version
+
+Accounts, comments, likes, newsletters, ads, and automatic publishing.
+
+## What would make it a failure
+
+- One fake or misattributed quote.
+- A quote that shares only a keyword with its story.
+- A speaker most readers don't know or would call fringe.
+- A reader being able to tell which side the site is on.
+- Stale stories presented as current.
+
+## Approaches considered
+
+1. **Organized by news story (chosen).** Best fit for linking past and present. Stories age, so they need dates and upkeep.
+2. **Organized by quote.** Ages slowly, but the news becomes a footnote.
+3. **Automatic matching of live news to quotes.** Most current, but nobody checks the facts, fit or balance. Rejected.
+
+## What visitors see
+
+### Home page
+
+```
+WISDOM REPRINTED                          Search   About   Light/Dark
+All · AI · Executive Power · Free Speech · Economy · World · Society
+
+EXECUTIVE POWER · June 29, 2026 · Checked Dec 26
+How much control should a president have over
+independent agencies?
+Two-sentence summary of what happened.
+6 replies: Hamilton, Madison, Jefferson ...
+
+[next story]
+[next story]
+```
+
+Stories are ordered by event date, newest first. Each has one topic, and the tabs filter by it.
+
+### Story page
+
+1. Topic, event date, last-checked date, and "Developing" or "Settled".
+2. A headline written as a question.
+3. A factual summary of 60 to 120 words, with its news sources listed.
+4. Replies, grouped under two or more headings that name the argument, such as "The case for a strong executive" and "The danger of concentrated power".
+5. A log of updates and corrections.
+
+### Each reply
+
+Closed, which is the default:
+
+```
+"...may justly be pronounced the very definition of tyranny."
+James Madison · Federalist No. 47 · 1788 · Own words
+
+Then      What he was addressing, in one or two sentences.
+The link  The question it shares with this story.
+
+[ + See it in context · 140 words ]    Full document
+```
+
+- **See it in context** unfolds the full passage (up to about 300 words) in place. The key sentence stays highlighted inside it, so readers see what surrounds it. The same button closes it.
+- Every passage starts closed. Opening one leaves the others alone.
+- It works by keyboard and without JavaScript.
+- **Then** includes anything that complicates the quote.
+- The proof label is **Own words** or **Quoting another**, naming the original author.
+
+### Other pages
+
+- **Document:** the full letter or paper, with the quoted passage highlighted and a link to the archive. For copyrighted works, "Full document" goes to an authorized copy elsewhere instead.
+- **Person:** short biography, all their quotes and the stories they reply to.
+- **How we choose:** the proof, relevance and neutrality rules below.
+- **Commonly misattributed:** famous quotes that fail the proof rule. **(proposed)**
+
+### Look
+
+Serif type for quotes, plain sans-serif for everything else, generous spacing and one accent color. No carousels, pop-ups or scroll effects. It must work well on phones, by keyboard, and in light and dark modes.
+
+## Editorial rules
+
+### Proof
+
+- Every quote points to a specific dated document, never to another quote site.
+- For public-domain works, the original text is saved in the project. An automatic check confirms each quote appears in it word for word. If the check fails, the site cannot publish.
+- For copyrighted works, a person compares the quote with an authorized copy. The quote's file records the link, who checked it and when, and the site cannot publish without that record.
+- Original spelling is kept. Cuts are shown with [...].
+- Disputed authorship is stated. If it can't be traced, it isn't used.
+
+### Relevance
+
+A quote must pass all three tests:
+
+1. **Same question:** it addresses the issue underneath the story, not just the same word.
+2. **True to context:** the original passage is really about that issue.
+3. **Short bridge:** the link can be explained in two sentences without guessing what the speaker would think today.
+
+Stories aim for 4 to 8 replies. A story with fewer than 2 passing quotes isn't published. Numbers are never padded.
+
+### Neutrality
+
+- Headlines are questions, and summaries contain only sourced facts.
+- Replies pull in at least two directions. If no genuine opposing voice exists, the page says so.
+- The site never claims which side a speaker would take today.
+- Groups are named for arguments, never parties, and their order varies between stories.
+
+### News
+
+- Each factual claim needs an official document (ruling, bill, report) or two independent news outlets.
+- Summaries are written fresh, not copied from articles.
+- A developing story not checked for 14 days shows a "may be out of date" notice. **(proposed)**
+
+## Whose voices
+
+**Essential:** Franklin, Washington, Jefferson, Hamilton, Madison and John Adams. Every story includes at least one of them where a quote passes the relevance test.
+
+**Wider voices**, earlier or later, must pass all of these:
+
+1. **Known:** at least 60% of Americans know who they are.
+2. **Respected:** at least 60% of the people who know them view them positively.
+3. **Relevant:** they had real experience or influence on the topic at hand.
+4. **Settled:** they died at least 50 years ago, which keeps out figures from today's party politics. **(proposed)**
+
+The first two use a published national poll, recorded with its date in the person's file. No poll means not eligible yet. Support is judged by how people see them today, not in their lifetime: Gallup found 63% of Americans viewed King unfavorably in 1966, while 81% told Pew in 2023 that he had a positive impact.
+
+| Person | Know them | Positive, of everyone | Positive, of those who know them |
+|---|---|---|---|
+| Martin Luther King Jr. | 98% | 82% | 84% |
+| Abraham Lincoln | 96% | 77% | 80% |
+| John F. Kennedy | 98% | 75% | 77% |
+| Theodore Roosevelt | 95% | 69% | 73% |
+| Eleanor Roosevelt | 91% | 68% | 75% |
+| Franklin D. Roosevelt | 94% | 67% | 71% |
+| Dwight D. Eisenhower | 94% | 63% | 67% |
+| Frederick Douglass | 87% | 59% | 68% |
+
+Source: YouGov Ratings, Q3 2026, read December 24. The last column is calculated from the other two.
+
+- **Abigail Adams** also qualifies, narrowly. In YouGov's June 2026 poll, 53% viewed her favorably, 8% unfavorably and 39% were unsure.
+- **State founders** (William Penn, Roger Williams, John Winthrop) did not appear in the polls checked, so they are not in the launch set. They can join if a poll supports it.
+
+## Copyright
+
+Older works are in the public domain and can be shown in full. King's speeches are not: his estate holds the copyright and has enforced it, including against CBS and USA Today. Other modern private writing may be protected too.
+
+For protected works, the site shows only a short excerpt (up to about 60 words), has no "See it in context" passage, and links to an authorized copy. Short excerpts with commentary are lower risk, not risk-free. Each modern work's status is checked before use.
+
+## Staying current
+
+**(proposed)** A scheduled Claude task looks for significant stories each morning. When one passes the rules, it drafts the story and replies and opens a pull request on GitHub. The automatic checks run, you read it, and merging publishes it. Nothing goes live without you.
+
+This runs on your Claude plan, so it uses some of your allowance. It can be paused at any time, and stories can also be added by hand.
+
+## How it's made (builder's calls)
+
+- **Astro**, producing a static site. No server or database.
+- **GitHub Pages** hosting, updated on each merge to `main`. The project is public.
+- **Content as files**, in four sets: `stories`, `quotes`, `people` and `documents`. A story lists its quotes, so one quote can serve several stories. The link note belongs to that story-and-quote pair; the context note belongs to the quote.
+- **Pagefind** for search, which runs in the browser.
+- **Checks before publishing:** the key sentence and full passage both match the saved document; every story has valid sources, dates and two reply groups (or a stated exception); every wider voice has poll evidence; all internal links work. Outside links are checked separately and reported, because news sites often block automated visits.
+
+### Source archives, tested December 24
+
+| Archive | Result | Use |
+|---|---|---|
+| Project Gutenberg | Full text retrieved | Saved text |
+| Avalon Project (Yale) | Full text retrieved | Saved text and links |
+| Wikisource | Full text retrieved | Saved text, compared with a second source where possible |
+| Library of Congress guide | Page retrieved | Second source and links |
+| Founders Online | Returned empty pages to automated requests | Links, opened by hand to check |
+
+Only the original historical text is saved, not modern editors' notes. Founders Online is the best source for letters, so letters may need a manual look.
+
+## Launch size
+
+8 stories and about 40 quotes, across at least 5 topics.
+
+## Pace
+
+| Day | Built | Your part |
+|---|---|---|
+| Sat Dec 26 | Project on GitHub, story and document pages, one complete story, quote checker | React to the look and tone |
+| Sun Dec 27 | Four more stories with replies | Read, cut weak quotes, adjust notes |
+| Mon Dec 28 | Last three stories, topic tabs, search, people pages | Read and cut |
+| Tue Dec 29 | Rules and misattributed pages, phone and accessibility checks, launch, morning drafts | Final read and go-ahead |
+
+If time runs short, cut the misattributed page first, then people pages, then the number of stories. Proof checks are never cut.
+
+## Done means
+
+- The site is live at a public address.
+- All 8 stories meet the rules above, and all checks pass.
+- Every public-domain quote opens to its full document with the passage highlighted, and every copyrighted one links to an authorized copy.
+- Every wider voice has recorded poll evidence.
+- You have read and approved every story.
