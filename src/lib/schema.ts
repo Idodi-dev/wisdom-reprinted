@@ -29,6 +29,8 @@ export const documentSchema = z.strictObject({
   archiveUrl: z.url(),
   secondSourceUrl: z.url().optional(),
   disputed: text.optional(),
+  /** How the saved text was prepared, or what kind of record it is. */
+  note: text.optional(),
 });
 
 export const quoteSchema = z.strictObject({
