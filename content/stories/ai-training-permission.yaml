@@ -1,0 +1,92 @@
+topic: AI
+question: Should AI companies need permission to learn from other people's work?
+eventDate: 2026-12-04
+checkedOn: 2026-12-24
+status: developing
+summary: >-
+  A federal appeals court ruled on December 4, 2026 that two news publishers can go on with
+  their lawsuit against OpenAI, the company behind ChatGPT. Raw Story and AlterNet say
+  OpenAI copied their articles to train its AI and removed details such as titles and
+  authors' names. The court did not decide whether OpenAI broke the law. It decided only
+  that the publishers had described a harm serious enough to bring to court.
+background:
+  - heading: How AI learns to write
+    text: >-
+      A program like ChatGPT learns by studying huge amounts of text and picking up
+      patterns in how people write. Much of that text was written by someone, including
+      reporters and authors. AI companies and publishers disagree about whether using it
+      this way requires permission or payment.
+  - heading: What the publishers say
+    text: >-
+      Raw Story and AlterNet say OpenAI downloaded their articles from the web and used
+      software to pull out the main text. They say this made new copies without the
+      title, the author's name or the terms of use. A 1998 law makes it illegal to
+      remove that kind of information in some situations. These are claims, and they
+      have not been proven.
+  - heading: What the court decided
+    text: >-
+      A lower court had thrown out the case, saying the publishers had not shown a real
+      injury. The appeals court disagreed. It compared unauthorized copying to harms
+      that courts have recognized since the country's first copyright law in 1790. One
+      of the three judges dissented. OpenAI had argued that removing the details did not
+      cause the harm, because the articles had already been copied. The majority was not
+      persuaded.
+  - heading: What happens next
+    text: >-
+      The case returns to the lower court, where the publishers can file a revised
+      complaint. Whether training AI on someone's work is fair without permission is a
+      larger question, and this ruling does not answer it.
+  - heading: Our own connection
+    text: >-
+      This site is put together with help from Claude, an AI made by Anthropic.
+      Anthropic is an AI company, so it has a stake in how this question is answered.
+sources:
+  - name: "U.S. Court of Appeals for the Second Circuit: the opinion (PDF)"
+    url: https://storage.courtlistener.com/recap/gov.uscourts.ca2.6b011934-1168-4010-84ce-00a670e37b63/gov.uscourts.ca2.6b011934-1168-4010-84ce-00a670e37b63.61.1.pdf
+    kind: official
+  - name: "National Law Review: report on the ruling"
+    url: https://natlawreview.com/article/openai-training-captured-under-dmca-standing-may-be-based-unauthorized-copying
+    kind: news
+  - name: "Tech Times: report on the ruling"
+    url: https://www.techtimes.com/articles/332291/20261207/appeals-court-revives-raw-story-openai-lawsuit-byline-stripping-text-extraction-may-copying.htm
+    kind: news
+groups:
+  - heading: Let ideas spread
+    replies:
+      - quote: jefferson-taper
+        link: >-
+          If a program learns from an article, does the writer lose anything?
+          Jefferson says an idea can be shared without being used up. A court would
+          also have to ask whether an article is only an idea, or something its
+          author made.
+      - quote: franklin-inventions-freely
+        link: >-
+          Everyone builds on work that came before. Franklin took that as a reason
+          to share his own. In his case the inventor made the choice, while today's
+          argument is about who gets to make it.
+  - heading: Protect the maker
+    replies:
+      - quote: madison-rights-of-authors
+        link: >-
+          Do authors have a right to control how their writing is used? Madison
+          thought protecting them was fair to the author and good for the public
+          too. Today's courts are working out how far that protection reaches.
+      - quote: lincoln-fuel-of-interest
+        link: >-
+          Would people still create as much if others could use their work for free?
+          Lincoln credits a temporary exclusive right with giving inventors a reason
+          to keep going. Writers and artists raise a similar point about AI.
+      - quote: roosevelt-modern-reproduction
+        link: >-
+          What should happen when technology moves faster than copyright law?
+          Roosevelt described that problem in 1905, when new machines were making
+          copies the old laws had not planned for.
+  - heading: Weigh both sides
+    replies:
+      - quote: madison-monopolies
+        link: >-
+          Can the law reward creators without giving them too much control? Madison
+          worried about exclusive rights and still thought they might be worth
+          keeping for writing and inventions. That is the balance people are arguing
+          over now.
+updates: []
