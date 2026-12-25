@@ -27,7 +27,7 @@
 - Work in a short local folder path. The session's scratch path is so long that Windows programs already fail in it.
 - One branch and pull request per day (`day-1` to `day-4`). Only the owner's approval merges to `main`.
 - Quotes: key sentence and passage match the saved text word for word. Passage up to 330 words. Copyrighted excerpts up to 60 words, with no passage.
-- Stories: summary of 60 to 120 words; background of 150 to 450 words; group headings up to 5 words; 4 to 8 replies as the aim, 2 as the minimum; at least two groups or a stated exception.
+- Stories: summary of 60 to 120 words; background of 150 to 450 words; group headings up to 5 words; 4 to 8 replies as the aim, 2 as the minimum; at least two groups, unless the historical record leans one way under the spec's Neutrality rules and `oneSidedNote` says so.
 - News: one official document, or two independent news outlets.
 - Wider voices: known by at least 60%, viewed positively by at least 60% of those who know them, died at least 50 years ago.
 - Never state which side a speaker would take today. Group headings name arguments, never parties.
@@ -211,7 +211,7 @@ Also assert the exact edges: known 60 with positive 36 passes; known 61 with pos
 3. Apply the three relevance tests (same question, true to context, short bridge). Drop any that fails.
 4. Save the document text from Gutenberg, Avalon or Wikisource, one paragraph per line. Save a single letter, paper or chapter, not a whole book.
 5. Write `then` and `link`, including whatever complicates the quote.
-6. Reread the story asking, "Could a reader tell which side we're on?" Fix it if so. Vary which kind of argument comes first from story to story.
+6. Search for the strongest opposing quotes. If the record still leans heavily, let the story lean and say so in `oneSidedNote`. Then reread it asking, "Does any lean come from us rather than the record?" Fix it if so. Vary which kind of argument comes first from story to story.
 7. Run `npm run check`. List rejected quotes and the reasons in the pull request.
 
 - [x] **Step 1:** Follow the procedure for the June 29, 2026 Supreme Court ruling on removing FTC commissioners. Use the Court's opinion as the official source.

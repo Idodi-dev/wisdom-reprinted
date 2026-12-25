@@ -28,7 +28,7 @@ Accounts, comments, likes, newsletters, ads, and automatic publishing.
 - One fake or misattributed quote.
 - A quote that shares only a keyword with its story.
 - A speaker most readers don't know or would call fringe.
-- A reader being able to tell which side the site is on.
+- A story leaning because of what we chose or how we worded it, rather than because of the historical record.
 - Stale stories presented as current.
 
 ## Approaches considered
@@ -112,7 +112,13 @@ Stories aim for 4 to 8 replies. A story with fewer than 2 passing quotes isn't p
 ### Neutrality
 
 - Headlines are questions, and summaries contain only sourced facts.
-- Replies pull in at least two directions. If no genuine opposing voice exists, the page says so.
+- Replies pull in at least two directions when the record is divided.
+- **A story may lean when the historical record does.** *(Added December 24, at the owner's request.)* The lean has to come from the record, never from our own view. All of these must be true **(proposed)**:
+  1. We searched for the other side, and the pull request lists what we found and why any of it was left out.
+  2. At least three quarters of the quotes that pass the relevance tests point the same way.
+  3. They come from at least three speakers, so one person's view doesn't count as precedent.
+- A story that leans says so in its introduction. If a genuine opposing quote exists, the strongest one is still included.
+- The lean is about the lasting question, not about a party, a politician or who is right in today's news. Summaries and background stay factual either way.
 - The site never claims which side a speaker would take today.
 - Groups are named for arguments, never parties, and their order varies between stories.
 
