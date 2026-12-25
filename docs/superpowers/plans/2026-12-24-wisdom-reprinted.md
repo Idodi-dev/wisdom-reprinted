@@ -261,10 +261,10 @@ e2e tests in `story.spec.ts`:
 
 **Files:** Create four files in `content/stories/`, with their quotes, people and documents
 
-- [ ] **Step 1: OWNER** Search current news and offer two candidate stories for each topic: AI, Free Speech, Economy and World. Give each a one-line question and its sources, and mark a pick. The owner chooses.
-- [ ] **Step 2:** Add each story with the procedure in Task 4, one commit per story. For Free Speech or AI, consider Silence Dogood No. 8: `proof: quoting`, original author Thomas Gordon ("Cato"), with the attribution checked against a second source.
-- [ ] **Step 3:** For each wider voice, record poll numbers in the person's file. Starting data is in the spec. For King, link to an authorized copy and complete `check`.
-- [ ] **Step 4:** Run `npm run build`. Expected: no errors, and any warning is explained in the pull request.
+- [x] **Step 1: OWNER** Search current news and offer two candidate stories for each topic: AI, Free Speech, Economy and World. Give each a one-line question and its sources, and mark a pick. The owner chooses.
+- [x] **Step 2:** Add each story with the procedure in Task 4, one commit per story. For Free Speech or AI, consider Silence Dogood No. 8: `proof: quoting`, original author Thomas Gordon ("Cato"), with the attribution checked against a second source.
+- [x] **Step 3:** For each wider voice, record poll numbers in the person's file. Starting data is in the spec. For King, link to an authorized copy and complete `check`.
+- [x] **Step 4:** Run `npm run build`. Expected: no errors, and any warning is explained in the pull request.
 - [ ] **Step 5: OWNER** Read the four stories, cut weak quotes and adjust the notes in the `day-2` pull request.
 
 ---
