@@ -13,6 +13,9 @@ const { story } = Astro.props as { story: Story };
 const { quotes } = getLibrary();
 const replies = story.groups.flatMap((group) => group.replies);
 const voices = new Set(replies.map((reply) => quotes.get(reply.quote)!.person)).size;
+// The first two arguments oppose each other. Any others weigh both sides.
+const sides = story.groups.slice(0, 2);
+const others = story.groups.slice(2);
 const NUMBERS = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'];
 ---
 <Base title={story.question} description={story.summary}>
@@ -48,13 +51,20 @@ const NUMBERS = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eig
         {story.oneSidedNote && <p><strong>{story.oneSidedNote}</strong></p>}
       </div>
       <div class="groups">
-        {story.groups.map((group) => (
-          <section>
-            <h3>{group.heading}</h3>
-            <div class="replies">
-              {group.replies.map((reply) => <Reply quoteId={reply.quote} link={reply.link} storyId={story.id} />)}
-            </div>
-          </section>
+        {[sides, others].filter((groups) => groups.length > 0).map((groups) => (
+          <div class:list={{ sides: groups.length === 2 && groups === sides }}>
+            {groups.map((group, i) => (
+              <>
+                {groups === sides && i === 1 && <p class="divider"><span>vs.</span></p>}
+                <section>
+                  <h3>{group.heading}</h3>
+                  <div class="replies">
+                    {group.replies.map((reply) => <Reply quoteId={reply.quote} link={reply.link} storyId={story.id} />)}
+                  </div>
+                </section>
+              </>
+            ))}
+          </div>
         ))}
       </div>
     </div>
@@ -104,13 +114,18 @@ const NUMBERS = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eig
   .intro p { margin-top: 1.1rem; font-size: 1.125rem; text-wrap: pretty; }
 
   /* The first two arguments face each other, so neither one leads. */
-  .groups { margin-top: clamp(2.75rem, 6vw, 4.5rem); display: grid; gap: 5rem clamp(2.5rem, 6vw, 5rem); }
+  .groups { margin-top: clamp(2.75rem, 6vw, 4.5rem); }
+  .groups, .groups > div { display: grid; gap: clamp(3.5rem, 7vw, 5rem); }
   .groups h3 { background: var(--cover); color: var(--on-cover); border-radius: 0.4rem; padding: 0.7rem 1.1rem; font-size: 1.375rem; line-height: 1.25; letter-spacing: -0.015em; font-weight: 750; text-align: center; }
   .replies { margin-top: 2.25rem; display: grid; gap: 4rem clamp(2.5rem, 6vw, 5rem); align-content: start; }
+  .divider { display: flex; align-items: center; gap: 1rem; color: var(--accent); font: 700 1.625rem/1 var(--serif); }
+  .divider::before, .divider::after { content: ''; flex: 1; border: 1px solid; }
   @media (min-width: 58rem) {
-    .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .groups > section:last-child:nth-child(odd) { grid-column: 1 / -1; }
-    .groups > section:last-child:nth-child(odd) .replies { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    .groups > .sides { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: clamp(1.25rem, 2.5vw, 2.25rem); }
+    .groups > :not(.sides) .replies { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    /* The "vs." sits level with the two headings, and the line runs down from it. */
+    .divider { flex-direction: column; padding-top: 0.7rem; }
+    .divider::before { display: none; }
   }
   .updates h2 { font-size: 1.125rem; margin-bottom: 0.5rem; }
 </style>
