@@ -1,0 +1,95 @@
+topic: Economy
+question: How much debt should we leave the next generation?
+eventDate: 2026-12-23
+checkedOn: 2026-12-24
+status: developing
+summary: >-
+  The federal government owed $40.8 trillion on December 23, 2026, according to the Treasury
+  Department. That is close to the legal borrowing limit of about $41.1 trillion, which
+  Congress would have to raise or suspend for borrowing to continue. The government spent
+  about $2 trillion more than it took in during the last budget year. Interest on the debt
+  cost more than national defense.
+background:
+  - heading: What is the national debt?
+    text: >-
+      When the government spends more than it collects in taxes, it borrows the
+      difference by selling bonds, which are promises to pay the money back with
+      interest. The shortfall in a single year is called the deficit. The debt is what
+      has built up over all the years. Most of it is owed to outside lenders, including
+      investors, banks, other governments and the Federal Reserve. About $7.8 trillion
+      is owed by one part of the government to another, such as Social Security's trust
+      funds.
+  - heading: Where it stands now
+    text: >-
+      In the budget year that ended in September, the government took in about $5.4
+      trillion and spent about $7.4 trillion. Net interest came to roughly $1.05
+      trillion, compared with $965 billion for national defense. The Government
+      Accountability Office, which checks the government's books for Congress, projects
+      that the debt held by the public will grow more than twice as fast as the economy
+      over the next ten years.
+  - heading: Why people disagree
+    text: >-
+      Borrowing can pay for things that last, or help in a war or a recession. It also
+      leaves later taxpayers with the bill and the interest. People who agree that the
+      debt is too high still disagree about whether to cut spending, raise taxes or
+      count on a growing economy.
+  - heading: What happens next
+    text: >-
+      Congress last raised the limit in July 2025, by $5 trillion. Analysts expect the
+      government to reach it in the first half of 2027. The limit does not approve new
+      spending. It controls whether the Treasury can borrow to pay for what Congress has
+      already approved.
+sources:
+  - name: "U.S. Treasury: Debt to the Penny"
+    url: https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/
+    kind: official
+  - name: "U.S. Government Accountability Office: America's Fiscal Future"
+    url: https://www.gao.gov/americas-fiscal-future
+    kind: official
+  - name: "U.S. Congress: the 2025 law that raised the debt limit"
+    url: https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm
+    kind: official
+  - name: "CEO Economy: report on the debt limit"
+    url: https://ceoeconomy.com/article/u-s-debt-nears-41-1-trillion-ceiling-with-just-448-5-billion-of-room-l
+    kind: news
+groups:
+  - heading: Borrowing has its uses
+    replies:
+      - quote: madison-debts-for-the-unborn
+        link: >-
+          Is it fair to share the cost of something that future Americans will also
+          benefit from? Madison thought so, with a limit. The question for any debt
+          is whether what we pass on is worth what it costs.
+      - quote: hamilton-necessity-for-borrowing
+        link: >-
+          What happens if a country needs money in a crisis and nobody will lend it?
+          Hamilton's answer was to be known for paying debts back. That is one
+          reason people worry when the borrowing limit gets close.
+      - quote: roosevelt-citizen-income
+        link: >-
+          Can a country grow its way out of debt? Roosevelt argued that rising
+          incomes would bring in the money to repay it. Whether growth can keep up
+          with the debt is still argued today.
+      - quote: kennedy-neither-good-nor-bad
+        link: >-
+          Is debt always a problem, or does it depend on what the money does?
+          Kennedy said no simple slogan settles it. The debt was shrinking next to
+          the economy when he said so, and now it is growing.
+  - heading: Don't burden the future
+    replies:
+      - quote: jefferson-no-generation
+        link: >-
+          Should people have to pay for choices made before they could vote?
+          Jefferson said each generation should clear its own debts. Bonds sold
+          today can take as long as 30 years to come due.
+      - quote: washington-burden-on-posterity
+        link: >-
+          Washington saw borrowing as something to save for real need, then pay off
+          in peacetime. The hard part is the one he named himself: paying down debt
+          takes taxes, and nobody enjoys those.
+      - quote: eisenhower-grandchildren
+        link: >-
+          What do we owe people who are not old enough to have a say? Eisenhower
+          warned against using up tomorrow's resources for today's comfort. Interest
+          payments are one way that a bill gets passed along.
+updates: []
