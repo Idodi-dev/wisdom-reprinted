@@ -1,0 +1,12 @@
+name: John F. Kennedy
+born: 1917
+died: 1963
+bio: >-
+  The 35th president, who led the country through the Cuban Missile Crisis and set the goal
+  of landing on the moon.
+poll:
+  source: YouGov Ratings
+  url: https://yougov.com/en-us/ratings/historical-figures
+  date: Q3 2026
+  known: 98
+  positive: 75

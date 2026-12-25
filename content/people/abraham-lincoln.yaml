@@ -1,0 +1,12 @@
+name: Abraham Lincoln
+born: 1809
+died: 1865
+bio: >-
+  The 16th president, who led the country through the Civil War and issued the Emancipation
+  Proclamation.
+poll:
+  source: YouGov Ratings
+  url: https://yougov.com/en-us/ratings/historical-figures
+  date: Q3 2026
+  known: 96
+  positive: 77

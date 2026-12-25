@@ -123,3 +123,23 @@ test('the light and dark choice is remembered', async ({ page }) => {
   expect(await background()).not.toBe(light);
   await expect(page.getByRole('button', { name: 'Use light colors' })).toBeVisible();
 });
+
+test('a divider stands between two opposing sides', async ({ page }) => {
+  await page.goto(story);
+  const sides = page.locator('.sides > section');
+  const divider = page.locator('.divider');
+  await expect(divider).toHaveCount(1);
+  await expect(divider).toHaveText('vs.');
+
+  await page.setViewportSize({ width: 1280, height: 900 });
+  let [left, line, right] = await Promise.all([sides.nth(0).boundingBox(), divider.boundingBox(), sides.nth(1).boundingBox()]);
+  expect(line!.x).toBeGreaterThan(left!.x + left!.width);
+  expect(line!.x + line!.width).toBeLessThan(right!.x);
+  expect(line!.height).toBeCloseTo(Math.max(left!.height, right!.height), 0);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  [left, line, right] = await Promise.all([sides.nth(0).boundingBox(), divider.boundingBox(), sides.nth(1).boundingBox()]);
+  expect(line!.y).toBeGreaterThan(left!.y + left!.height);
+  expect(line!.y + line!.height).toBeLessThan(right!.y);
+  expect(line!.width).toBeCloseTo(left!.width, 0);
+});

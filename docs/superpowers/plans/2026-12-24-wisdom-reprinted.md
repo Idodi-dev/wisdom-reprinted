@@ -27,7 +27,7 @@
 - Work in a short local folder path. The session's scratch path is so long that Windows programs already fail in it.
 - One branch and pull request per day (`day-1` to `day-4`). Only the owner's approval merges to `main`.
 - Quotes: key sentence and passage match the saved text word for word. Passage up to 330 words. Copyrighted excerpts up to 60 words, with no passage.
-- Stories: summary of 60 to 120 words; background of 150 to 450 words; group headings up to 5 words; 4 to 8 replies as the aim, 2 as the minimum; at least two groups or a stated exception.
+- Stories: summary of 60 to 120 words; background of 150 to 450 words; group headings up to 5 words; 4 to 8 replies as the aim, 2 as the minimum; at least two groups, unless the historical record leans one way under the spec's Neutrality rules and `oneSidedNote` says so.
 - News: one official document, or two independent news outlets.
 - Wider voices: known by at least 60%, viewed positively by at least 60% of those who know them, died at least 50 years ago.
 - Never state which side a speaker would take today. Group headings name arguments, never parties.
@@ -211,7 +211,7 @@ Also assert the exact edges: known 60 with positive 36 passes; known 61 with pos
 3. Apply the three relevance tests (same question, true to context, short bridge). Drop any that fails.
 4. Save the document text from Gutenberg, Avalon or Wikisource, one paragraph per line. Save a single letter, paper or chapter, not a whole book.
 5. Write `then` and `link`, including whatever complicates the quote.
-6. Reread the story asking, "Could a reader tell which side we're on?" Fix it if so. Vary which kind of argument comes first from story to story.
+6. Search for the strongest opposing quotes. If the record still leans heavily, let the story lean and say so in `oneSidedNote`. Then reread it asking, "Does any lean come from us rather than the record?" Fix it if so. Vary which kind of argument comes first from story to story.
 7. Run `npm run check`. List rejected quotes and the reasons in the pull request.
 
 - [x] **Step 1:** Follow the procedure for the June 29, 2026 Supreme Court ruling on removing FTC commissioners. Use the Court's opinion as the official source.
@@ -261,10 +261,10 @@ e2e tests in `story.spec.ts`:
 
 **Files:** Create four files in `content/stories/`, with their quotes, people and documents
 
-- [ ] **Step 1: OWNER** Search current news and offer two candidate stories for each topic: AI, Free Speech, Economy and World. Give each a one-line question and its sources, and mark a pick. The owner chooses.
-- [ ] **Step 2:** Add each story with the procedure in Task 4, one commit per story. For Free Speech or AI, consider Silence Dogood No. 8: `proof: quoting`, original author Thomas Gordon ("Cato"), with the attribution checked against a second source.
-- [ ] **Step 3:** For each wider voice, record poll numbers in the person's file. Starting data is in the spec. For King, link to an authorized copy and complete `check`.
-- [ ] **Step 4:** Run `npm run build`. Expected: no errors, and any warning is explained in the pull request.
+- [x] **Step 1: OWNER** Search current news and offer two candidate stories for each topic: AI, Free Speech, Economy and World. Give each a one-line question and its sources, and mark a pick. The owner chooses.
+- [x] **Step 2:** Add each story with the procedure in Task 4, one commit per story. For Free Speech or AI, consider Silence Dogood No. 8: `proof: quoting`, original author Thomas Gordon ("Cato"), with the attribution checked against a second source.
+- [x] **Step 3:** For each wider voice, record poll numbers in the person's file. Starting data is in the spec. For King, link to an authorized copy and complete `check`.
+- [x] **Step 4:** Run `npm run build`. Expected: no errors, and any warning is explained in the pull request.
 - [ ] **Step 5: OWNER** Read the four stories, cut weak quotes and adjust the notes in the `day-2` pull request.
 
 ---

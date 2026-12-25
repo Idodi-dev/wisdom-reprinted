@@ -2,7 +2,7 @@
 
 Current news stories, answered with proven quotes from influential Americans.
 
-Each story is framed as a lasting question. Quotes that pull in different directions reply to it, each with its original context and a link to the full document. The site takes no side.
+Each story is framed as a lasting question. Quotes from the past reply to it, each with its original context and a link to the full document. They pull in different directions when the historical record is divided. When it leans one way, the page says so.
 
 *In progress: not launched yet.*
 

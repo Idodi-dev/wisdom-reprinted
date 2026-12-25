@@ -1,0 +1,100 @@
+topic: World
+question: Who decides when America goes to war?
+eventDate: 2026-12-10
+checkedOn: 2026-12-24
+status: developing
+summary: >-
+  The House voted 213-208 on December 10, 2026 to tell President Trump to pull U.S. forces
+  out of the war with Iran unless Congress approves it. Four Republicans voted yes with the
+  Democrats. The war began on February 28 with American and Israeli strikes that Congress
+  had not voted on. The measure would still need the Senate, which rejected a similar one in
+  November.
+background:
+  - heading: What the Constitution says
+    text: >-
+      The Constitution splits this power in two. Congress has the power to declare war,
+      and it controls the money. The president is commander in chief of the armed
+      forces. It does not spell out everything a president may do before Congress acts.
+      Presidents of both parties have sent forces into combat without a declaration of
+      war.
+  - heading: The 1973 law
+    text: >-
+      After Vietnam, Congress passed the War Powers Resolution. It says a president who
+      sends forces into fighting must tell Congress within 48 hours and stop after 60
+      days unless Congress approves. It also says Congress can order forces home with
+      the kind of measure the House just passed, which does not go to the president to
+      sign. Administrations of both parties have argued that this part of the law is
+      unconstitutional.
+  - heading: What each side says
+    text: >-
+      The White House says the president used his authority as commander in chief to
+      protect Americans in the region. Opponents of the House measure say Iran is an
+      urgent threat. Supporters say the Constitution leaves the choice to go to war to
+      Congress, and that members should have to vote on it.
+  - heading: How the war has gone
+    text: >-
+      On May 1, as the 60 days ran out, Trump told Congress that a ceasefire had ended
+      the hostilities. In July, the White House told Congress that strikes had started
+      again. The Pentagon lists 25 American deaths in operations connected to the war,
+      according to a December 10 report.
+sources:
+  - name: "Congressional Record: the House debate and vote, December 10"
+    url: https://www.govinfo.gov/content/pkg/CREC-2026-12-10/html/CREC-2026-12-10-pt1-PgH6842-2.htm
+    kind: official
+  - name: "Stars and Stripes: report on the House vote"
+    url: https://www.stripes.com/theaters/us/2026-12-10/house-passes-war-powers-resolution-23724676.html
+    kind: news
+  - name: "CBS News: report on the November Senate vote"
+    url: https://www.cbsnews.com/news/iran-war-powers-vote-senate-republicans/
+    kind: news
+  - name: "CBC News: report on the May 1 letter to Congress"
+    url: https://www.cbc.ca/news/world/trump-iran-war-ceasefire-war-powers-deadline-congress-9.7184875
+    kind: news
+  - name: "PBS News: report on the strikes that resumed in July"
+    url: https://www.pbs.org/newshour/politics/watch-live-senate-democrats-block-1-trillion-annual-defense-bill-in-protest-over-iran-war
+    kind: news
+  - name: "Fox News: report on the administration's legal argument"
+    url: https://www.foxnews.com/politics/trumps-iran-strikes-get-legal-cover-scholars-say-article-ii-playbook-spans-obama-era-beyond.amp
+    kind: news
+groups:
+  - heading: Congress decides on war
+    replies:
+      - quote: madison-question-of-war
+        link: >-
+          Why not trust one person with this choice? Madison thought war gives a
+          president more power and more glory, so the person who gains from it
+          should not be the one to start it.
+      - quote: hamilton-exclusive-province
+        link: >-
+          Hamilton usually wanted a strong president, yet he gave this choice to
+          Congress in peacetime. He made an exception when another country starts
+          the war. People now disagree about whether an attack is an answer to a
+          threat or the start of a war.
+      - quote: jefferson-dog-of-war
+        link: >-
+          Should the person who would run a war also be the one to start it?
+          Jefferson liked that the Constitution gave the choice to lawmakers, who
+          answer to the people paying for it.
+      - quote: lincoln-no-one-man
+        link: >-
+          If a president can call any attack self-defense, is there still a limit?
+          Lincoln thought that would let a president make war whenever he liked. The
+          argument over what counts as an urgent threat is much the same.
+  - heading: Presidents must act fast
+    replies:
+      - quote: roosevelt-rattlesnake
+        link: >-
+          Should a president have to wait to be hit first? Roosevelt said waiting
+          could be the greater danger. Presidents who order strikes without a vote
+          often give the same reason.
+      - quote: lincoln-public-necessity
+        link: >-
+          What if there is no time to ask? Lincoln acted first and went to Congress
+          afterward. He still expected Congress to have its say, and that is the
+          point in dispute now.
+oneSidedNote: >-
+  The record leans toward Congress on this one. Madison, Jefferson and Hamilton often
+  disagreed, but all three said that starting a war is a choice for Congress. The strongest
+  case we found for a president acting first comes from Franklin D. Roosevelt in 1941.
+  Lincoln appears on both sides.
+updates: []

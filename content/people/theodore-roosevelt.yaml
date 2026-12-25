@@ -1,0 +1,11 @@
+name: Theodore Roosevelt
+born: 1858
+died: 1919
+bio: >-
+  The 26th president, known for breaking up monopolies and protecting public land.
+poll:
+  source: YouGov Ratings
+  url: https://yougov.com/en-us/ratings/historical-figures
+  date: Q3 2026
+  known: 95
+  positive: 69
