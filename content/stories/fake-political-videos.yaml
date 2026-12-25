@@ -1,0 +1,89 @@
+topic: Free Speech
+question: Should fake political videos have to carry a label?
+eventDate: 2026-12-22
+checkedOn: 2026-12-24
+status: developing
+summary: >-
+  A federal judge in Vermont upheld most of a state law on December 22, 2026 that requires a
+  label on some fake political videos, images and recordings made with AI or other digital
+  tools. The law applies in the 90 days before an election. A man who posts AI videos about
+  politicians had sued, saying the law violated his right to free speech. The judge
+  dismissed his case but struck out one sentence of the law.
+background:
+  - heading: What the law requires
+    text: >-
+      Vermont's law was signed in March 2026. It covers realistic fakes that a person
+      knows are deceptive, and that could hurt a candidate's reputation or mislead
+      voters with false information. Those must say that the media was manipulated and
+      shows something that did not happen. On a video, the label has to stay up the
+      whole time. News reports, satire and parody are exempt. Fines can reach $1,000 for
+      a first violation and $15,000 at most.
+  - heading: How the case began
+    text: >-
+      In June, an account called Planet Hank posted an AI video of Representative Becca
+      Balint and Mark Coester, a Republican who might run against her. It showed Coester
+      lifting her into a trash bin. Five days later, the state attorney general's office
+      sent the creator, Hank Poitras, a demand for answers. He sued. In September, the
+      same judge temporarily blocked the state from pursuing him over that video.
+  - heading: What the judge decided
+    text: >-
+      Judge William Sessions said a label is a small burden, because people can still
+      post what they like. He found that protecting elections from deception is a strong
+      reason for the rule. He also said the video may well count as satire, which the
+      law allows. The sentence he removed required the state to warn people that they
+      could be prosecuted.
+  - heading: Where else this matters
+    text: >-
+      Courts have not all agreed. Judges struck down laws on fake election media in
+      California and Hawaii. The Vermont judge said those laws went further than his
+      state's does.
+sources:
+  - name: "U.S. District Court for Vermont: the opinion in Poitras v. Clark (PDF, copy posted by a law firm)"
+    url: https://www.gruensteinlaw.com/docs/poitras-v-clark-d-vt-dec-22-2026.pdf
+    kind: official
+  - name: "VTDigger: report on the September order"
+    url: https://vtdigger.org/2026/09/09/federal-judge-blocks-vermont-ags-probe-of-planet-hank-ai-video/
+    kind: news
+groups:
+  - heading: Falsehood does harm
+    replies:
+      - quote: jefferson-label-the-lies
+        link: >-
+          Would labels help people tell what is real? Jefferson imagined a newspaper
+          sorted by how true each part was, with a section for lies. The difference
+          is that he pictured an editor doing the sorting, not the government.
+      - quote: franklin-liberty-of-abusing
+        link: >-
+          Is there a difference between criticizing a politician's ideas and
+          spreading a false picture of the person? Franklin wanted as much of the
+          first as possible and was ready to give up the second.
+      - quote: roosevelt-absolutely-truthful
+        link: >-
+          How much does truth matter when attacking someone powerful? Roosevelt
+          welcomed harsh criticism, but only if it was accurate. A realistic fake
+          raises that question in a new form.
+  - heading: Let people judge
+    replies:
+      - quote: madison-noxious-branches
+        link: >-
+          Could a rule against bad speech also hold back good speech? Madison
+          thought it was safer to put up with some abuse. People who worry about
+          these laws make a similar point about jokes and satire.
+      - quote: adams-conduct-of-rulers
+        link: >-
+          Voters need to know how their leaders behave. That can be a reason to
+          protect harsh speech about politicians. It can also be a reason to worry
+          when a video shows something they never did.
+      - quote: franklin-truth-and-error
+        link: >-
+          If people hear every side, will the truth win? Franklin was confident it
+          would. Today's question is whether that still works when a fake looks
+          exactly like the real thing.
+  - heading: Some of both
+    replies:
+      - quote: jefferson-press-confined-to-truth
+        link: >-
+          Who should correct a falsehood, the courts or the public? Jefferson
+          trusted voters to do most of it, and he still left room for state laws
+          against false publications. A label rule sits somewhere between the two.
+updates: []
