@@ -10,15 +10,18 @@ const [first, ...rest] = Astro.props.stories;
 ---
 <div class="stories">
   <StoryCard story={first!} lead />
+  <slot />
   {rest.length > 0 && <div class="rest">{rest.map((story, i) => <StoryCard story={story} side={previewSide(story, i)} />)}</div>}
 </div>
 
 <style>
-  .stories { margin-top: clamp(2rem, 5vw, 3.5rem); display: grid; gap: clamp(1.5rem, 3vw, 2.25rem); }
+  .stories { margin-top: clamp(1.5rem, 4vw, 2.75rem); display: grid; gap: clamp(1.5rem, 3vw, 2.25rem); }
   .rest { display: grid; gap: inherit; }
-  @media (min-width: 48rem) {
-    .rest { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    /* A last card with no neighbor lies on its side to fill the row. */
-    .rest > :global(:last-child:nth-child(odd)) { grid-column: 1 / -1; grid-template: auto / 1fr 1fr; }
+  @media (min-width: 44rem) { .rest { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 66rem) { .rest { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .rest > :global(*) { grid-column: span 2; }
+    /* A last row of one or two cards still fills the width. */
+    .rest > :global(:nth-last-child(2):nth-child(3n + 1)), .rest > :global(:nth-last-child(2):nth-child(3n + 1) ~ *) { grid-column: span 3; }
+    .rest > :global(:last-child:nth-child(3n + 1)) { grid-column: 3 / span 2; }
   }
 </style>

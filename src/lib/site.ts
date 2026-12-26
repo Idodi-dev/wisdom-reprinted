@@ -57,3 +57,24 @@ export function previewSide(story: Story, index: number): number {
   const sizes = story.groups.slice(0, 2).map((group) => group.replies.length);
   return story.oneSidedNote ? sizes.indexOf(Math.max(...sizes)) : index % sizes.length;
 }
+
+/** The name people know someone by: "Madison", but "Franklin D. Roosevelt", since two Roosevelts are quoted. */
+export function shortName(name: string): string {
+  return name.endsWith('Roosevelt') ? name : name.split(' ').at(-1)!;
+}
+
+/** ['A', 'B', 'C'] becomes 'A, B and C'. */
+export function listNames(names: string[]): string {
+  return names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+}
+
+/** How long ago something was posted, or its date once that is more than a week. */
+export function ago(posted: string, now: Date): string {
+  const minutes = Math.max(0, Math.floor((now.getTime() - Date.parse(posted)) / 60_000));
+  const say = (count: number, unit: string) => `${count} ${unit}${count === 1 ? '' : 's'} ago`;
+  if (minutes < 1) return 'just now';
+  if (minutes < 60) return say(minutes, 'minute');
+  if (minutes < 24 * 60) return say(Math.floor(minutes / 60), 'hour');
+  if (minutes < 8 * 24 * 60) return say(Math.floor(minutes / (24 * 60)), 'day');
+  return new Date(posted).toLocaleDateString('en-US', { dateStyle: 'long' });
+}

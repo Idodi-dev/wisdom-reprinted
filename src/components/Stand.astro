@@ -1,0 +1,51 @@
+---
+import OpinionBar from './OpinionBar.astro';
+import { storyVoices } from '../lib/content.ts';
+import type { Story } from '../lib/schema.ts';
+import { shortName } from '../lib/site.ts';
+
+interface Props {
+  story: Story;
+  /** The heading's level, to fit the page around it. */
+  level?: 2 | 3;
+}
+const { story, level = 2 } = Astro.props;
+const Heading = `h${level}` as 'h2' | 'h3';
+const sides = story.groups.slice(0, 2).map((group) => group.heading);
+const voices = Object.fromEntries([1, 2, 3].map((side) => [side, [...new Set(storyVoices(story).filter((voice) => voice.side === side).map(({ person }) => shortName(person.name)))]]));
+const id = `stand-${story.id}`;
+---
+<section class="stand needs-js" id={id} data-pulse={story.id} data-voices={JSON.stringify(voices)} aria-labelledby={`${id}-title`} data-pagefind-ignore>
+  <Heading id={`${id}-title`}><slot>Where do you stand?</slot></Heading>
+  <div class="options" role="group" aria-labelledby={`${id}-title`}>
+    {[...sides, 'Both have a point'].map((name, i) => (
+      <button type="button" data-side={i + 1} aria-pressed="false"><span class="name">{name}</span> <b data-share={i + 1}></b></button>
+    ))}
+  </div>
+  <div class="result"><OpinionBar sides={sides} names={false} /></div>
+  <p class="problem" role="alert"></p>
+  <div class="after" role="status"></div>
+</section>
+
+<script>
+  import { startStands } from '../lib/community/stand.ts';
+  startStands();
+</script>
+
+<style>
+  .stand { scroll-margin-top: 4.5rem; }
+  h2, h3 { font-size: 1.375rem; line-height: 1.25; letter-spacing: -0.02em; font-weight: 800; text-wrap: balance; }
+  .options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr)); gap: 0.6rem; margin-top: 0.9rem; }
+  button { --side: var(--side1); display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 3.25rem; padding: 0.55rem 1rem; text-align: left; line-height: 1.3; font-weight: 650; color: var(--ink); background: var(--field); border: 1px solid var(--quiet); border-left: 0.5rem solid var(--side); border-radius: 0.5rem; }
+  button[data-side='2'] { --side: var(--side2); }
+  button[data-side='3'] { --side: var(--side3); }
+  button:hover { background: var(--wash); }
+  button[aria-pressed='true'] { background: color-mix(in oklab, var(--side) 24%, var(--field)); border-color: var(--side); }
+  button[aria-pressed='true'] .name::after { content: ' ✓' / ' (your vote)'; font-weight: 800; }
+  b { font-variant-numeric: tabular-nums; font-weight: 800; }
+  .result { margin-top: 1rem; }
+  .problem { font-weight: 600; }
+  .problem:empty, .after:empty { display: none; }
+  .after { margin-top: 0.4rem; display: grid; gap: 0.5rem; }
+  .after :global(.next) { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.25rem; margin-top: 0.4rem; }
+</style>

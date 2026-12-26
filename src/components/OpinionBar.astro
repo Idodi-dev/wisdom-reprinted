@@ -1,0 +1,32 @@
+---
+/** The bar and its labels. A script fills in what readers say. */
+interface Props {
+  sides: string[];
+  /** Leave the names out when they are already on the buttons. */
+  names?: boolean;
+}
+const { sides, names = true } = Astro.props;
+---
+<div class="track empty" aria-hidden="true"><span data-part="1" hidden></span><span data-part="3" hidden></span><span data-part="2" hidden></span></div>
+{names && (
+  <ul class="ends">
+    {sides.map((side, i) => <li class={`end${i + 1}`}><span class="dot" aria-hidden="true"></span>{side} <b data-share={i + 1}></b></li>)}
+  </ul>
+)}
+<p class="tally quiet"></p>
+
+<style>
+  .track { display: flex; gap: 2px; height: 0.625rem; border-radius: 1rem; overflow: hidden; }
+  .track.empty { background: var(--line); }
+  .track span { flex: 0 1 0; min-width: 4px; transition: flex-grow 0.5s ease; }
+  .track [hidden] { display: none; }
+  [data-part='1'] { background: var(--side1); }
+  [data-part='2'] { background: var(--side2); }
+  [data-part='3'] { background: var(--side3); }
+  .ends { display: flex; justify-content: space-between; gap: 0.25rem 1rem; margin-top: 0.5rem; padding: 0; list-style: none; font-size: 0.875rem; line-height: 1.35; font-weight: 600; }
+  .end2 { text-align: right; }
+  .dot { display: inline-block; width: 0.6rem; height: 0.6rem; margin-right: 0.35rem; border-radius: 50%; background: var(--side1); }
+  .end2 .dot { background: var(--side2); }
+  .tally { font-size: 0.875rem; min-height: 1.6em; margin-top: 0.2rem; }
+  @media (prefers-reduced-motion: reduce) { .track span { transition: none; } }
+</style>

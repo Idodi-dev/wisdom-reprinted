@@ -53,6 +53,9 @@ export const storySchema = z.strictObject({
   checkedOn: text,
   status: z.enum(['developing', 'settled']),
   summary: text,
+  /** The picture itself is public/pictures/<id>.jpg, with a half-size <id>-small.jpg. Only use one that nobody owns.
+   *  Without one, the story gets the drawing of a newspaper. */
+  picture: z.strictObject({ alt: text, caption: text, credit: text, sourceName: text.optional(), sourceUrl: z.url().optional() }).optional(),
   /** Plain-language background, for readers who are new to the subject. */
   background: z.array(z.strictObject({ heading: text, text })).min(1),
   sources: z.array(z.strictObject({ name: text, url: z.url(), kind: z.enum(['official', 'news']) })).min(1),

@@ -2,8 +2,7 @@ node_modules/
 dist/
 .scores.json
 .test-dist/
-.demo-dist/
-.demo-scores.json
+.demo-*
 .astro/
 test-results/
 playwright-report/

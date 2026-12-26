@@ -9,6 +9,12 @@ summary: >-
   OpenAI copied their articles to train its AI and removed details such as titles and
   authors' names. The court did not decide whether OpenAI broke the law. It decided only
   that the publishers had described a harm serious enough to bring to court.
+picture:
+  alt: "Two people stand between long rows of supercomputer cabinets full of cables"
+  caption: "The Sequoia supercomputer at Lawrence Livermore National Laboratory in 2012. AI is trained on large machines like this one."
+  credit: "U.S. Department of Energy, public domain"
+  sourceName: Wikimedia Commons
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:U.S._Department_of_Energy_-_Science_-_477_022_010_(9444538239).jpg"
 background:
   - heading: How AI learns to write
     text: >-

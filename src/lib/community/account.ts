@@ -1,5 +1,6 @@
 import { call, CommunityError, message } from './api.ts';
 import { finishSignIn, hasSession, signIn, signOut } from './session.ts';
+import { forgetSides, sendSides } from './sides.ts';
 import { forgetWaiting, pendingVote, whatWaits } from './waiting.ts';
 
 type State = 'loading' | 'out' | 'join' | 'member' | 'down';
@@ -56,7 +57,10 @@ async function refresh() {
     const [account] = await call<Account[]>('my_account');
     if (!account) return show('join');
     if (account.blocked) complain(message('blocked'));
-    else if (await goBack()) return;
+    else {
+      await sendSides();
+      if (await goBack()) return;
+    }
     find('.name').textContent = account.name;
     show('member');
     if (account.can_review) void offerReview();
@@ -95,6 +99,7 @@ async function leaveForGood(farewell: string) {
   await call('delete_my_account');
   await signOut().catch(() => {});
   forgetWaiting();
+  forgetSides();
   show('out');
   say(farewell);
 }

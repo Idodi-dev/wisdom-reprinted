@@ -257,7 +257,7 @@ describe('reviewing', () => {
     await expect(review(owner, id, 'shrug')).rejects.toThrow('bad_request');
     await review(owner, id, 'remove');
     expect((await queue(owner)).some((item) => item.id === id)).toBe(false);
-    expect(await list(newcomer, 'inbox', 'a-quote')).toEqual([]);
+    expect(await list(newcomer, 'inbox')).toEqual([]);
     expect(await add(newcomer, 'inbox')).toBe('waiting');
     await expect(review(owner, id, 'approve')).rejects.toThrow('bad_request');
   });
