@@ -1,13 +1,14 @@
 ---
 import AccountPage from '../components/community/AccountPage.astro';
+import CommentRulesPage from '../components/community/CommentRulesPage.astro';
 import PrivacyPage from '../components/community/PrivacyPage.astro';
 import { community } from '../lib/community/config.ts';
 
-const PAGES = { account: AccountPage, privacy: PrivacyPage };
+const PAGES = { account: AccountPage, 'comment-rules': CommentRulesPage, privacy: PrivacyPage };
 
 /** Without the community service, none of these pages are built. */
 export function getStaticPaths() {
-  return community ? ['account', 'privacy'].map((page) => ({ params: { community: page } })) : [];
+  return community ? ['account', 'comment-rules', 'privacy'].map((page) => ({ params: { community: page } })) : [];
 }
 const Page = PAGES[Astro.params.community as keyof typeof PAGES];
 ---

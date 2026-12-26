@@ -1,4 +1,5 @@
 ---
+import Comments from './Comments.astro';
 import FitVote from './FitVote.astro';
 import NewTabLink from './NewTabLink.astro';
 import Portrait from './Portrait.astro';
@@ -56,7 +57,7 @@ const fullDocument =
     <NewTabLink href={fullDocument}>Read the full document</NewTabLink>
     <a href={`#r-${quote.id}`}>Link to this quote</a>
   </p>
-  {community && <FitVote storyId={storyId} quoteId={quote.id} />}
+  {community && <><FitVote storyId={storyId} quoteId={quote.id} /><Comments storyId={storyId} quoteId={quote.id} /></>}
 </article>
 
 <style>

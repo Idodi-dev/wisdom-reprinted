@@ -1,0 +1,48 @@
+---
+interface Props {
+  storyId: string;
+  /** Leave out for comments on the story itself. */
+  quoteId?: string;
+}
+const { storyId, quoteId } = Astro.props;
+---
+<details class="comments" id={quoteId ? `comments-${quoteId}` : 'comments'} data-story={storyId} data-quote={quoteId} data-pagefind-ignore>
+  <summary>{quoteId ? 'Comments' : 'Comments on this story'}<span class="count"></span></summary>
+  <div class="inside"></div>
+</details>
+
+<script>
+  import { startComments } from '../lib/community/comments.ts';
+  startComments();
+</script>
+
+<style>
+  .comments { margin-top: 1.1rem; scroll-margin-top: 1.5rem; }
+  :global(html:not([data-js])) .comments { display: none; }
+  summary { display: inline-block; cursor: pointer; list-style: none; padding-block: 0.3rem; color: var(--accent); font-size: 0.9375rem; font-weight: 700; text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { text-decoration-thickness: 2px; }
+  .inside { margin-top: 0.75rem; padding: 1.1rem 1.25rem 1.25rem; background: var(--paper); border-radius: 0.5rem; font-size: 1rem; line-height: 1.55; }
+  /* The rest is added by the script, so these rules have to reach inside. */
+  .comments :global(ol) { margin: 0; padding: 0; list-style: none; }
+  .comments :global(li) { padding-block: 0.9rem; border-bottom: 1px solid var(--line); }
+  .comments :global(li:focus), .comments :global(.note:focus) { outline: none; }
+  .comments :global(li li) { margin-top: 0.9rem; padding: 0.1rem 0 0.1rem 1rem; border: 0; border-left: 3px solid var(--mark); }
+  .comments :global(.who) { display: flex; flex-wrap: wrap; gap: 0 0.75rem; font-size: 0.9375rem; overflow-wrap: anywhere; }
+  .comments :global(time), .comments :global(.gone), .comments :global(.hint) { color: var(--quiet); font-size: 0.9375rem; }
+  .comments :global(.body) { margin-top: 0.2rem; white-space: pre-line; overflow-wrap: anywhere; }
+  .comments :global(.only-you) { margin-top: 0.3rem; font-size: 0.9375rem; font-weight: 600; }
+  .comments :global(.tools) { display: flex; flex-wrap: wrap; gap: 0 1.1rem; margin-top: 0.2rem; }
+  .comments :global(.tools button), .comments :global(.plain) { padding: 0.25rem 0; color: var(--accent); font-size: 0.9375rem; text-decoration: underline; text-underline-offset: 0.18em; }
+  .comments :global(.note), .comments :global(.problem) { margin-top: 0.9rem; padding: 0.6rem 0.9rem; background: var(--mark); border-radius: 0.4rem; font-weight: 600; }
+  .comments :global(.note:empty), .comments :global(.problem:empty) { display: none; }
+  .comments :global(form) { margin-top: 1rem; }
+  .comments :global(label) { font-weight: 700; }
+  .comments :global(textarea) { display: block; width: 100%; min-height: 6rem; margin-top: 0.4rem; padding: 0.6rem 0.8rem; font: inherit; color: var(--ink); background: var(--field); border: 2px solid var(--accent); border-radius: 0.5rem; resize: vertical; }
+  .comments :global(.hint) { margin-top: 0.4rem; }
+  .comments :global(.send) { display: flex; align-items: center; gap: 1.1rem; margin-top: 0.7rem; }
+  .comments :global(.main) { background: var(--accent); color: var(--paper); border-radius: 0.4rem; padding: 0.5rem 1.2rem; font-weight: 600; }
+  .comments :global(.main:hover) { text-decoration: underline; text-underline-offset: 0.18em; }
+  .comments :global(button:disabled) { opacity: 0.6; cursor: default; }
+  .comments :global(.foot > p) { margin-top: 1rem; }
+</style>

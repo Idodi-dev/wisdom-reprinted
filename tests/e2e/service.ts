@@ -1,5 +1,18 @@
 import type { Page } from '@playwright/test';
 
+export interface Comment {
+  id: number;
+  quote: string | null;
+  parent: number | null;
+  name: string | null;
+  body: string | null;
+  status: 'shown' | 'waiting' | 'hidden' | 'removed';
+  mine: boolean;
+}
+/** A comment by another reader, already showing under the first quote. */
+export const comment = (id: number, body: string, extra: Partial<Comment> = {}): Comment =>
+  ({ id, quote: 'first', parent: null, name: 'Ben', body, status: 'shown', mine: false, ...extra });
+
 /** What the stand-in service remembers. Tests can read it and change it at any time. */
 export interface Service {
   /** Other readers' votes: quote id to [fits, total]. */
@@ -9,7 +22,15 @@ export interface Service {
   /** The signed-in person's public name, once they have joined. */
   name?: string;
   taken: string[];
+  comments: Comment[];
+  /** Whether the signed-in person's first comment has been approved. */
+  approved: boolean;
+  /** Comments the owner has cleared, which reports can't hide. */
+  cleared: number[];
   down: boolean;
+  /** Whether the signed-in person owns the site, and what is waiting for them. */
+  canReview: boolean;
+  queue: { id: number; story: string; quote: string | null; name: string; body: string; reason: 'new' | 'reported' }[];
   /** Milliseconds to wait before each answer. */
   delay: number;
   /** Every action asked for, in order. */
@@ -25,7 +46,7 @@ const session = () => ({
 
 /** Answer everything the site would ask of the real service. */
 export async function startService(page: Page, start: Partial<Service> = {}): Promise<Service> {
-  const service: Service = { scores: {}, mine: {}, taken: [], down: false, delay: 0, calls: [], ...start };
+  const service: Service = { scores: {}, mine: {}, taken: [], comments: [], approved: false, cleared: [], canReview: false, queue: [], down: false, delay: 0, calls: [], ...start };
 
   const score = (quote: string) => {
     const [fits, total] = service.scores[quote] ?? [0, 0];
@@ -35,7 +56,7 @@ export async function startService(page: Page, start: Partial<Service> = {}): Pr
   const actions: Record<string, (args: any) => unknown> = {
     quote_scores: () => [...new Set([...Object.keys(service.scores), ...Object.keys(service.mine)])].map((quote) => ({ story: 'any', quote, ...score(quote) })),
     my_votes: () => Object.entries(service.mine).map(([quote, fits]) => ({ quote, fits })),
-    my_account: () => (service.name ? [{ name: service.name, can_review: false, blocked: false }] : []),
+    my_account: () => (service.name ? [{ name: service.name, can_review: service.canReview, blocked: false }] : []),
     join_site: ({ p_name }) => {
       if (service.taken.includes(p_name)) throw new Error('name_taken');
       service.name = p_name;
@@ -45,6 +66,30 @@ export async function startService(page: Page, start: Partial<Service> = {}): Pr
       if (p_fits === null) delete service.mine[p_quote];
       else service.mine[p_quote] = p_fits;
       return [score(p_quote)];
+    },
+    comment_counts: () => [...new Set(service.comments.map((item) => item.quote))].map((quote) => ({ quote, total: service.comments.filter((item) => item.quote === quote && item.status === 'shown').length })),
+    list_comments: ({ p_quote = null }) => service.comments.filter((item) => item.quote === p_quote)
+      .sort((a, b) => (a.parent ?? a.id) - (b.parent ?? b.id) || a.id - b.id)
+      .map(({ quote, ...item }) => ({ ...item, posted: '2026-12-20T15:00:00Z' })),
+    add_comment: ({ p_quote, p_parent, p_body }) => {
+      if (!service.name) throw new Error('not_member');
+      const status = service.approved ? 'shown' : 'waiting';
+      service.comments.push({ id: 100 + service.comments.length, quote: p_quote, parent: p_parent, name: service.name, body: p_body, status, mine: true });
+      return status;
+    },
+    remove_my_comment: ({ p_id }) => { service.comments = service.comments.filter((item) => item.id !== p_id); },
+    report_comment: ({ p_id }) => {
+      if (service.cleared.includes(p_id)) return 'kept';
+      service.comments = service.comments.filter((item) => item.id !== p_id);
+      return 'hidden';
+    },
+    review_queue: () => {
+      if (!service.canReview) throw new Error('not_reviewer');
+      return service.queue.map((item) => ({ ...item, posted: '2026-12-20T15:00:00Z' }));
+    },
+    review_comment: ({ p_id, p_decision }) => {
+      const { name } = service.queue.find((item) => item.id === p_id)!;
+      service.queue = service.queue.filter((item) => item.id !== p_id && !(p_decision === 'block' && item.name === name));
     },
     delete_my_account: () => { delete service.name; service.mine = {}; },
   };
@@ -71,7 +116,7 @@ export async function startService(page: Page, start: Partial<Service> = {}): Pr
     const args = request.postDataJSON();
     const signedIn = request.headers()['authorization'] === 'Bearer test-token';
     service.calls.push({ name, args, signedIn });
-    if (!signedIn && name !== 'quote_scores') return reply(401, { code: '42501', message: `permission denied for function ${name}` });
+    if (!signedIn && !['quote_scores', 'comment_counts', 'list_comments'].includes(name)) return reply(401, { code: '42501', message: `permission denied for function ${name}` });
     try {
       return await reply(200, actions[name]!(args) ?? null);
     } catch (error) {

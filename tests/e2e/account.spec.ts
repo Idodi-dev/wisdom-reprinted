@@ -105,7 +105,7 @@ test('deleting an account takes a second press, then says what is gone', async (
   expect(service.name).toBe('Anna');
   await page.getByRole('button', { name: 'Delete my account' }).click();
   await page.getByRole('button', { name: 'Yes, delete it' }).click();
-  await expect(page.getByText('Your account and votes are deleted.')).toBeVisible();
+  await expect(page.getByText('Your account, votes and comments are deleted.')).toBeVisible();
   expect(service.name).toBeUndefined();
   await expect(google(page)).toBeVisible();
 });

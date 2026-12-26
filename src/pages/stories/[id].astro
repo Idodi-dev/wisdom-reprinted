@@ -1,7 +1,9 @@
 ---
+import Comments from '../../components/Comments.astro';
 import NewTabLink from '../../components/NewTabLink.astro';
 import Reply from '../../components/Reply.astro';
 import Base from '../../layouts/Base.astro';
+import { community } from '../../lib/community/config.ts';
 import { getLibrary, getScores } from '../../lib/content.ts';
 import { orderReplies } from '../../lib/ranking.ts';
 import type { Story } from '../../lib/schema.ts';
@@ -85,6 +87,8 @@ const NUMBERS = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eig
     </section>
   )}
 
+  {community && <div class="talk wrap"><Comments storyId={story.id} /></div>}
+
   <section class="more wrap" aria-labelledby="more" data-pagefind-ignore>
     <h2 id="more">More stories</h2>
     <ul>
@@ -107,9 +111,11 @@ const NUMBERS = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eig
 
   function openLinkedPassage() {
     // Shared links point at the reply. Search results point at the speaker's name inside it.
-    const reply = document.getElementById(decodeURIComponent(location.hash.slice(1)))?.closest('.reply');
-    if (!reply) return;
-    const passage = reply.querySelector('details');
+    const linked = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const reply = linked?.closest('.reply');
+    // A link to the comments leads to them, not to the passage above.
+    if (!reply || linked!.closest('.comments')) return;
+    const passage = reply.querySelector<HTMLDetailsElement>('details.passage');
     if (passage) passage.open = true;
     reply.scrollIntoView();
   }
@@ -158,6 +164,8 @@ const NUMBERS = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eig
   .jump a { display: block; border: 1px solid var(--on-cover); border-radius: 2rem; padding: 0.45rem 1.1rem; color: inherit; font-weight: 600; text-decoration: none; }
   .jump a:hover { background: var(--on-cover); color: var(--cover); }
   .jump span { font-weight: 400; }
+
+  .talk { max-width: 42rem; padding-top: clamp(2rem, 5vw, 3.5rem); }
 
   .more { padding-block: clamp(2.75rem, 6vw, 4.5rem) 1rem; }
   .more h2 { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.375rem); line-height: 1.15; letter-spacing: -0.025em; font-weight: 800; }
