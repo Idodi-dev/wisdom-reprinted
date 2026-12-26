@@ -13,6 +13,7 @@
     "typecheck": "astro check",
     "build": "npm run check && astro check && astro build && pagefind --site dist && node scripts/check-links.ts",
     "test:e2e": "playwright test",
+    "scores": "node --env-file-if-exists=.env scripts/fetch-scores.ts",
     "check": "node scripts/check-content.ts",
     "check:external": "node scripts/check-external.ts"
   },

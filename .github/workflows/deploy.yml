@@ -2,6 +2,9 @@ name: Publish the site
 # Run by hand only until launch is approved.
 on:
   workflow_dispatch:
+  # Turn this on at launch, so each day's votes update the order of the quotes.
+  # schedule:
+  #   - cron: '17 9 * * *'
 permissions:
   contents: read
   pages: write
@@ -12,8 +15,15 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # Both values are public. Without them, the site is built with no votes, accounts or comments.
+    env:
+      PUBLIC_COMMUNITY_URL: ${{ vars.PUBLIC_COMMUNITY_URL }}
+      PUBLIC_COMMUNITY_KEY: ${{ vars.PUBLIC_COMMUNITY_KEY }}
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: node scripts/fetch-scores.ts
       - uses: withastro/action@v6
   deploy:
     needs: build
