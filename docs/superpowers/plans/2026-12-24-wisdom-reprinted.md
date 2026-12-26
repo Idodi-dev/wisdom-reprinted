@@ -307,10 +307,10 @@ e2e tests in `story.spec.ts`:
 **Interfaces:**
 - Produces: `Library.misattributed: { quote: string; creditedTo: string; finding: string; sourceName: string; sourceUrl: string }[]`
 
-- [ ] **Step 1:** Write a failing test that an entry without `sourceUrl` is rejected, then make it pass.
-- [ ] **Step 2:** Write "How we choose" from the spec's Proof, Relevance, Neutrality, News, Whose voices and Copyright sections, in plain language. Say that Claude helps draft stories and a person approves each one. Include how to report an error through GitHub issues.
-- [ ] **Step 3:** Add 5 or 6 misattributed quotes. Each finding cites a research source, such as Monticello, Mount Vernon or the Library of Congress. Say "no evidence found", not "never said it", unless the source proves that.
-- [ ] **Step 4:** Run `npm run build`. Expected: PASS. Commit.
+- [x] **Step 1:** Write a failing test that an entry without `sourceUrl` is rejected, then make it pass.
+- [x] **Step 2:** Write "How we choose" from the spec's Proof, Relevance, Neutrality, News, Whose voices and Copyright sections, in plain language. Say that Claude helps draft stories and a person approves each one. Include how to report an error through GitHub issues.
+- [x] **Step 3:** Add 5 or 6 misattributed quotes. Each finding cites a research source, such as Monticello, Mount Vernon or the Library of Congress. Say "no evidence found", not "never said it", unless the source proves that.
+- [x] **Step 4:** Run `npm run build`. Expected: PASS. Commit.
 
 ### Task 10: Quality checks
 
@@ -319,12 +319,12 @@ e2e tests in `story.spec.ts`:
 **Interfaces:**
 - Produces: `brokenLinks(distDir: string, base: string): { page: string; link: string }[]`
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
   - unit: `brokenLinks` reports a missing page, a missing `#anchor`, and an internal link without `/wisdom-reprinted/`.
   - e2e, on the home, story, document, person, topic, about and misattributed pages: no axe violations in light or dark mode, and no sideways scrolling at 360 pixels wide.
-- [ ] **Step 2:** Run them. Expected: FAIL.
-- [ ] **Step 3:** Implement and fix what they find. `check-external` prints a report and always exits 0, because news sites often block automated visits. Open any reported link by hand.
-- [ ] **Step 4:** Add the link check and e2e tests to `ci.yml`, as jobs that run at the same time. Expected: CI passes. Commit.
+- [x] **Step 2:** Run them. Expected: FAIL.
+- [x] **Step 3:** Implement and fix what they find. `check-external` prints a report and always exits 0, because news sites often block automated visits. Open any reported link by hand.
+- [x] **Step 4:** Add the link check and e2e tests to `ci.yml`, as jobs that run at the same time. Expected: CI passes. Commit.
 
 ### Task 11: Launch and morning drafts
 

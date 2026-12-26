@@ -7,7 +7,8 @@ summary: >-
   The House voted 213-208 on December 10, 2026 to tell President Trump to pull U.S. forces
   out of the war with Iran unless Congress approves it. Four Republicans voted yes with the
   Democrats. The war began on February 28 with American and Israeli strikes that Congress
-  had not voted on. The measure would still need the Senate, which rejected a similar one in
+  had not voted on. Both chambers passed a similar measure in June, but the White House said
+  it had no legal force. The new one would still need the Senate, which rejected another in
   November.
 background:
   - heading: What the Constitution says
@@ -34,17 +35,25 @@ background:
   - heading: How the war has gone
     text: >-
       On May 1, as the 60 days ran out, Trump told Congress that a ceasefire had ended
-      the hostilities. In July, the White House told Congress that strikes had started
-      again. The Pentagon lists 25 American deaths in operations connected to the war,
+      the hostilities. In June, the House and Senate both passed a measure telling him to
+      pull out, the first time that had happened since the 1973 law. Its supporters called
+      it binding. The White House did not. In July, it told Congress that strikes had
+      started again. The Pentagon lists 25 American deaths in operations connected to the war,
       according to a December 10 report. On December 20, the Senate failed to move
       forward on its yearly defense bill. Most Democrats voted no because it did not limit
-      further strikes.
+      further strikes. Democrats take control of both chambers in January.
 sources:
   - name: "Congressional Record: the House debate and vote, December 10"
     url: https://www.govinfo.gov/content/pkg/CREC-2026-12-10/html/CREC-2026-12-10-pt1-PgH6842-2.htm
     kind: official
   - name: "Stars and Stripes: report on the House vote"
     url: https://www.stripes.com/theaters/us/2026-12-10/house-passes-war-powers-resolution-23724676.html
+    kind: news
+  - name: "CBS News: report on the June Senate vote"
+    url: https://www.cbsnews.com/news/senate-house-pass-iran-war-powers-resolution-trump/
+    kind: news
+  - name: "Defense News: what the June vote means"
+    url: https://www.defensenews.com/pentagon/2026/06/24/us-senate-joins-house-in-voting-to-halt-iran-war/
     kind: news
   - name: "CBS News: report on the November Senate vote"
     url: https://www.cbsnews.com/news/iran-war-powers-vote-senate-republicans/

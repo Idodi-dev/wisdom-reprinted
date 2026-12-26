@@ -62,6 +62,8 @@ describe('errors', () => {
     ['background-length', 'background is under 150 words', (l) => (story(l).background = [{ heading: 'H', text: words(149) }])],
     ['background-length', 'background is over 450 words', (l) => (story(l).background = [{ heading: 'H', text: words(451) }])],
     ['heading-length', 'group heading is over 5 words', (l) => (story(l).groups[0]!.heading = words(6))],
+    ['heading-length', 'background heading is over 5 words', (l) => (story(l).background[0]!.heading = words(6))],
+    ['speaker', 'quote is credited to someone who did not write the document', (l) => (quote(l, 'one').person = 'james-madison')],
     ['note-length', 'context note is over 60 words', (l) => (quote(l, 'one').then = words(61))],
     ['note-length', 'link note is over 60 words', (l) => (story(l).groups[0]!.replies[0]!.link = words(61))],
     ['dates', 'impossible date', (l) => (story(l).eventDate = '2026-02-30')],
@@ -82,6 +84,7 @@ describe('warnings', () => {
   test('no essential founder', () => {
     const found = problemsAfter((l) => {
       for (const q of l.quotes.values()) q.person = 'modern-voice';
+      for (const d of l.documents.values()) d.author = 'modern-voice';
     });
     expect(found).toMatchObject([{ level: 'warning', rule: 'no-founder' }]);
   });

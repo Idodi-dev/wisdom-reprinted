@@ -5,6 +5,8 @@ export const TODAY = new Date('2026-12-24T12:00:00Z');
 const byId = <T extends { id: string }>(items: T[]) => new Map(items.map((item) => [item.id, item]));
 const words = (n: number) => Array.from({ length: n }, () => 'word').join(' ');
 
+const TEXT = `Before that, the first key line stood alone. Then came the second key line. ${words(400)} end.`;
+
 const person = (id: string, core: boolean, extra: Partial<Person> = {}): Person => ({
   id, name: id, born: 1750, died: 1830, core, bio: 'A short biography.', ...extra,
 });
@@ -29,7 +31,11 @@ export function goodLibrary(): Library {
       {
         id: 'paper', title: 'A Paper', author: 'alexander-hamilton', date: 'March 1788', year: 1788,
         rights: 'public-domain', archiveName: 'Archive', archiveUrl: 'https://archive.example/paper',
-        text: `Before that, the first key line stood alone. Then came the second key line. ${words(400)} end.`,
+        text: TEXT,
+      },
+      {
+        id: 'letter', title: 'A Letter', author: 'james-madison', date: 'April 1788', year: 1788,
+        rights: 'public-domain', archiveName: 'Archive', archiveUrl: 'https://archive.example/letter', text: TEXT,
       },
       {
         id: 'speech', title: 'A Speech', author: 'modern-voice', date: 'May 1963', year: 1963,
@@ -38,7 +44,7 @@ export function goodLibrary(): Library {
     ]),
     quotes: byId([
       quote('one', 'alexander-hamilton', { passage: 'Before that, the first key line stood alone.' }),
-      quote('two', 'james-madison', { key: 'the second key line' }),
+      quote('two', 'james-madison', { document: 'letter', key: 'the second key line' }),
       quote('three', 'alexander-hamilton', { proof: 'quoting', originalAuthor: 'Someone Else' }),
       quote('four', 'modern-voice', {
         document: 'speech',

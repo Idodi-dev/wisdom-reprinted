@@ -17,7 +17,7 @@ test('a name leads to a page with all that person\'s quotes and their stories', 
   await page.goto('stories/settled-story/');
   await page.locator('#r-zephyr').getByRole('link', { name: 'James Madison' }).click();
   await expect(page.locator('h1')).toHaveText('James Madison');
-  await expect(page.locator('main blockquote')).toHaveText(['“The key sentence sits in the middle—right here.”', '“Another paragraph”']);
+  await expect(page.locator('main blockquote')).toHaveText(['“The key sentence sits in the middle—right here.”', '“...right here. A last sentence”', '“Another paragraph”']);
 
   const quote = page.locator('#zephyr');
   await expect(quote.getByRole('link', { name: /^Is this/ })).toHaveText(['Is this the developing sample?', 'Is this the settled sample?']);
@@ -85,4 +85,11 @@ test('every page leads to how we choose, the misattributed quotes and a way to r
   await expect(page.locator('main blockquote')).toHaveText(['“Always check the sample.”']);
   await expect(page.getByText('No evidence found that he said it.')).toBeVisible();
   await expect(page.getByRole('main').getByRole('link', { name: /^Sample Archive/ })).toHaveAttribute('href', 'https://example.com/check');
+});
+
+test('a mistyped address leads back to the stories', async ({ page }) => {
+  expect((await page.goto('no-such-page/'))!.status()).toBe(404);
+  await expect(page.locator('h1')).toHaveText('Page not found');
+  await page.getByRole('main').getByRole('link', { name: 'See all stories' }).click();
+  await expect(page.locator('h1')).toHaveText('Old words for present questions');
 });

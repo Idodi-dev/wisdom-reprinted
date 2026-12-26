@@ -10,7 +10,8 @@ The "What was happening then" notes come mostly from the quoted documents themse
 | Franklin, 1749 | His planned academy became the University of Pennsylvania | [University of Pennsylvania archives](https://archives.upenn.edu/exhibits/penn-history/brief-history/) |
 | Jefferson, wall of separation | Courts applied this part of the First Amendment to the states in the 1900s | [Incorporation of the Bill of Rights](https://en.wikipedia.org/wiki/Incorporation_of_the_Bill_of_Rights) |
 | Jefferson, dog of war | Sent ships in 1801 and told Congress that going beyond defense needed its approval | [Jefferson's first annual message](https://avalon.law.yale.edu/19th_century/jeffmes1.asp) |
-| Jefferson, Burr papers | Burr's lawyers asked the court for Jefferson's papers | [Burr conspiracy](https://en.wikipedia.org/wiki/Burr_conspiracy) |
+| Jefferson, Burr papers | Burr's lawyers asked for Jefferson's papers, and the court ordered them on June 13, 1807, a day after the quoted letter | [The subpoena](https://founders.archives.gov/documents/Jefferson/99-01-02-5750), read through a search result because the site turns away automated visits |
+| Madison, rights of authors | The Supreme Court said in 1834 that Congress had created American copyright | [Wheaton v. Peters](https://www.law.cornell.edu/supremecourt/text/33/591) |
 | Lincoln, inventions | Held a patent himself, issued in 1849 | [Lincoln's patent](https://en.wikipedia.org/wiki/Abraham_Lincoln%27s_patent) |
 | T. Roosevelt, copyright | A new copyright law passed in 1909 | [Copyright Act of 1909](https://en.wikipedia.org/wiki/Copyright_Act_of_1909) |
 | F. Roosevelt, Greer | The destroyer had tracked the submarine for hours before it fired | [USS Greer](https://en.wikipedia.org/wiki/USS_Greer_(DD-145)) |

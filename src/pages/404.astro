@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../lib/site.ts';
+---
+<Base title="Page not found" description="There is no page at this address.">
+  <div class="wrap">
+    <h1>Page not found</h1>
+    <p>There is no page at this address. It may have moved, or the link may have a typo.</p>
+    <p><a href={href('/')}>See all stories</a></p>
+  </div>
+</Base>
+
+<style>
+  .wrap { max-width: 42rem; padding-block: clamp(1.75rem, 4vw, 3rem) 2rem; text-align: center; }
+  h1 { font: 700 clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem)/1.06 var(--serif); letter-spacing: -0.028em; }
+  p { margin-top: 1rem; }
+</style>
