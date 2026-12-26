@@ -1,6 +1,8 @@
 ---
+import FitVote from './FitVote.astro';
 import NewTabLink from './NewTabLink.astro';
 import Portrait from './Portrait.astro';
+import { community } from '../lib/community/config.ts';
 import { getLibrary } from '../lib/content.ts';
 import { findPassage, segment, wordCount } from '../lib/match.ts';
 import { href, showKey, showText } from '../lib/site.ts';
@@ -54,6 +56,7 @@ const fullDocument =
     <NewTabLink href={fullDocument}>Read the full document</NewTabLink>
     <a href={`#r-${quote.id}`}>Link to this quote</a>
   </p>
+  {community && <FitVote storyId={storyId} quoteId={quote.id} />}
 </article>
 
 <style>

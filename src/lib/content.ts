@@ -1,4 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { loadLibrary } from './library.ts';
+import { readScores, type Score } from './ranking.ts';
 import type { Library, Person, Quote, Story } from './schema.ts';
 
 let cached: Library | undefined;
@@ -7,6 +9,17 @@ let cached: Library | undefined;
 export function getLibrary(): Library {
   if (cached && import.meta.env.PROD) return cached;
   return (cached = loadLibrary(process.env.CONTENT_DIR ?? 'content'));
+}
+
+/** Reader scores for one story, as of this build. Empty when there are none, so our own order stands. */
+export function getScores(storyId: string): Map<string, Score> {
+  let saved: unknown;
+  try {
+    saved = JSON.parse(readFileSync(process.env.SCORES_FILE ?? '.scores.json', 'utf8'));
+  } catch {
+    return new Map();
+  }
+  return new Map(readScores(saved).filter((score) => score.story === storyId).map((score) => [score.quote, score]));
 }
 
 export function newestFirst(stories: Iterable<Story>): Story[] {

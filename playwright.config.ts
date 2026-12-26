@@ -11,7 +11,13 @@ export default defineConfig({
   webServer: {
     // Built from sample content, so editing real stories never breaks these tests.
     command: `npx astro build --outDir .test-dist && npx pagefind --site .test-dist && npx astro preview --outDir .test-dist --port ${port}`,
-    env: { CONTENT_DIR: 'tests/e2e/content' },
+    env: {
+      CONTENT_DIR: 'tests/e2e/content',
+      SCORES_FILE: 'tests/e2e/content/scores.json',
+      // Nothing real answers here. tests/e2e/service.ts stands in for the community service.
+      PUBLIC_COMMUNITY_URL: 'http://community.test',
+      PUBLIC_COMMUNITY_KEY: 'test-key',
+    },
     url: `http://localhost:${port}/wisdom-reprinted/`,
     timeout: 60_000,
   },

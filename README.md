@@ -21,4 +21,6 @@ Needs Node 24.
 
 Search needs a build first. After that it works in `npm run dev` too, with results as of the last build.
 
+Votes and accounts appear only when the community service is connected: see [the setup guide](docs/community-setup.md).
+
 The [design](docs/superpowers/specs/2026-12-24-wisdom-reprinted-design.md) explains the editorial rules.

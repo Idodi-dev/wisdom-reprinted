@@ -2,7 +2,8 @@
 import NewTabLink from '../../components/NewTabLink.astro';
 import Reply from '../../components/Reply.astro';
 import Base from '../../layouts/Base.astro';
-import { getLibrary } from '../../lib/content.ts';
+import { getLibrary, getScores } from '../../lib/content.ts';
+import { orderReplies } from '../../lib/ranking.ts';
 import type { Story } from '../../lib/schema.ts';
 import { formatDate, href, moreStories } from '../../lib/site.ts';
 
@@ -11,6 +12,7 @@ export function getStaticPaths() {
 }
 const { story } = Astro.props as { story: Story };
 const { quotes, stories } = getLibrary();
+const scores = getScores(story.id);
 const replies = story.groups.flatMap((group) => group.replies);
 const voices = new Set(replies.map((reply) => quotes.get(reply.quote)!.person)).size;
 // The first two arguments oppose each other. Any others weigh both sides.
@@ -65,7 +67,7 @@ const NUMBERS = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eig
                 <section id={sideId(group)}>
                   <h3 data-pagefind-ignore>{group.heading}</h3>
                   <div class="replies">
-                    {group.replies.map((reply) => <Reply quoteId={reply.quote} link={reply.link} storyId={story.id} />)}
+                    {orderReplies(group.replies, scores).map((reply) => <Reply quoteId={reply.quote} link={reply.link} storyId={story.id} />)}
                   </div>
                 </section>
               </>

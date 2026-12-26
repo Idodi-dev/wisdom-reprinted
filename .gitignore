@@ -1,5 +1,6 @@
 node_modules/
 dist/
+.scores.json
 .test-dist/
 .astro/
 test-results/

@@ -1,6 +1,7 @@
 ---
 import Portrait from './Portrait.astro';
-import { getLibrary } from '../lib/content.ts';
+import { getLibrary, getScores } from '../lib/content.ts';
+import { orderReplies } from '../lib/ranking.ts';
 import type { Story } from '../lib/schema.ts';
 import { firstSentences, formatDate, href, showKey } from '../lib/site.ts';
 
@@ -15,8 +16,9 @@ const { story, lead = false, side = 0 } = Astro.props;
 const { people, quotes, documents } = getLibrary();
 const count = story.groups.reduce((total, group) => total + group.replies.length, 0);
 const sides = story.groups.slice(0, 2);
+const scores = getScores(story.id);
 const previews = (lead ? sides : [sides[side]!]).map((group) => {
-  const quote = quotes.get(group.replies[0]!.quote)!;
+  const quote = quotes.get(orderReplies(group.replies, scores)[0]!.quote)!;
   return { quote, person: people.get(quote.person)!, year: documents.get(quote.document)!.year };
 });
 const path = `/stories/${story.id}/`;

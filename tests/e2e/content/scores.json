@@ -1,0 +1,20 @@
+[
+  {
+    "story": "developing-story",
+    "quote": "first",
+    "fits": 10,
+    "total": 20
+  },
+  {
+    "story": "developing-story",
+    "quote": "zephyr",
+    "fits": 18,
+    "total": 20
+  },
+  {
+    "story": "settled-story",
+    "quote": "zephyr",
+    "fits": 9,
+    "total": 9
+  }
+]
