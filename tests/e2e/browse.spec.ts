@@ -1,0 +1,83 @@
+import { expect, test } from '@playwright/test';
+
+test('a topic tab shows only its stories and is marked as current', async ({ page }) => {
+  await page.goto('');
+  const tabs = page.getByRole('navigation', { name: 'Topics' }).getByRole('link');
+  await expect(tabs).toHaveText(['All stories', 'AI', 'Executive Power']);
+  await expect(tabs.nth(0)).toHaveAttribute('aria-current', 'page');
+
+  await tabs.nth(1).click();
+  await expect(page).toHaveURL(/topics\/ai\/$/);
+  await expect(page.locator('h1')).toHaveText('AI');
+  await expect(page.locator('main h2')).toHaveText(['Is this the developing sample?']);
+  await expect(page.locator('[aria-current="page"]')).toHaveText(['AI']);
+});
+
+test('a name leads to a page with all that person\'s quotes and their stories', async ({ page }) => {
+  await page.goto('stories/settled-story/');
+  await page.locator('#r-zephyr').getByRole('link', { name: 'James Madison' }).click();
+  await expect(page.locator('h1')).toHaveText('James Madison');
+  await expect(page.locator('main blockquote')).toHaveText(['“The key sentence sits in the middle—right here.”', '“Another paragraph”']);
+
+  const quote = page.locator('#zephyr');
+  await expect(quote.getByRole('link', { name: /^Is this/ })).toHaveText(['Is this the developing sample?', 'Is this the settled sample?']);
+  await quote.getByRole('link', { name: 'Is this the settled sample?' }).click();
+  await expect(page).toHaveURL(/stories\/settled-story\/#r-zephyr$/);
+  await expect(page.locator('#r-zephyr details.passage')).toHaveAttribute('open', '');
+});
+
+test('a wider voice shows the poll behind the choice, and a founder has none', async ({ page }) => {
+  await page.goto('people/modern-voice/');
+  await expect(page.getByText('90% of Americans know the name and 80% have a positive opinion')).toBeVisible();
+  await expect(page.getByRole('link', { name: /^Sample poll/ })).toHaveAttribute('href', 'https://example.com/poll');
+  await page.goto('people/james-madison/');
+  await expect(page.getByText('of Americans know the name')).toHaveCount(0);
+});
+
+test('search reaches words inside a closed passage and opens it', async ({ page }) => {
+  await page.goto('');
+  await page.getByRole('link', { name: 'Search' }).click();
+  await page.getByRole('searchbox').fill('zephyr');
+  const results = page.locator('pagefind-results');
+  await expect(results.getByRole('link', { name: 'Is this the settled sample?' })).toBeVisible();
+  // Full documents would flood the results, so only stories and people are searched.
+  await expect(results.locator('a[href*="/documents/"]')).toHaveCount(0);
+
+  // The words show once, under the speaker, and not again under the story.
+  await expect(results.locator('.result', { hasText: 'settled sample' }).locator('mark')).toHaveCount(1);
+  await results.locator('a[href*="/stories/settled-story/#"]').click();
+  await expect(page.locator('#r-zephyr details.passage')).toHaveAttribute('open', '');
+  await expect(page.locator('#r-zephyr')).toBeInViewport();
+});
+
+test('search never shows one side\'s heading under a speaker from the other side', async ({ page }) => {
+  // The headings are left out of the search index, so searching for one finds only near matches.
+  await page.goto('search/');
+  await page.getByRole('searchbox').fill('argument');
+  await expect(page.locator('.result mark').first()).toBeVisible();
+  await expect(page.locator('.result mark', { hasText: /argument/i })).toHaveCount(0);
+});
+
+test('a search with no results says so', async ({ page }) => {
+  await page.goto('search/');
+  await expect(page.getByText('Search needs JavaScript')).toBeHidden();
+  await page.getByRole('searchbox').fill('qwertyuiop');
+  await expect(page.getByText('No results for qwertyuiop')).toBeVisible();
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('the search page points to the topics instead', async ({ page }) => {
+    await page.goto('search/');
+    await expect(page.getByText('Search needs JavaScript')).toBeVisible();
+    await expect(page.getByRole('navigation', { name: 'Topics' }).getByRole('link', { name: 'AI' })).toBeVisible();
+  });
+});
+
+test('no page is wider than a phone screen', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  for (const path of ['', 'topics/executive-power/', 'people/james-madison/', 'search/']) {
+    await page.goto(path);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  }
+});

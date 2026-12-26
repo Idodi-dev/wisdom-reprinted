@@ -18,7 +18,7 @@ const sides = story.groups.slice(0, 2);
 const others = story.groups.slice(2);
 const NUMBERS = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'];
 ---
-<Base title={story.question} description={story.summary}>
+<Base title={story.question} description={story.summary} searchable>
   <header class="cover">
     <div class="wrap">
       <p class="dateline">
@@ -36,7 +36,7 @@ const NUMBERS = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eig
       This story is still developing and may be out of date. Check the sources below for the latest.
     </p>
     {story.background.map((part) => <><h3>{part.heading}</h3><p>{part.text}</p></>)}
-    <div class="sources quiet">
+    <div class="sources quiet" data-pagefind-ignore>
       <h3>News sources</h3>
       <ul>{story.sources.map((source) => <li><NewTabLink href={source.url}>{source.name}</NewTabLink></li>)}</ul>
       <p>{story.status === 'developing' ? 'Developing story' : 'Settled story'}, last checked {formatDate(story.checkedOn)}</p>
@@ -55,9 +55,9 @@ const NUMBERS = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eig
           <div class:list={{ sides: groups.length === 2 && groups === sides }}>
             {groups.map((group, i) => (
               <>
-                {groups === sides && i === 1 && <p class="divider"><span>vs.</span></p>}
+                {groups === sides && i === 1 && <p class="divider" data-pagefind-ignore><span>vs.</span></p>}
                 <section>
-                  <h3>{group.heading}</h3>
+                  <h3 data-pagefind-ignore>{group.heading}</h3>
                   <div class="replies">
                     {group.replies.map((reply) => <Reply quoteId={reply.quote} link={reply.link} storyId={story.id} />)}
                   </div>
@@ -86,7 +86,8 @@ const NUMBERS = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eig
   notice.hidden = !isStale(notice.dataset.status!, notice.dataset.checkedOn!, new Date());
 
   function openLinkedPassage() {
-    const reply = location.hash.startsWith('#r-') && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    // Shared links point at the reply. Search results point at the speaker's name inside it.
+    const reply = document.getElementById(decodeURIComponent(location.hash.slice(1)))?.closest('.reply');
     if (!reply) return;
     const passage = reply.querySelector('details');
     if (passage) passage.open = true;

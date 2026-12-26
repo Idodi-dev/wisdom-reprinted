@@ -70,7 +70,7 @@ test('a document opened directly links to every story that quotes it', async ({ 
 });
 
 test('every outside link opens in a new tab and says so', async ({ page }) => {
-  for (const path of [story, 'documents/sample-paper/']) {
+  for (const path of [story, 'documents/sample-paper/', 'people/modern-voice/']) {
     await page.goto(path);
     const outside = page.locator('main a[href^="https://"]');
     expect(await outside.count()).toBeGreaterThan(0);
