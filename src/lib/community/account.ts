@@ -1,6 +1,6 @@
 import { call, CommunityError, message } from './api.ts';
 import { finishSignIn, hasSession, signIn, signOut } from './session.ts';
-import { forgetWaiting, pendingVote, takeWaiting } from './waiting.ts';
+import { forgetWaiting, pendingVote, whatWaits } from './waiting.ts';
 
 type State = 'loading' | 'out' | 'join' | 'member' | 'down';
 interface Account {
@@ -24,9 +24,16 @@ function show(state: State) {
 
 /** Count the vote the reader made before signing in, then take them back to where they were. */
 async function goBack(): Promise<boolean> {
-  const { vote, target } = takeWaiting();
+  const { vote, target } = whatWaits();
+  try {
+    if (target && vote) await call('cast_vote', { p_story: vote.story, p_quote: vote.quote, p_fits: vote.fits });
+  } catch (error) {
+    // Keep the vote for "Try again", unless trying again can't help.
+    if ((error as CommunityError).code !== 'unavailable') forgetWaiting();
+    throw error;
+  }
+  forgetWaiting();
   if (!target) return false;
-  if (vote) await call('cast_vote', { p_story: vote.story, p_quote: vote.quote, p_fits: vote.fits });
   location.replace(target);
   return true;
 }

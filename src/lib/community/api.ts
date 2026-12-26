@@ -10,10 +10,12 @@ const PATIENCE = 8_000;
 export async function call<T = void>(name: string, args: object = {}): Promise<T> {
   const stop = new AbortController();
   const timer = setTimeout(() => stop.abort(), PATIENCE);
+  // Renewing an expired sign-in can take the library much longer than the reader should wait.
+  const tooLong = new Promise<never>((_, reject) => stop.signal.addEventListener('abort', reject));
   let status: number;
   let body;
   try {
-    const signedInAs = await token();
+    const signedInAs = await Promise.race([token(), tooLong]);
     const response = await fetch(`${community!.url}/rest/v1/rpc/${name}`, {
       method: 'POST',
       headers: {

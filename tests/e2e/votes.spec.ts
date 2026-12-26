@@ -169,3 +169,10 @@ test.describe('without JavaScript', () => {
     await expect(page.getByText('Does this quote fit the story?').first()).toBeHidden();
   });
 });
+
+test('if the service is down, a member whose sign-in has run out is told so without a long wait', async ({ page }) => {
+  await startService(page, { name: 'Anna', down: true });
+  await signedIn(page, { expired: true });
+  await openQuotes(page);
+  await expect(page.locator('.fit').first()).toContainText("Voting isn't available right now.", { timeout: 11_000 });
+});

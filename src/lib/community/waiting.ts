@@ -30,14 +30,13 @@ export function pendingVote(): PendingVote | undefined {
   }
 }
 
-/** Take what is waiting, so going back or reloading never uses it twice. */
-export function takeWaiting(): { vote?: PendingVote; target?: URL } {
+/** What to do once the reader has signed in. Call forgetWaiting when it's done, so it never happens twice. */
+export function whatWaits(): { vote?: PendingVote; target?: URL } {
   const vote = pendingVote();
   let returnTo: string | null = null;
   try {
     returnTo = sessionStorage.getItem(RETURN_TO);
   } catch {}
-  forgetWaiting();
   const place = returnTo ?? vote?.returnTo;
   if (!place || !URL.canParse(place, location.origin)) return {};
   // Only ever return to a story on this site.

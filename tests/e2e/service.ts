@@ -28,9 +28,11 @@ export interface Service {
   /** Comments the owner has cleared, which reports can't hide. */
   cleared: number[];
   down: boolean;
+  /** Actions that fail while the rest of the service works. */
+  failing?: string[];
   /** Whether the signed-in person owns the site, and what is waiting for them. */
   canReview: boolean;
-  queue: { id: number; story: string; quote: string | null; name: string; body: string; reason: 'new' | 'reported' }[];
+  queue: { id: number; story: string; quote: string | null; name: string; body: string; reason: 'new' | 'reported' | 'blocked' }[];
   /** Milliseconds to wait before each answer. */
   delay: number;
   /** Every action asked for, in order. */
@@ -38,9 +40,9 @@ export interface Service {
 }
 
 const HEADERS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' };
-const session = () => ({
+const session = (expired = false) => ({
   access_token: 'test-token', refresh_token: 'test-refresh', token_type: 'bearer', expires_in: 3600,
-  expires_at: Math.floor(Date.now() / 1000) + 3600,
+  expires_at: Math.floor(Date.now() / 1000) + (expired ? -60 : 3600),
   user: { id: '00000000-0000-0000-0000-000000000001', aud: 'authenticated', app_metadata: {}, user_metadata: {}, created_at: '2026-12-01T00:00:00Z' },
 });
 
@@ -116,6 +118,7 @@ export async function startService(page: Page, start: Partial<Service> = {}): Pr
     const args = request.postDataJSON();
     const signedIn = request.headers()['authorization'] === 'Bearer test-token';
     service.calls.push({ name, args, signedIn });
+    if (service.failing?.includes(name)) return reply(503, { message: 'busy' });
     if (!signedIn && !['quote_scores', 'comment_counts', 'list_comments'].includes(name)) return reply(401, { code: '42501', message: `permission denied for function ${name}` });
     try {
       return await reply(200, actions[name]!(args) ?? null);
@@ -127,10 +130,10 @@ export async function startService(page: Page, start: Partial<Service> = {}): Pr
 }
 
 /** Start with a sign-in already in the browser. */
-export async function signedIn(page: Page) {
+export async function signedIn(page: Page, { expired = false } = {}) {
   await page.addInitScript((saved) => {
     if (sessionStorage.getItem('seeded')) return;
     sessionStorage.setItem('seeded', 'yes');
     localStorage.setItem('wisdom-session', saved);
-  }, JSON.stringify(session()));
+  }, JSON.stringify(session(expired)));
 }

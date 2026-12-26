@@ -21,13 +21,21 @@ create index comments_to_review on private.comments (posted) where status in ('w
 create table private.reports (
   comment_id bigint not null references private.comments on delete cascade,
   user_id uuid not null references private.members on delete cascade,
-  reported_at timestamptz not null default now(),
   primary key (comment_id, user_id)
 );
-create index reports_by_member on private.reports (user_id, reported_at);
+create index reports_by_member on private.reports (user_id);
+
+-- One line per report for the last day, by fingerprint instead of account, so deleting an account
+-- and joining again doesn't allow more reports.
+create table private.report_log (
+  fingerprint bytea not null,
+  reported_at timestamptz not null default now()
+);
+create index report_log_by_person on private.report_log (fingerprint);
 
 alter table private.comments enable row level security;
 alter table private.reports enable row level security;
+alter table private.report_log enable row level security;
 
 -- When a member goes, however that happens, so does everything they wrote.
 create function private.blank_comments() returns trigger
@@ -116,9 +124,13 @@ create function public.remove_my_comment(p_id bigint) returns void
 language plpgsql security definer set search_path = '' as $$
 declare
   me uuid := private.member();
+  was text;
 begin
-  update private.comments set status = 'removed', body = '' where id = p_id and user_id = me and status <> 'removed';
-  if not found then raise exception 'bad_request'; end if;
+  select status into was from private.comments where id = p_id and user_id = me and status <> 'removed' for update;
+  if was is null then raise exception 'bad_request'; end if;
+  update private.comments set status = 'removed', body = '' where id = p_id;
+  -- Deleting a reported comment keeps the owner from seeing it, so the next one has to wait for review.
+  if was = 'reported' then update private.members set approved = false where user_id = me; end if;
 end $$;
 
 -- Returns 'hidden', or 'kept' when the owner has already cleared the comment.
@@ -136,8 +148,12 @@ begin
     raise exception 'bad_request';
   end if;
   if not exists (select from private.reports where comment_id = p_id and user_id = me) then
-    if (select count(*) from private.reports where user_id = me and reported_at > now() - interval '1 day') >= 10 then
-      raise exception 'too_many';
+    if not is_owner then
+      delete from private.report_log where reported_at <= now() - interval '1 day';
+      if (select count(*) from private.report_log where fingerprint = private.fingerprint(me)) >= 10 then
+        raise exception 'too_many';
+      end if;
+      insert into private.report_log (fingerprint) values (private.fingerprint(me));
     end if;
     insert into private.reports (comment_id, user_id) values (p_id, me);
   end if;
@@ -152,13 +168,15 @@ language plpgsql stable security definer set search_path = '' as $$
 begin
   perform private.reviewer();
   return query
-    select c.id, c.story, c.quote, m.name, c.body, c.posted, case c.status when 'waiting' then 'new' else 'reported' end
+    select c.id, c.story, c.quote, m.name, c.body, c.posted, 
+      case when c.status = 'waiting' then 'new' when m.blocked then 'blocked' else 'reported' end
     from private.comments c join private.members m on m.user_id = c.user_id
     where c.status in ('waiting', 'reported')
     order by c.posted, c.id;
 end $$;
 
--- 'approve' shows the comment and trusts its writer from now on. 'block' also stops the writer taking part.
+-- 'approve' shows the comment and trusts its writer from now on. 'block' also stops the writer taking part,
+-- and hides everything of theirs the owner hasn't approved. Using it again clears what is hidden.
 create function public.review_comment(p_id bigint, p_decision text) returns void
 language plpgsql security definer set search_path = '' as $$
 declare
@@ -177,8 +195,13 @@ begin
     when 'block' then
       if (select can_review from private.members where user_id = writer) then raise exception 'bad_request'; end if;
       update private.members set blocked = true where user_id = writer;
+      insert into private.blocked_people
+        select private.fingerprint(writer) where private.fingerprint(writer) is not null
+        on conflict do nothing;
       update private.comments set status = 'removed', body = ''
         where user_id = writer and status in ('waiting', 'reported');
+      update private.comments set status = 'reported'
+        where user_id = writer and status = 'shown' and not cleared;
     else raise exception 'bad_request';
   end case;
 end $$;

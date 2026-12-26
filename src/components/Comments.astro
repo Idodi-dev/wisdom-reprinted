@@ -23,6 +23,8 @@ const { storyId, quoteId } = Astro.props;
   summary::-webkit-details-marker { display: none; }
   summary:hover { text-decoration-thickness: 2px; }
   .inside { margin-top: 0.75rem; padding: 1.1rem 1.25rem 1.25rem; background: var(--paper); border-radius: 0.5rem; font-size: 1rem; line-height: 1.55; }
+  /* Comments on the story sit on the page itself, so a box of the same color would only look indented. */
+  .comments:not([data-quote]) .inside { padding: 0; background: none; }
   /* The rest is added by the script, so these rules have to reach inside. */
   .comments :global(ol) { margin: 0; padding: 0; list-style: none; }
   .comments :global(li) { padding-block: 0.9rem; border-bottom: 1px solid var(--line); }

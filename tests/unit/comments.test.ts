@@ -144,6 +144,78 @@ describe('reporting', () => {
   });
 });
 
+describe('people who try to get around the rules', () => {
+  test('deleting an account and joining again does not allow more reports', async () => {
+    const writer = await regular();
+    for (let i = 0; i < 10; i++) await add(writer, 'fresh-start');
+    await db.admin(`update private.comments set posted = posted - interval '61 minutes' where user_id = $1`, [writer]);
+    await add(writer, 'fresh-start');
+    const last = await newest('fresh-start');
+
+    const join = async (name: string) => {
+      const id = await db.signUp('returning@example.com');
+      await db.as(id, 'select join_site($1, true)', [name]);
+      return id;
+    };
+    const before = await join('Before');
+    for (let i = 1; i <= 10; i++) await report(before, last - i);
+    await db.as(before, 'select delete_my_account()');
+    const after = await join('After');
+    await expect(report(after, last)).rejects.toThrow('too_many');
+
+    // A day later they can report again, and the old record is erased.
+    await db.admin(`update private.report_log set reported_at = reported_at - interval '25 hours'`);
+    expect(await report(after, last)).toBe('hidden');
+    expect(await db.admin('select count(*)::int as total from private.report_log')).toEqual([{ total: 1 }]);
+  });
+
+  test('deleting a reported comment means the next one waits for review', async () => {
+    const [writer, reader] = [await regular(), await db.member()];
+    await add(writer, 'dodge', 'Fine');
+    await db.as(writer, 'select remove_my_comment($1)', [await newest('dodge')]);
+    expect(await add(writer, 'dodge', 'Nasty')).toBe('shown');
+    await report(reader, await newest('dodge'));
+    await db.as(writer, 'select remove_my_comment($1)', [await newest('dodge')]);
+    expect(await add(writer, 'dodge', 'Nasty again')).toBe('waiting');
+  });
+
+  test('the owner can take down any number of comments', async () => {
+    const [one, two] = [await regular(), await regular()];
+    for (const writer of [one, two]) for (let i = 0; i < 8; i++) await add(writer, 'clean-up');
+    for (const { id } of await list(null, 'clean-up')) await report(owner, id);
+    expect(await list(null, 'clean-up')).toEqual([]);
+  });
+
+  test('blocking hides everything the person posted that the owner has not approved', async () => {
+    const [writer, reader] = [await db.member('Spammer'), await db.member()];
+    await add(writer, 'spam', 'Hello');
+    await review(owner, await newest('spam'), 'approve');
+    for (let i = 0; i < 5; i++) await add(writer, 'spam', `Buy hats ${i}`);
+    const last = await newest('spam');
+    await report(reader, last);
+    await review(owner, last, 'block');
+    expect((await list(null, 'spam')).map((comment) => comment.body)).toEqual(['Hello']);
+    const hidden = (await queue(owner)).filter((item) => item.story === 'spam');
+    expect(hidden.map((item) => item.reason)).toEqual(Array(4).fill('blocked'));
+
+    // The owner can bring one back, and clear the rest at once.
+    await review(owner, hidden[0].id, 'approve');
+    await review(owner, hidden[1].id, 'block');
+    expect((await queue(owner)).filter((item) => item.story === 'spam')).toEqual([]);
+    expect((await list(null, 'spam')).map((comment) => comment.body)).toEqual(['Hello', 'Buy hats 0']);
+  });
+
+  test('a blocked person stays out even if their account is deleted from the dashboard', async () => {
+    const writer = await db.signUp('troll@example.com');
+    await db.as(writer, 'select join_site($1, true)', ['Troll']);
+    await add(writer, 'dashboard');
+    await review(owner, await newest('dashboard'), 'block');
+    await db.admin('delete from auth.users where id = $1', [writer]);
+    const again = await db.signUp('Troll@example.com');
+    await expect(db.as(again, 'select join_site($1, true)', ['Troll Two'])).rejects.toThrow('blocked');
+  });
+});
+
 describe('removing', () => {
   test('a removed comment keeps its place only while it has replies', async () => {
     const [writer, other] = [await regular('Remover'), await regular('Replier')];

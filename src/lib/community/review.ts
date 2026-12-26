@@ -10,7 +10,7 @@ interface Item {
   name: string;
   body: string;
   posted: string;
-  reason: 'new' | 'reported';
+  reason: 'new' | 'reported' | 'blocked';
 }
 /** What the page knows about the site's stories and quotes, from when it was built. */
 interface Places {
@@ -19,8 +19,8 @@ interface Places {
 }
 type Decision = 'approve' | 'remove' | 'block';
 
-const REASONS = { new: 'First comment from this member', reported: 'Reported by a member' };
-const DONE = { approve: 'Approved. Everyone can see it now.', remove: 'Removed.', block: 'Removed, and the member is blocked.' };
+const REASONS = { new: 'First comment from this member', reported: 'Reported by a member', blocked: 'Hidden because you blocked this member' };
+const DONE = { approve: 'Approved. Everyone can see it now.', remove: 'Removed.', block: "Removed, and the member is blocked. Anything else they posted is hidden, except what you've approved." };
 
 export async function startReview() {
   const page = document.querySelector<HTMLElement>('.review')!;
@@ -38,6 +38,7 @@ export async function startReview() {
   }
 
   function draw(item: Item) {
+    const already = item.reason === 'blocked';
     const who = `who-${item.id}`;
     const about = { 'aria-describedby': who };
     const tools = make('p', { class: 'choices' });
@@ -52,14 +53,14 @@ export async function startReview() {
         for (const each of buttons) each.disabled = false;
         return;
       }
-      await load(DONE[decision]);
+      await load(already && decision === 'block' ? DONE.remove : DONE[decision]);
       note.focus();
     };
     const choices = [
       button('Approve', () => decide('approve'), { class: 'main', ...about }),
       button('Remove', () => decide('remove'), about),
-      button('Remove and block', () => {
-        const sure = button(`Yes, block ${item.name}`, () => decide('block'));
+      button(already ? 'Remove all from this member' : 'Remove and block', () => {
+        const sure = button(already ? `Yes, remove all from ${item.name}` : `Yes, block ${item.name}`, () => decide('block'));
         tools.replaceChildren(sure, button('Cancel', () => {
           tools.replaceChildren(...choices);
           choices[2]!.focus();

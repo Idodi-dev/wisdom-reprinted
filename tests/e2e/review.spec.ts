@@ -42,6 +42,21 @@ test('the owner can approve, remove and block', async ({ page }) => {
   expect(decisions()).toEqual([[1, 'approve'], [2, 'block']]);
 });
 
+test("a blocked member's other comments can be cleared at once", async ({ page }) => {
+  const service = await startService(page, { name: 'Owner', canReview: true, queue: [
+    { id: 4, story: 'settled-story', quote: null, name: 'Mallory', body: 'Old hats', reason: 'blocked' },
+    { id: 5, story: 'settled-story', quote: null, name: 'Mallory', body: 'New hats', reason: 'blocked' },
+  ] });
+  await signedIn(page);
+  await page.goto('review/');
+  const first = page.locator('.item').first();
+  await expect(first).toContainText('Hidden because you blocked this member');
+  await first.getByRole('button', { name: 'Remove all from this member' }).click();
+  await first.getByRole('button', { name: 'Yes, remove all from Mallory' }).click();
+  await expect(page.getByText('Nothing to review.')).toBeVisible();
+  expect(service.calls.find((call) => call.name === 'review_comment')!.args).toEqual({ p_id: 4, p_decision: 'block' });
+});
+
 test('a decision that could not be saved stays on the list', async ({ page }) => {
   const service = await startService(page, { name: 'Owner', canReview: true, queue });
   await signedIn(page);
