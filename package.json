@@ -26,6 +26,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
+    "@electric-sql/pglite": "^0.6.4",
     "@playwright/test": "^1.66.1",
     "@types/node": "^24.19.5",
     "pagefind": "^1.6.0",
