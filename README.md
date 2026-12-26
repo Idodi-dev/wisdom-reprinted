@@ -17,6 +17,8 @@ Needs Node 24.
 - `npm run build` checks the content and every link inside the site, and builds it into `dist/`.
 - `npm run test:e2e` runs the browser tests.
 - `npm run check:external` lists outside links to open by hand.
-- `npm run preview` shows the built site. Search only works there, because its index is made by the build.
+- `npm run preview` shows the built site.
+
+Search needs a build first. After that it works in `npm run dev` too, with results as of the last build.
 
 The [design](docs/superpowers/specs/2026-12-24-wisdom-reprinted-design.md) explains the editorial rules.
