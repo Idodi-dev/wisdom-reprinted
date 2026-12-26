@@ -20,6 +20,7 @@
   "dependencies": {
     "@fontsource-variable/public-sans": "^5.3.1",
     "@fontsource-variable/source-serif-4": "^5.3.2",
+    "@supabase/supabase-js": "^2.121.0",
     "astro": "^7.5.3",
     "yaml": "^2.9.1"
   },
