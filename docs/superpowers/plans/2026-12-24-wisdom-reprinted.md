@@ -265,7 +265,7 @@ e2e tests in `story.spec.ts`:
 - [x] **Step 2:** Add each story with the procedure in Task 4, one commit per story. For Free Speech or AI, consider Silence Dogood No. 8: `proof: quoting`, original author Thomas Gordon ("Cato"), with the attribution checked against a second source.
 - [x] **Step 3:** For each wider voice, record poll numbers in the person's file. Starting data is in the spec. For King, link to an authorized copy and complete `check`.
 - [x] **Step 4:** Run `npm run build`. Expected: no errors, and any warning is explained in the pull request.
-- [ ] **Step 5: OWNER** Read the four stories, cut weak quotes and adjust the notes in the `day-2` pull request.
+- [x] **Step 5: OWNER** Read the four stories, cut weak quotes and adjust the notes in the `day-2` pull request.
 
 ---
 
@@ -273,10 +273,10 @@ e2e tests in `story.spec.ts`:
 
 ### Task 7: Last three stories
 
-- [ ] **Step 1: OWNER** Offer candidates as in Task 6: one for Society, and two from any topic, favoring whichever has the most significant recent news.
-- [ ] **Step 2:** Add them with the procedure in Task 4. For Society, include wider voices such as Douglass.
-- [ ] **Step 3:** Count the whole set: 8 stories, about 40 quotes, at least 5 topics. No one person should supply more than a quarter of the replies. If someone does, look for other voices that pass the tests.
-- [ ] **Step 4: OWNER** Read and cut.
+- [x] **Step 1: OWNER** Offer candidates as in Task 6: one for Society, and two from any topic, favoring whichever has the most significant recent news.
+- [x] **Step 2:** Add them with the procedure in Task 4. For Society, include wider voices such as Douglass.
+- [x] **Step 3:** Count the whole set: 8 stories, about 40 quotes, at least 5 topics. No one person should supply more than a quarter of the replies. If someone does, look for other voices that pass the tests.
+- [x] **Step 4: OWNER** Read and cut. (Done by Claude at the owner's request. Two quotes were swapped.)
 
 ### Task 8: Topics, people and search
 
@@ -285,16 +285,16 @@ e2e tests in `story.spec.ts`:
 **Interfaces:**
 - Produces: `activeTopics(stories: Story[]): { name: Topic; slug: string }[]`, in the `Topic` type's order.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
   - unit: `activeTopics` leaves out topics with no stories; `Executive Power` has slug `executive-power`.
   - e2e: choosing a topic tab shows only that topic's stories and marks the tab with `aria-current="page"`.
   - e2e: a person page lists all their quotes, each linking to its stories.
   - e2e: searching for a word that appears only inside a closed passage finds that story.
   - e2e: a search with no results says so.
-- [ ] **Step 2:** Run them. Expected: FAIL.
-- [ ] **Step 3:** Build the pages. Topic tabs are ordinary links to static pages, so they work without JavaScript. Wider voices show their poll source on their person page.
-- [ ] **Step 4:** Add Pagefind's Component UI and run `pagefind --site dist` at the end of `build`. Put `data-pagefind-body` on story and person pages only, so full documents don't flood the results.
-- [ ] **Step 5:** Run all tests. Expected: PASS. Commit and open the `day-3` pull request.
+- [x] **Step 2:** Run them. Expected: FAIL.
+- [x] **Step 3:** Build the pages. Topic tabs are ordinary links to static pages, so they work without JavaScript. Wider voices show their poll source on their person page.
+- [x] **Step 4:** Add Pagefind's Component UI and run `pagefind --site dist` at the end of `build`. Put `data-pagefind-body` on story and person pages only, so full documents don't flood the results.
+- [x] **Step 5:** Run all tests. Expected: PASS. Commit and open the `day-3` pull request.
 
 ---
 

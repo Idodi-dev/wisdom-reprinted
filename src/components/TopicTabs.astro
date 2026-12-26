@@ -1,0 +1,35 @@
+---
+import { getLibrary } from '../lib/content.ts';
+import type { Topic } from '../lib/schema.ts';
+import { activeTopics, href } from '../lib/site.ts';
+
+interface Props {
+  current?: Topic | 'All stories';
+}
+const { current } = Astro.props;
+const tabs = [
+  { name: 'All stories', path: '/' },
+  ...activeTopics([...getLibrary().stories.values()]).map(({ name, slug }) => ({ name, path: `/topics/${slug}/` })),
+];
+---
+<nav aria-label="Topics">
+  <ul class="wrap">
+    {tabs.map(({ name, path }) => (
+      <li><a href={href(path)} aria-current={name === current ? 'page' : undefined}>{name}</a></li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  /* Like the tabs on a set of index cards: the open one joins the color below it. */
+  nav { border-bottom: 3px solid var(--cover); }
+  ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem; padding: 0; list-style: none; }
+  a { display: block; padding: 0.45rem 0.95rem; border-radius: 0.5rem 0.5rem 0 0; color: var(--ink); font-size: 0.9375rem; font-weight: 550; text-decoration: none; }
+  a:hover { background: var(--wash); }
+  a[aria-current] { background: var(--cover); color: var(--on-cover); font-weight: 700; }
+  a:focus-visible { outline-offset: -3px; }
+  @media (max-width: 40rem) {
+    nav { padding-bottom: 0.6rem; }
+    a { border-radius: 0.5rem; padding: 0.35rem 0.6rem; font-size: 0.875rem; }
+  }
+</style>

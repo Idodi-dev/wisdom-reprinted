@@ -1,3 +1,5 @@
+import { TOPICS, type Story, type Topic } from './schema.ts';
+
 /** Turn a site path into one that includes the folder the site is hosted under. */
 export function href(path: string, base: string = import.meta.env.BASE_URL): string {
   return `${base.replace(/\/+$/, '')}/${path.replace(/^\/+/, '')}`;
@@ -23,4 +25,12 @@ export function showText(text: string): string {
 /** A key line that starts mid-sentence gets a leading ellipsis. */
 export function showKey(key: string): string {
   return (/^\p{Ll}/u.test(key) ? '...' : '') + showText(key);
+}
+
+/** The topics that have stories, in the site's order, so no tab leads to an empty page. */
+export function activeTopics(stories: Story[]): { name: Topic; slug: string }[] {
+  return TOPICS.filter((name) => stories.some((story) => story.topic === name)).map((name) => ({
+    name,
+    slug: name.toLowerCase().replaceAll(' ', '-'),
+  }));
 }

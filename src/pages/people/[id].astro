@@ -1,0 +1,79 @@
+---
+import NewTabLink from '../../components/NewTabLink.astro';
+import Base from '../../layouts/Base.astro';
+import { getLibrary, newestFirst } from '../../lib/content.ts';
+import type { Person } from '../../lib/schema.ts';
+import { href, showKey } from '../../lib/site.ts';
+
+export function getStaticPaths() {
+  const { people, quotes, stories } = getLibrary();
+  const speakers = new Set(
+    [...stories.values()].flatMap((story) => story.groups.flatMap((group) => group.replies.map((reply) => quotes.get(reply.quote)!.person))),
+  );
+  return [...speakers].map((id) => ({ params: { id }, props: { person: people.get(id)! } }));
+}
+const { person } = Astro.props as { person: Person };
+const { quotes, documents, stories } = getLibrary();
+const entries = [...quotes.values()]
+  .filter((quote) => quote.person === person.id)
+  .map((quote) => ({
+    quote,
+    doc: documents.get(quote.document)!,
+    usedIn: newestFirst(stories.values()).filter((story) =>
+      story.groups.some((group) => group.replies.some((reply) => reply.quote === quote.id)),
+    ),
+  }))
+  .filter(({ usedIn }) => usedIn.length > 0)
+  .sort((a, b) => a.doc.year - b.doc.year || a.quote.id.localeCompare(b.quote.id));
+---
+<Base title={person.name} description={person.bio} searchable>
+  <header>
+    <div class="wrap">
+      <h1>{person.name}</h1>
+      <p class="years">{person.born} to {person.died}</p>
+      <p class="bio">{person.bio}</p>
+      {person.poll ? (
+        <p class="quiet">
+          In a national poll, {person.poll.known}% of Americans know the name and {person.poll.positive}% have a positive opinion.{' '}
+          <NewTabLink href={person.poll.url}>{person.poll.source}, {person.poll.date}</NewTabLink>
+        </p>
+      ) : (
+        <p class="quiet">One of the six founders this site turns to first.</p>
+      )}
+    </div>
+  </header>
+  <div class="quotes wrap">
+    {entries.map(({ quote, doc, usedIn }) => (
+      <article id={quote.id}>
+        <p class="year" aria-hidden="true" data-pagefind-ignore>{doc.year}</p>
+        <div>
+          <h2>{doc.title}, {doc.date}</h2>
+          <blockquote>“{showKey(quote.key)}”</blockquote>
+          <div class="used">
+            <h3>Read it in the story</h3>
+            <ul>{usedIn.map((story) => <li><a href={href(`/stories/${story.id}/#r-${quote.id}`)}>{story.question}</a></li>)}</ul>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</Base>
+
+<style>
+  header { background: var(--wash); text-align: center; padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+  h1 { font: 700 clamp(2.25rem, 1.6rem + 2.8vw, 3.75rem)/1.05 var(--serif); letter-spacing: -0.028em; text-shadow: 0.055em 0.05em 0 var(--mark); }
+  .years { margin-top: 0.75rem; font: 600 1.25rem/1.3 var(--serif); color: var(--accent); }
+  .bio { max-width: 34rem; margin: 1rem auto 0; font-size: 1.1875rem; text-wrap: balance; }
+  header .quiet { max-width: 34rem; margin: 1.1rem auto 0; text-wrap: balance; }
+  .quotes { max-width: 52rem; padding-block: clamp(2.5rem, 6vw, 4.5rem) 2rem; display: grid; gap: clamp(2.75rem, 6vw, 4rem); }
+  article { display: grid; gap: 0.6rem clamp(1.5rem, 4vw, 2.75rem); scroll-margin-top: 1.5rem; }
+  .year { font: 700 2.75rem/1 var(--serif); letter-spacing: -0.03em; color: var(--accent); text-shadow: 0.07em 0.06em 0 var(--mark); }
+  h2 { font-size: 0.9375rem; line-height: 1.45; font-weight: 400; color: var(--quiet); }
+  blockquote { margin-top: 0.5rem; font: 400 clamp(1.3125rem, 1.15rem + 0.7vw, 1.625rem)/1.36 var(--serif); letter-spacing: -0.01em; text-wrap: pretty; }
+  .used { margin-top: 1rem; }
+  h3 { font-size: 0.9375rem; line-height: 1.4; font-weight: 700; color: var(--accent); }
+  ul { padding: 0; list-style: none; font-weight: 550; }
+  li { margin-top: 0.2rem; }
+  li a { color: inherit; text-decoration-color: var(--accent); }
+  @media (min-width: 44rem) { article { grid-template-columns: 6.5rem 1fr; } }
+</style>

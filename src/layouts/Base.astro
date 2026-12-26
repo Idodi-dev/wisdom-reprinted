@@ -2,13 +2,19 @@
 import '@fontsource-variable/public-sans';
 import '@fontsource-variable/source-serif-4/opsz.css';
 import '../styles/global.css';
+import TopicTabs from '../components/TopicTabs.astro';
+import type { Topic } from '../lib/schema.ts';
 import { href } from '../lib/site.ts';
 
 interface Props {
   title?: string;
   description: string;
+  /** The topic tab this page belongs to. */
+  tab?: Topic | 'All stories';
+  /** Whether the search page should find this page. */
+  searchable?: boolean;
 }
-const { title, description } = Astro.props;
+const { title, description, tab, searchable = false } = Astro.props;
 const fullTitle = title ? `${title} | Wisdom Reprinted` : 'Wisdom Reprinted';
 ---
 <!doctype html>
@@ -29,16 +35,19 @@ const fullTitle = title ? `${title} | Wisdom Reprinted` : 'Wisdom Reprinted';
         if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
       } catch {}
     </script>
+    <slot name="head" />
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
     <header class="masthead">
       <div class="wrap">
+        <a class="search-link" href={href('/search/')}>Search</a>
         <a class="wordmark" href={href('/')}>Wisdom Reprinted</a>
         <button class="theme" type="button">Use dark colors</button>
       </div>
     </header>
-    <main id="content"><slot /></main>
+    <TopicTabs current={tab} />
+    <main id="content" data-pagefind-body={searchable || undefined}><slot /></main>
     <footer>
       <div class="wrap">
         <p>Every quote is checked word for word against its source. When history leans one way on a question, we say so. We never claim to know what a speaker would think of today's news.</p>

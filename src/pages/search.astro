@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../lib/site.ts';
+
+// How one result looks. The double braces are filled in by the search tool.
+const result = `
+  <li class="result">
+    <h2><a href="{{ meta.url | default(url) | safeUrl }}">{{ meta.title }}</a></h2>
+    {{#if sub_results}}
+      <ul>
+        {{#each sub_results as sub}}
+          <li><a href="{{ sub.url | safeUrl }}">{{ sub.title }}</a><p>{{+ sub.excerpt +}}</p></li>
+        {{/each}}
+      </ul>
+    {{:else}}
+      <p>{{+ excerpt +}}</p>
+    {{/if}}
+  </li>`;
+---
+<Base title="Search" description="Search the stories, quotes and people on Wisdom Reprinted.">
+  <Fragment slot="head">
+    <link rel="stylesheet" href={href('/pagefind/pagefind-component-ui.css')} />
+    <script is:inline type="module" src={href('/pagefind/pagefind-component-ui.js')}></script>
+  </Fragment>
+  <div class="wrap">
+    <h1>Search</h1>
+    <p>Look for a person, a subject or words from a quote.</p>
+    <p class="notice">Search needs JavaScript. You can still browse every story by topic, using the tabs above.</p>
+    <div class="search">
+      <pagefind-config bundle-path={href('/pagefind/')} base-url={href('/')} preload></pagefind-config>
+      <pagefind-input placeholder="Try liberty or Franklin"></pagefind-input>
+      <pagefind-summary></pagefind-summary>
+      <pagefind-results>
+        <script is:inline type="text/pagefind-template" set:html={result} />
+      </pagefind-results>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .wrap { max-width: 46rem; padding-block: clamp(1.75rem, 4vw, 3rem) 3rem; }
+  h1 { font: 700 clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem)/1.06 var(--serif); letter-spacing: -0.028em; text-align: center; }
+  h1 + p { margin-top: 0.9rem; font-size: 1.125rem; text-align: center; }
+  .notice { margin-top: 1.5rem; padding: 0.8rem 1.1rem; background: var(--mark); border-radius: 0.5rem; }
+  html[data-js] .notice, html:not([data-js]) .search { display: none; }
+  .search {
+    margin-top: 2rem; display: grid; gap: 1rem;
+    --pf-font: var(--sans); --pf-text: var(--ink); --pf-text-secondary: var(--ink); --pf-text-muted: var(--quiet);
+    --pf-background: var(--paper); --pf-border: var(--line); --pf-border-focus: var(--accent); --pf-hover: var(--wash);
+    --pf-mark: var(--ink); --pf-skeleton: var(--wash); --pf-skeleton-shine: var(--line); --pf-outline-focus: var(--accent);
+    --pf-input-height: 3.25rem; --pf-input-font-size: 1.125rem; --pf-summary-font-size: 0.9375rem;
+    --pf-results-gap: 0; --pf-border-radius: 0.5rem;
+  }
+  /* The search tool writes the results, so these rules have to reach inside it. */
+  /* It also resets every element to light mode, with rules only !important can beat. */
+  .search :global(*) { color-scheme: inherit !important; }
+  .search :global(.result) { color: var(--ink); padding-block: 1.6rem; border-top: 1px solid var(--line); }
+  .search :global(.result h2) { font-size: 1.375rem; line-height: 1.2; letter-spacing: -0.02em; font-weight: 750; }
+  .search :global(.result h2 a) { color: var(--ink); }
+  .search :global(.result p) { margin-top: 0.4rem; }
+  .search :global(.result ul) { margin-top: 0.9rem; padding-left: 1.1rem; border-left: 3px solid var(--cover); list-style: none; display: grid; gap: 0.8rem; }
+  .search :global(.result li a) { font-weight: 650; }
+  .search :global(.result li p) { margin-top: 0.1rem; font: 400 1.0625rem/1.5 var(--serif); }
+  .search :global(.result mark) { background: var(--mark); color: inherit; font-weight: inherit; }
+</style>

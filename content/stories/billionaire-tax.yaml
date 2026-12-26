@@ -1,0 +1,102 @@
+topic: Economy
+question: Should the richest pay a special tax?
+eventDate: 2026-11-09
+checkedOn: 2026-12-25
+status: developing
+summary: >-
+  California voters turned down a one-time 5 percent tax on billionaires in the November
+  2026 election. The Associated Press called the result on November 9, with about 53 percent
+  voting no. The money would have gone mostly to health care. A union that backed the tax
+  says it may try again in 2028, and two members of Congress want a yearly tax on
+  billionaires across the country.
+background:
+  - heading: What the tax would have done
+    text: >-
+      Most taxes fall on what people earn or spend. This one, Proposition 40, would have
+      fallen on what they own, such as stocks and businesses, minus their debts. It
+      covered Californians worth more than $1 billion, a group of a few hundred people
+      at most. Ninety percent of the money was meant for health care, with the rest for
+      education, food aid and running the tax.
+  - heading: What each side says
+    text: >-
+      Supporters said it could raise $100 billion to replace federal health care cuts,
+      and that the richest could afford it. Opponents said billionaires would move away
+      and take their income taxes with them. The state's budget analysts expected tens
+      of billions of dollars at first, then possibly a loss of less than $1 billion a
+      year.
+  - heading: Who took part
+    text: >-
+      The fight split Democrats. The state party and Senator Bernie Sanders backed the
+      tax, while Governor Gavin Newsom opposed it. Opponents raised about $378 million,
+      much of it from wealthy business leaders. Supporters raised about $33.5 million.
+  - heading: What happens next
+    text: >-
+      Voters also narrowly approved Proposition 42, which bars new state taxes on things
+      like stocks and savings. Another statewide vote would be needed to undo it. In
+      Congress, a proposal from Sanders and Representative Ro Khanna would tax fortunes
+      above $1 billion at 5 percent every year. It would need the president's signature,
+      and experts disagree about whether the Constitution allows it.
+sources:
+  - name: "California Legislative Analyst's Office: Proposition 40 explained"
+    url: https://lao.ca.gov/BallotAnalysis/Proposition?number=40&year=2026
+    kind: official
+  - name: "California Legislative Analyst's Office: Proposition 42 explained"
+    url: https://lao.ca.gov/BallotAnalysis/Proposition?number=42&year=2026
+    kind: official
+  - name: "CalMatters: report on the result"
+    url: https://calmatters.org/politics/elections/2026/11/prop-40-billionaire-tax-defeated/
+    kind: news
+  - name: "NPR: report on the result"
+    url: https://www.npr.org/2026/11/09/g-s1-151625/california-billionaire-tax-referendum
+    kind: news
+  - name: "Fortune: report on the proposal in Congress"
+    url: https://fortune.com/2026/12/06/billionaire-wealth-tax-california-prop-40-sanders-khanna/
+    kind: news
+groups:
+  - heading: Protect what people own
+    replies:
+      - quote: adams-taxes-laid-heavy
+        link: >-
+          What stops a majority from voting to take from a few? Adams worried that
+          one step would lead to the next. California's vote went the other way,
+          with most voters turning the tax down.
+      - quote: madison-every-shilling
+        link: >-
+          Is it fair for many people to vote on a tax that only a few would pay?
+          Madison thought the temptation was strong, because every dollar taken from
+          the few is a dollar the rest keep. Millions of Californians voted on a tax
+          meant for a few hundred people.
+      - quote: madison-unequal-taxes
+        link: >-
+          Is it fair to tax one kind of property and not another? Madison called
+          that unjust. He put crushing taxes on the poor in the same sentence, so
+          each side can find something here.
+      - quote: jefferson-extra-taxation
+        link: >-
+          If great wealth is a danger, is a special tax the right answer? Jefferson
+          said no here. He preferred to let fortunes break up as they passed to all
+          of a person's children.
+  - heading: Great wealth owes more
+    replies:
+      - quote: jefferson-geometrical-progression
+        link: >-
+          Should the rate go up as the fortune grows? Jefferson suggested it as a
+          quiet way to narrow a huge gap. A tax that starts at $1 billion takes that
+          idea to the very top.
+      - quote: franklin-property-of-the-publick
+        link: >-
+          Does a fortune belong only to the person who made it? Franklin thought
+          society's laws make large property possible, so society can ask for some
+          of it back. He drew the line at what a person needs to live.
+      - quote: roosevelt-swollen-fortune
+        link: >-
+          Is a billion dollars just more money, or a different kind of thing?
+          Roosevelt thought size changed what a fortune is. He had no quarrel with
+          wealth that was fairly earned and did some good.
+      - quote: roosevelt-inherited-power
+        link: >-
+          When does wealth turn into power over other people? Roosevelt compared
+          inherited fortunes to inherited thrones. Many of today's billionaires
+          built their own companies, so his point fits some fortunes better than
+          others.
+updates: []
