@@ -1,0 +1,56 @@
+---
+import NewTabLink from '../components/NewTabLink.astro';
+import Base from '../layouts/Base.astro';
+import { href, ISSUES } from '../lib/site.ts';
+---
+<Base title="How we choose" description="The rules behind the stories, quotes and speakers on Wisdom Reprinted.">
+  <div class="wrap">
+    <h1>How we choose</h1>
+    <p class="lead">People have argued about power, money, faith and war for as long as there has been a country. Each story here starts with a current event, asks the older question underneath it, and lets influential Americans from the past reply in their own words.</p>
+
+    <h2>Proof</h2>
+    <p>Every quote comes from a specific letter, speech or paper, never from another quote site. For older works, we save the original text, and an automatic check confirms that the quote matches it word for word. If it doesn't, the site can't be published. We keep the original spelling, and [...] shows where a passage was cut.</p>
+    <p>Many famous lines don't pass. Some of them are on our <a href={href('/misattributed/')}>misattributed quotes</a> page.</p>
+
+    <h2>Relevance</h2>
+    <p>Sharing a word with the news isn't enough. A quote has to pass three tests:</p>
+    <ul>
+      <li>It answers the same question the story raises.</li>
+      <li>The passage it comes from is really about that question.</li>
+      <li>The connection can be explained in a couple of sentences, without guessing.</li>
+    </ul>
+    <p>Each reply says what the speaker was dealing with at the time, including anything that complicates the quote. You can open the passage around it or read the full document.</p>
+
+    <h2>Both sides</h2>
+    <p>Headlines are questions, and news summaries stick to sourced facts. When the past was divided, we show the disagreement. Sides are named for arguments, never for parties.</p>
+    <p>Sometimes most of the record points one way. A story may lean then, but only if at least three quarters of the quotes that pass our tests agree, from at least three speakers. The page says so, and still includes the strongest reply we found from the other side.</p>
+    <p>We never claim to know which side a speaker would take today.</p>
+
+    <h2>News</h2>
+    <p>Each story relies on an official document or at least two separate news outlets, all linked on the page. It also shows when we last checked it. If a story is still developing and nobody has checked it for 14 days, a notice says it may be out of date.</p>
+
+    <h2>Who gets quoted</h2>
+    <p>We turn first to six founders: Benjamin Franklin, George Washington, Thomas Jefferson, Alexander Hamilton, James Madison and John Adams.</p>
+    <p>Anyone else must be known by at least 60 percent of Americans in a national poll, and liked by at least 60 percent of the people who know them. They must also have had real experience with the subject, and have died at least 50 years ago. Each person's page links to the poll.</p>
+    <p>Being quoted isn't an endorsement. Several of the founders quoted here enslaved people.</p>
+
+    <h2>Copyright</h2>
+    <p>Older works belong to everyone, so we can show them in full. If a newer work is protected, we show a short excerpt and link to an authorized copy.</p>
+
+    <h2>Use of AI</h2>
+    <p>Claude, an AI made by Anthropic, helps find sources and draft the stories and notes. A person approves each story before it is published. Quotes are never written by AI. They are matched against the original text.</p>
+
+    <h2>Found a mistake?</h2>
+    <p>Please <NewTabLink href={ISSUES}>report it on GitHub</NewTabLink>, with a link to the page and a source if you have one. You will need a free GitHub account. Corrections to the news are listed on the story's page.</p>
+  </div>
+</Base>
+
+<style>
+  .wrap { max-width: 42rem; padding-block: clamp(1.75rem, 4vw, 3rem) 2rem; }
+  h1 { font: 700 clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem)/1.06 var(--serif); letter-spacing: -0.028em; text-align: center; }
+  .lead { margin-top: 1.1rem; font-size: 1.1875rem; }
+  h2 { margin-top: 2.4rem; font: 700 1.5rem/1.25 var(--serif); letter-spacing: -0.015em; }
+  p, ul { margin-top: 0.7rem; }
+  ul { padding-left: 1.2rem; }
+  li { margin-top: 0.25rem; }
+</style>

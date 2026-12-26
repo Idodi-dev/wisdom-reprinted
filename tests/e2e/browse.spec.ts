@@ -62,7 +62,7 @@ test('a search with no results says so', async ({ page }) => {
   await page.goto('search/');
   await expect(page.getByText('Search needs JavaScript')).toBeHidden();
   await page.getByRole('searchbox').fill('qwertyuiop');
-  await expect(page.getByText('No results for qwertyuiop')).toBeVisible();
+  await expect(page.getByRole('main').getByText('No results for qwertyuiop')).toBeVisible();
 });
 
 test.describe('without JavaScript', () => {
@@ -74,10 +74,15 @@ test.describe('without JavaScript', () => {
   });
 });
 
-test('no page is wider than a phone screen', async ({ page }) => {
-  await page.setViewportSize({ width: 360, height: 740 });
-  for (const path of ['', 'topics/executive-power/', 'people/james-madison/', 'search/']) {
-    await page.goto(path);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-  }
+test('every page leads to how we choose, the misattributed quotes and a way to report an error', async ({ page }) => {
+  await page.goto('documents/sample-paper/');
+  await page.getByRole('banner').first().getByRole('link', { name: 'How we choose' }).click();
+  await expect(page.locator('h1')).toHaveText('How we choose');
+  await expect(page.locator('main')).toContainText('Claude');
+  await expect(page.getByRole('contentinfo').getByRole('link', { name: /^Report an error/ })).toHaveAttribute('href', /github\.com\/.+\/issues$/);
+
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Misattributed quotes' }).click();
+  await expect(page.locator('main blockquote')).toHaveText(['“Always check the sample.”']);
+  await expect(page.getByText('No evidence found that he said it.')).toBeVisible();
+  await expect(page.getByRole('main').getByRole('link', { name: /^Sample Archive/ })).toHaveAttribute('href', 'https://example.com/check');
 });

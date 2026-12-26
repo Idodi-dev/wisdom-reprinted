@@ -41,8 +41,9 @@ mark { background: var(--mark); color: inherit; padding: 0.08em 0; box-decoratio
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .masthead .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; padding-block: 1.15rem; }
-.search-link { justify-self: start; font-size: 0.9375rem; color: var(--quiet); text-decoration: none; padding: 0.5rem 0; }
-.search-link:hover { color: var(--ink); text-decoration: underline; }
+.site-links { display: flex; gap: 1.25rem; font-size: 0.9375rem; }
+.site-links a { color: var(--quiet); text-decoration: none; padding: 0.5rem 0; }
+.site-links a:hover { color: var(--ink); text-decoration: underline; }
 /* Type printed twice, slightly out of line, like a second pass through the press. */
 .wordmark { grid-column: 2; font: 700 clamp(1.5rem, 1.2rem + 1.4vw, 2.125rem)/1.1 var(--serif); letter-spacing: -0.02em; color: var(--ink); text-decoration: none; text-shadow: 0.07em 0.06em 0 var(--mark); }
 .wordmark:hover { color: var(--accent); }
@@ -53,11 +54,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 html:not([data-js]) .theme { display: none; }
 @media (max-width: 40rem) {
   .masthead .wrap { grid-template-columns: 1fr 1fr; gap: 0.25rem 1rem; }
+  .site-links { gap: 1rem; white-space: nowrap; }
   .wordmark { grid-area: 1 / 1 / auto / span 2; justify-self: center; }
 }
 
 footer { color: var(--quiet); font-size: 0.9375rem; padding-block: 2.5rem 3rem; text-align: center; }
 footer p { max-width: 36rem; margin-inline: auto; text-wrap: balance; }
+.footer-links { margin-top: 1rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem 1.5rem; }
+.footer-links a { color: inherit; }
+
 
 /* The opening of every story: today's question, on a colored cover. */
 .cover { background: var(--cover); color: var(--on-cover); text-align: center; padding-block: clamp(2.75rem, 7vw, 5.5rem); }

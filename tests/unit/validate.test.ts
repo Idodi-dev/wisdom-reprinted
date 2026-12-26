@@ -132,4 +132,13 @@ describe('loading files', () => {
     expect(() => loadLibrary(folder('name: Abigail\nborn: soon\ndied: 1818\nbio: A writer.'))).toThrow(/abigail\.yaml.*born/s);
     expect(() => loadLibrary(folder('name: Abigail\nborn: 1744\ndied: 1818\nbio: A writer.\nboi: typo'))).toThrow(/abigail\.yaml.*boi/s);
   });
+  test('a misattributed quote needs a source for its finding', () => {
+    const dir = folder('name: Abigail\nborn: 1744\ndied: 1818\nbio: A writer.');
+    expect(loadLibrary(dir).misattributed).toEqual([]);
+    const entry = '- quote: A fine line.\n  creditedTo: Abigail\n  finding: No evidence found.\n  sourceName: Archive\n';
+    writeFileSync(join(dir, 'misattributed.yaml'), `${entry}  sourceUrl: https://archive.example/\n`);
+    expect(loadLibrary(dir).misattributed).toMatchObject([{ creditedTo: 'Abigail' }]);
+    writeFileSync(join(dir, 'misattributed.yaml'), entry);
+    expect(() => loadLibrary(dir)).toThrow(/misattributed\.yaml.*sourceUrl/s);
+  });
 });

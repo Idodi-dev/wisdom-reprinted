@@ -2,9 +2,10 @@
 import '@fontsource-variable/public-sans';
 import '@fontsource-variable/source-serif-4/opsz.css';
 import '../styles/global.css';
+import NewTabLink from '../components/NewTabLink.astro';
 import TopicTabs from '../components/TopicTabs.astro';
 import type { Topic } from '../lib/schema.ts';
-import { href } from '../lib/site.ts';
+import { href, ISSUES } from '../lib/site.ts';
 
 interface Props {
   title?: string;
@@ -41,7 +42,10 @@ const fullTitle = title ? `${title} | Wisdom Reprinted` : 'Wisdom Reprinted';
     <a class="skip" href="#content">Skip to content</a>
     <header class="masthead">
       <div class="wrap">
-        <a class="search-link" href={href('/search/')}>Search</a>
+        <nav class="site-links" aria-label="Site">
+          <a href={href('/search/')}>Search</a>
+          <a href={href('/about/')}>How we choose</a>
+        </nav>
         <a class="wordmark" href={href('/')}>Wisdom Reprinted</a>
         <button class="theme" type="button">Use dark colors</button>
       </div>
@@ -51,6 +55,11 @@ const fullTitle = title ? `${title} | Wisdom Reprinted` : 'Wisdom Reprinted';
     <footer>
       <div class="wrap">
         <p>Every quote is checked word for word against its source. When history leans one way on a question, we say so. We never claim to know what a speaker would think of today's news.</p>
+        <p class="footer-links">
+          <a href={href('/about/')}>How we choose</a>
+          <a href={href('/misattributed/')}>Misattributed quotes</a>
+          <NewTabLink href={ISSUES}>Report an error</NewTabLink>
+        </p>
       </div>
     </footer>
     <script>

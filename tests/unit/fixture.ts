@@ -15,6 +15,7 @@ const quote = (id: string, by: string, extra: Partial<Quote> = {}): Quote => ({
 /** One story that breaks no rule. Each call returns a fresh copy, so tests can break it freely. */
 export function goodLibrary(): Library {
   return {
+    misattributed: [],
     people: byId([
       person('alexander-hamilton', true),
       person('james-madison', true),
