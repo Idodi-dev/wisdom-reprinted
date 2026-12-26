@@ -91,7 +91,7 @@ Comments (6)
 - The browser may only call a short list of named actions in the database. No table can be read directly, and each action checks who is asking.
 - Every database rule is tested against a real Postgres database that runs inside the test suite, so no account or password is needed to test.
 - The sign-in library (about 60 KB) loads only for people who are signed in or signing in.
-- The daily rebuild also counts as use of the service, which may prevent the one-week pause. To be confirmed on the real project.
+- The daily rebuild counts as use of the service. Supabase says a few requests a day are usually enough to avoid the pause, but only the paid plan guarantees it.
 
 ## The owner's part
 

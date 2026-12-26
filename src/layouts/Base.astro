@@ -33,7 +33,7 @@ const fullTitle = title ? `${title} | Wisdom Reprinted` : 'Wisdom Reprinted';
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <script is:inline>
-      // Runs before the page is drawn, so the saved theme and "Sign in" never flash.
+      // Runs before the page is drawn, so nothing at the top of the page flashes.
       document.documentElement.dataset.js = '';
       try {
         if (localStorage.getItem('wisdom-session')) document.documentElement.dataset.member = '';
