@@ -1,7 +1,7 @@
 topic: Free Speech
 question: Should fake political videos have to carry a label?
 eventDate: 2026-12-22
-checkedOn: 2026-12-24
+checkedOn: 2026-12-25
 status: developing
 summary: >-
   A federal judge in Vermont upheld most of a state law on December 22, 2026 that requires a
@@ -13,15 +13,15 @@ background:
   - heading: What the law requires
     text: >-
       Vermont's law was signed in March 2026. It covers realistic fakes that a person
-      knows are deceptive, and that could hurt a candidate's reputation or mislead
-      voters with false information. Those must say that the media was manipulated and
+      knows are deceptive, and that hurt a candidate's reputation or try to sway an
+      election by giving voters false information. Those must say that the media was manipulated and
       shows something that did not happen. On a video, the label has to stay up the
       whole time. News reports, satire and parody are exempt. Fines can reach $1,000 for
       a first violation and $15,000 at most.
   - heading: How the case began
     text: >-
       In June, an account called Planet Hank posted an AI video of Representative Becca
-      Balint and Mark Coester, a Republican who might run against her. It showed Coester
+      Balint and Mark Coester, a Republican who later lost his party's primary. It showed Coester
       lifting her into a trash bin. Five days later, the state attorney general's office
       sent the creator, Hank Poitras, a demand for answers. He sued. In September, the
       same judge temporarily blocked the state from pursuing him over that video.
@@ -30,7 +30,8 @@ background:
       Judge William Sessions said a label is a small burden, because people can still
       post what they like. He found that protecting elections from deception is a strong
       reason for the rule. He also said the video may well count as satire, which the
-      law allows. The sentence he removed required the state to warn people that they
+      law allows. Even so, he ruled that the state's demand for answers was constitutional.
+      The sentence he removed required the state to warn people that they
       could be prosecuted.
   - heading: Where else this matters
     text: >-

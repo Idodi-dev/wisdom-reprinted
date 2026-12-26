@@ -1,0 +1,32 @@
+---
+import NewTabLink from '../components/NewTabLink.astro';
+import Base from '../layouts/Base.astro';
+import { getLibrary } from '../lib/content.ts';
+import { href } from '../lib/site.ts';
+
+const { misattributed } = getLibrary();
+---
+<Base title="Misattributed quotes" description="Famous lines credited to the wrong people, and what researchers found." searchable>
+  <div class="wrap">
+    <h1>Misattributed quotes</h1>
+    <p class="lead">These lines are often credited to famous Americans, but they fail <a href={href('/about/')}>our proof rule</a>. “No evidence” means that nobody has found the line in the person's writings. It can't prove that they never said it.</p>
+    {misattributed.map((entry) => (
+      <article>
+        <blockquote>“{entry.quote}”</blockquote>
+        <h2>Often credited to {entry.creditedTo}</h2>
+        <p>{entry.finding}</p>
+        <p class="quiet">Source: <NewTabLink href={entry.sourceUrl}>{entry.sourceName}</NewTabLink></p>
+      </article>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .wrap { max-width: 46rem; padding-block: clamp(1.75rem, 4vw, 3rem) 2rem; }
+  h1 { font: 700 clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem)/1.06 var(--serif); letter-spacing: -0.028em; text-align: center; text-wrap: balance; }
+  .lead { margin-top: 1.1rem; font-size: 1.125rem; }
+  article { margin-top: clamp(2.25rem, 5vw, 3.25rem); }
+  blockquote { font: 400 clamp(1.3125rem, 1.15rem + 0.7vw, 1.625rem)/1.36 var(--serif); letter-spacing: -0.01em; text-wrap: pretty; }
+  h2 { margin-top: 0.8rem; font-size: 1.0625rem; line-height: 1.4; font-weight: 700; color: var(--accent); }
+  article p { margin-top: 0.3rem; }
+</style>

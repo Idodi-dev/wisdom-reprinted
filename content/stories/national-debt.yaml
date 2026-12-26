@@ -1,7 +1,7 @@
 topic: Economy
 question: How much debt should we leave the next generation?
 eventDate: 2026-12-23
-checkedOn: 2026-12-24
+checkedOn: 2026-12-25
 status: developing
 summary: >-
   The federal government owed $40.8 trillion on December 23, 2026, according to the Treasury
@@ -35,8 +35,9 @@ background:
       count on a growing economy.
   - heading: What happens next
     text: >-
-      Congress last raised the limit in July 2025, by $5 trillion. Analysts expect the
-      government to reach it in the first half of 2027. The limit does not approve new
+      Congress last raised the limit in July 2025, by $5 trillion. The Bipartisan
+      Policy Center, a research group, expects the government to reach it in February or
+      March 2027. The limit does not approve new
       spending. It controls whether the Treasury can borrow to pay for what Congress has
       already approved.
 sources:
@@ -51,6 +52,9 @@ sources:
     kind: official
   - name: "CEO Economy: report on the debt limit"
     url: https://ceoeconomy.com/article/u-s-debt-nears-41-1-trillion-ceiling-with-just-448-5-billion-of-room-l
+    kind: news
+  - name: "The Fiscal Times: when the limit may be reached"
+    url: https://www.thefiscaltimes.com/2026/11/18/US-Will-Hit-Debt-Limit-Again-Early-2027-Analysis
     kind: news
 groups:
   - heading: Borrowing has its uses

@@ -61,6 +61,11 @@ export const storySchema = z.strictObject({
   updates: z.array(z.strictObject({ on: text, text })).default([]),
 });
 
+/** Famous lines that fail the proof rule. The finding must come from a named source. */
+export const misattributedSchema = z.array(
+  z.strictObject({ quote: text, creditedTo: text, finding: text, sourceName: text, sourceUrl: z.url() }),
+);
+
 type WithId<T> = T & { id: string };
 export type Person = WithId<z.infer<typeof personSchema>>;
 export type Doc = WithId<z.infer<typeof documentSchema>> & { text?: string };
@@ -72,4 +77,5 @@ export interface Library {
   documents: Map<string, Doc>;
   quotes: Map<string, Quote>;
   stories: Map<string, Story>;
+  misattributed: z.infer<typeof misattributedSchema>;
 }

@@ -1,13 +1,14 @@
 topic: World
 question: Who decides when America goes to war?
 eventDate: 2026-12-10
-checkedOn: 2026-12-24
+checkedOn: 2026-12-25
 status: developing
 summary: >-
   The House voted 213-208 on December 10, 2026 to tell President Trump to pull U.S. forces
   out of the war with Iran unless Congress approves it. Four Republicans voted yes with the
   Democrats. The war began on February 28 with American and Israeli strikes that Congress
-  had not voted on. The measure would still need the Senate, which rejected a similar one in
+  had not voted on. Both chambers passed a similar measure in June, but the White House said
+  it had no legal force. The new one would still need the Senate, which rejected another in
   November.
 background:
   - heading: What the Constitution says
@@ -34,15 +35,25 @@ background:
   - heading: How the war has gone
     text: >-
       On May 1, as the 60 days ran out, Trump told Congress that a ceasefire had ended
-      the hostilities. In July, the White House told Congress that strikes had started
-      again. The Pentagon lists 25 American deaths in operations connected to the war,
-      according to a December 10 report.
+      the hostilities. In June, the House and Senate both passed a measure telling him to
+      pull out, the first time that had happened since the 1973 law. Its supporters called
+      it binding. The White House did not. In July, it told Congress that strikes had
+      started again. The Pentagon lists 25 American deaths in operations connected to the war,
+      according to a December 10 report. On December 20, the Senate failed to move
+      forward on its yearly defense bill. Most Democrats voted no because it did not limit
+      further strikes. Democrats take control of both chambers in January.
 sources:
   - name: "Congressional Record: the House debate and vote, December 10"
     url: https://www.govinfo.gov/content/pkg/CREC-2026-12-10/html/CREC-2026-12-10-pt1-PgH6842-2.htm
     kind: official
   - name: "Stars and Stripes: report on the House vote"
     url: https://www.stripes.com/theaters/us/2026-12-10/house-passes-war-powers-resolution-23724676.html
+    kind: news
+  - name: "CBS News: report on the June Senate vote"
+    url: https://www.cbsnews.com/news/senate-house-pass-iran-war-powers-resolution-trump/
+    kind: news
+  - name: "Defense News: what the June vote means"
+    url: https://www.defensenews.com/pentagon/2026/06/24/us-senate-joins-house-in-voting-to-halt-iran-war/
     kind: news
   - name: "CBS News: report on the November Senate vote"
     url: https://www.cbsnews.com/news/iran-war-powers-vote-senate-republicans/
@@ -52,6 +63,12 @@ sources:
     kind: news
   - name: "PBS News: report on the strikes that resumed in July"
     url: https://www.pbs.org/newshour/politics/watch-live-senate-democrats-block-1-trillion-annual-defense-bill-in-protest-over-iran-war
+    kind: news
+  - name: "CNBC: report on the defense bill vote"
+    url: https://www.cnbc.com/2026/12/22/us-iran-war-trump-defense-bill-hormuz.html
+    kind: news
+  - name: "Roll Call: report on the defense bill"
+    url: https://rollcall.com/2026/12/23/dems-plan-2027-war-hearings-as-republicans-want-2026-ndaa-vote
     kind: news
   - name: "Fox News: report on the administration's legal argument"
     url: https://www.foxnews.com/politics/trumps-iran-strikes-get-legal-cover-scholars-say-article-ii-playbook-spans-obama-era-beyond.amp

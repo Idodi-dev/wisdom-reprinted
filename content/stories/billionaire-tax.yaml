@@ -5,15 +5,16 @@ checkedOn: 2026-12-25
 status: developing
 summary: >-
   California voters turned down a one-time 5 percent tax on billionaires in the November
-  2026 election. The Associated Press called the result on November 9, with about 53 percent
-  voting no. The money would have gone mostly to health care. A union that backed the tax
+  2026 election. The Associated Press called the result on November 9, and the final count was
+  52 percent against and 48 percent for. The money would have gone mostly to health care. A union that backed the tax
   says it may try again in 2028, and two members of Congress want a yearly tax on
   billionaires across the country.
 background:
-  - heading: What the tax would have done
+  - heading: What the tax would do
     text: >-
       Most taxes fall on what people earn or spend. This one, Proposition 40, would have
-      fallen on what they own, such as stocks and businesses, minus their debts. It
+      fallen on what they own, such as stocks and businesses, minus their debts.
+      Real estate, pensions and retirement accounts were mostly left out. It
       covered Californians worth more than $1 billion, a group of a few hundred people
       at most. Ninety percent of the money was meant for health care, with the rest for
       education, food aid and running the tax.
@@ -37,6 +38,9 @@ background:
       above $1 billion at 5 percent every year. It would need the president's signature,
       and experts disagree about whether the Constitution allows it.
 sources:
+  - name: "California Secretary of State: certified election results (PDF)"
+    url: https://elections.cdn.sos.ca.gov/statewide-elections/2026-general/sov/06-sov-summary.pdf
+    kind: official
   - name: "California Legislative Analyst's Office: Proposition 40 explained"
     url: https://lao.ca.gov/BallotAnalysis/Proposition?number=40&year=2026
     kind: official

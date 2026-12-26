@@ -62,6 +62,8 @@ describe('errors', () => {
     ['background-length', 'background is under 150 words', (l) => (story(l).background = [{ heading: 'H', text: words(149) }])],
     ['background-length', 'background is over 450 words', (l) => (story(l).background = [{ heading: 'H', text: words(451) }])],
     ['heading-length', 'group heading is over 5 words', (l) => (story(l).groups[0]!.heading = words(6))],
+    ['heading-length', 'background heading is over 5 words', (l) => (story(l).background[0]!.heading = words(6))],
+    ['speaker', 'quote is credited to someone who did not write the document', (l) => (quote(l, 'one').person = 'james-madison')],
     ['note-length', 'context note is over 60 words', (l) => (quote(l, 'one').then = words(61))],
     ['note-length', 'link note is over 60 words', (l) => (story(l).groups[0]!.replies[0]!.link = words(61))],
     ['dates', 'impossible date', (l) => (story(l).eventDate = '2026-02-30')],
@@ -82,6 +84,7 @@ describe('warnings', () => {
   test('no essential founder', () => {
     const found = problemsAfter((l) => {
       for (const q of l.quotes.values()) q.person = 'modern-voice';
+      for (const d of l.documents.values()) d.author = 'modern-voice';
     });
     expect(found).toMatchObject([{ level: 'warning', rule: 'no-founder' }]);
   });
@@ -131,5 +134,14 @@ describe('loading files', () => {
   test('names the file and field when something is wrong', () => {
     expect(() => loadLibrary(folder('name: Abigail\nborn: soon\ndied: 1818\nbio: A writer.'))).toThrow(/abigail\.yaml.*born/s);
     expect(() => loadLibrary(folder('name: Abigail\nborn: 1744\ndied: 1818\nbio: A writer.\nboi: typo'))).toThrow(/abigail\.yaml.*boi/s);
+  });
+  test('a misattributed quote needs a source for its finding', () => {
+    const dir = folder('name: Abigail\nborn: 1744\ndied: 1818\nbio: A writer.');
+    expect(loadLibrary(dir).misattributed).toEqual([]);
+    const entry = '- quote: A fine line.\n  creditedTo: Abigail\n  finding: No evidence found.\n  sourceName: Archive\n';
+    writeFileSync(join(dir, 'misattributed.yaml'), `${entry}  sourceUrl: https://archive.example/\n`);
+    expect(loadLibrary(dir).misattributed).toMatchObject([{ creditedTo: 'Abigail' }]);
+    writeFileSync(join(dir, 'misattributed.yaml'), entry);
+    expect(() => loadLibrary(dir)).toThrow(/misattributed\.yaml.*sourceUrl/s);
   });
 });

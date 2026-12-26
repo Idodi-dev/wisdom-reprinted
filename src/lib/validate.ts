@@ -63,6 +63,9 @@ function checkQuote(quote: Quote, lib: Library, report: Report) {
 
   const doc = lib.documents.get(quote.document);
   if (!doc) return report('missing-ref', `No document called "${quote.document}".`);
+  if (quote.person !== doc.author && lib.people.has(quote.person) && lib.people.has(doc.author)) {
+    report('speaker', `"${doc.title}" is by "${doc.author}", not "${quote.person}".`);
+  }
 
   if (doc.rights === 'copyrighted') {
     if (quote.passage) report('copyright', 'Copyrighted works get a short excerpt only, with no passage.');
@@ -106,7 +109,7 @@ function checkStory(story: Story, lib: Library, today: Date, report: Report) {
   if (length < 60 || length > 120) report('summary-length', `The summary is ${length} words; it must be 60 to 120.`);
   const background = story.background.reduce((total, part) => total + wordCount(part.text), 0);
   if (background < 150 || background > 450) report('background-length', `The background is ${background} words; it must be 150 to 450.`);
-  for (const { heading } of story.groups) {
+  for (const { heading } of [...story.background, ...story.groups]) {
     if (wordCount(heading) > MAX_HEADING) report('heading-length', `"${heading}" is over ${MAX_HEADING} words.`);
   }
   checkDates(story, today, report);

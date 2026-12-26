@@ -1,5 +1,8 @@
 import { TOPICS, type Story, type Topic } from './schema.ts';
 
+/** Where readers report errors. */
+export const ISSUES = 'https://github.com/Idodi-dev/wisdom-reprinted/issues';
+
 /** Turn a site path into one that includes the folder the site is hosted under. */
 export function href(path: string, base: string = import.meta.env.BASE_URL): string {
   return `${base.replace(/\/+$/, '')}/${path.replace(/^\/+/, '')}`;
