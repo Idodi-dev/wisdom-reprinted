@@ -8,6 +8,7 @@ const MESSAGES = {
   too_young: 'You need to be 13 or older to join.',
   bad_request: "That didn't work. Reload the page and try again.",
   too_many: "You've reached the limit for now. Try again later.",
+  not_reviewer: "This page is only for the site's owner.",
   cancelled: "Sign-in was cancelled, so you're not signed in.",
   unavailable: "We can't reach the service right now. Try again in a few minutes.",
 } as const;
