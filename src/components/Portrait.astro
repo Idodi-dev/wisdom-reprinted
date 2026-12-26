@@ -1,0 +1,23 @@
+---
+import type { Person } from '../lib/schema.ts';
+import { href } from '../lib/site.ts';
+
+interface Props {
+  person: Person;
+  width: string;
+  /** Leave empty when the name is right beside the picture. */
+  alt?: string;
+}
+const { person, width, alt = '' } = Astro.props;
+---
+{person.portrait && (
+  <span class="portrait" style={`width: ${width}`}>
+    <img src={href(`/portraits/${person.id}.jpg`)} alt={alt} width="400" height="500" loading="lazy" decoding="async" />
+  </span>
+)}
+
+<style>
+  /* Paintings and photographs all print in the same brown ink, slightly out of line like the wordmark. */
+  .portrait { flex: none; display: block; isolation: isolate; overflow: clip; overflow-clip-margin: 0.5rem; background: #85694c; border-radius: 0.25rem; box-shadow: 0.2rem 0.18rem 0 var(--mark); }
+  img { display: block; width: 100%; height: auto; border-radius: inherit; mix-blend-mode: luminosity; }
+</style>

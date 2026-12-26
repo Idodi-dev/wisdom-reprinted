@@ -17,6 +17,8 @@ export const personSchema = z.strictObject({
   poll: z
     .strictObject({ source: text, url: z.url(), date: text, known: z.number(), positive: z.number() })
     .optional(),
+  /** The picture itself is public/portraits/<id>.jpg. Only add one that is free for anyone to use. */
+  portrait: z.strictObject({ credit: text, rights: text, sourceName: text, sourceUrl: z.url() }).optional(),
 });
 
 export const documentSchema = z.strictObject({

@@ -5,3 +5,8 @@ core: true
 bio: >-
   First Secretary of the Treasury, and the author of most of the Federalist Papers, the
   essays that argued for ratifying the Constitution.
+portrait:
+  credit: "John Trumbull, 1806"
+  rights: Public domain because of its age
+  sourceName: Wikimedia Commons
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Alexander_Hamilton_(NPG).jpg"

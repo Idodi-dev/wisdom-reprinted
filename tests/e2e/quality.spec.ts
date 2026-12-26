@@ -5,7 +5,9 @@ const paths = [
   '',
   'stories/settled-story/#r-first',
   'documents/sample-paper/',
+  'people/',
   'people/modern-voice/',
+  'people/james-madison/',
   'topics/ai/',
   'search/',
   'about/',
@@ -37,5 +39,24 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await expect(page.getByRole('link', { name: 'Is this the settled sample?' })).toBeVisible();
     const { violations } = await new AxeBuilder({ page }).analyze();
     expect(violations.flatMap((v) => v.nodes.map((n) => `${v.id}: ${n.html}`))).toEqual([]);
+  });
+}
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`the search box has a visible edge in ${colorScheme} mode`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme });
+    await page.goto('search/');
+    const contrast = await page.getByRole('searchbox').evaluate((box) => {
+      const light = (color: string) => {
+        const context = document.createElement('canvas').getContext('2d')!;
+        context.fillStyle = color;
+        context.fillRect(0, 0, 1, 1);
+        const [r, g, b] = [...context.getImageData(0, 0, 1, 1).data].map((v) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+        return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+      };
+      const [a, b] = [light(getComputedStyle(box).borderTopColor), light(getComputedStyle(document.body).backgroundColor)];
+      return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    });
+    expect(contrast).toBeGreaterThanOrEqual(3);
   });
 }

@@ -5,3 +5,8 @@ core: true
 bio: >-
   A leading framer of the Constitution, co-author of the Federalist Papers, member of
   the first House of Representatives and the fourth president.
+portrait:
+  credit: "John Vanderlyn, 1816"
+  rights: Public domain because of its age
+  sourceName: Wikimedia Commons
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:James_Madison.jpg"

@@ -1,0 +1,39 @@
+---
+import Portrait from '../../components/Portrait.astro';
+import Base from '../../layouts/Base.astro';
+import { speakers } from '../../lib/content.ts';
+import { href } from '../../lib/site.ts';
+---
+<Base title="People" description="Everyone quoted on Wisdom Reprinted, from the oldest to the most recent.">
+  <div class="wrap">
+    <h1>People</h1>
+    <p class="intro">Everyone quoted on this site, oldest first. See <a href={href('/about/#who')}>who gets quoted</a> for the rules.</p>
+    <ul>
+      {speakers().map(({ person, quotes }) => (
+        <li>
+          <Portrait person={person} width="6.5rem" />
+          <div>
+            <h2><a href={href(`/people/${person.id}/`)}>{person.name}</a></h2>
+            <p class="years">{person.born} to {person.died}</p>
+            <p>{person.bio}</p>
+            <p class="quiet">{quotes.length} {quotes.length === 1 ? 'quote' : 'quotes'}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .wrap { max-width: 64rem; padding-block: clamp(1.75rem, 4vw, 3rem) 2rem; }
+  h1 { font: 700 clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem)/1.06 var(--serif); letter-spacing: -0.028em; text-align: center; }
+  .intro { margin-top: 0.9rem; font-size: 1.125rem; text-align: center; text-wrap: balance; }
+  ul { margin-top: clamp(2rem, 5vw, 3.5rem); padding: 0; list-style: none; display: grid; gap: clamp(2rem, 4vw, 3rem) clamp(2rem, 5vw, 4rem); }
+  li { display: flex; align-items: flex-start; gap: 1.4rem; }
+  h2 { font: 700 1.5rem/1.2 var(--serif); letter-spacing: -0.018em; }
+  h2 a { color: inherit; text-decoration-color: var(--accent); }
+  .years { font: 600 1.0625rem/1.4 var(--serif); color: var(--accent); }
+  .years + p { margin-top: 0.4rem; line-height: 1.5; }
+  .quiet { margin-top: 0.4rem; }
+  @media (min-width: 48rem) { ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

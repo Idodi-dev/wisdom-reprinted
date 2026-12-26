@@ -37,3 +37,23 @@ export function activeTopics(stories: Story[]): { name: Topic; slug: string }[] 
     slug: name.toLowerCase().replaceAll(' ', '-'),
   }));
 }
+
+/** The first few sentences of a summary. A single letter and a period, as in "U.S.", does not end one. */
+export function firstSentences(text: string, count: number): string {
+  return text.split(/(?<=[.?!])(?<!\b[A-Z]\.)\s+/).slice(0, count).join(' ');
+}
+
+/** What to read next: the same topic first, then the newest. */
+export function moreStories(current: Story, stories: Story[], count: number): Story[] {
+  const others = stories.filter((story) => story.id !== current.id).sort((a, b) => b.eventDate.localeCompare(a.eventDate));
+  return [...others.filter((s) => s.topic === current.topic), ...others.filter((s) => s.topic !== current.topic)].slice(0, count);
+}
+
+/**
+ * Which side a short card quotes. Cards take turns, so no side is always shown first.
+ * When the record leans one way, the card shows the fuller side instead of the exception.
+ */
+export function previewSide(story: Story, index: number): number {
+  const sizes = story.groups.slice(0, 2).map((group) => group.replies.length);
+  return story.oneSidedNote ? sizes.indexOf(Math.max(...sizes)) : index % sizes.length;
+}

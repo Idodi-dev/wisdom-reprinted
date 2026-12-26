@@ -5,3 +5,8 @@ core: true
 bio: >-
   A printer, writer, inventor and diplomat who helped draft the Declaration of Independence
   and signed the Constitution.
+portrait:
+  credit: "Joseph-Siffred Duplessis, around 1785"
+  rights: Public domain because of its age
+  sourceName: Wikimedia Commons
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Joseph_Siffrein_Duplessis_-_Benjamin_Franklin_-_Google_Art_Project.jpg"

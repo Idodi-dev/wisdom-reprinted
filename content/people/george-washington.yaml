@@ -5,3 +5,8 @@ core: true
 bio: >-
   Commander of the Continental Army, president of the Constitutional Convention and the
   first president of the United States.
+portrait:
+  credit: "Gilbert Stuart, 1803"
+  rights: Public domain because of its age
+  sourceName: Wikimedia Commons
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Gilbert_Stuart_Williamstown_Portrait_of_George_Washington.jpg"

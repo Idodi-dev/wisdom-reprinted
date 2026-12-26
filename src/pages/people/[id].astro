@@ -1,16 +1,13 @@
 ---
 import NewTabLink from '../../components/NewTabLink.astro';
+import Portrait from '../../components/Portrait.astro';
 import Base from '../../layouts/Base.astro';
-import { getLibrary, newestFirst } from '../../lib/content.ts';
+import { getLibrary, newestFirst, speakers } from '../../lib/content.ts';
 import type { Person } from '../../lib/schema.ts';
 import { href, showKey } from '../../lib/site.ts';
 
 export function getStaticPaths() {
-  const { people, quotes, stories } = getLibrary();
-  const speakers = new Set(
-    [...stories.values()].flatMap((story) => story.groups.flatMap((group) => group.replies.map((reply) => quotes.get(reply.quote)!.person))),
-  );
-  return [...speakers].map((id) => ({ params: { id }, props: { person: people.get(id)! } }));
+  return speakers().map(({ person }) => ({ params: { id: person.id }, props: { person } }));
 }
 const { person } = Astro.props as { person: Person };
 const { quotes, documents, stories } = getLibrary();
@@ -29,6 +26,7 @@ const entries = [...quotes.values()]
 <Base title={person.name} description={person.bio} searchable>
   <header>
     <div class="wrap">
+      <Portrait person={person} width="clamp(8rem, 20vw, 10.5rem)" alt={`Portrait of ${person.name}`} />
       <h1>{person.name}</h1>
       <p class="years">{person.born} to {person.died}</p>
       <p class="bio">{person.bio}</p>
@@ -39,6 +37,12 @@ const entries = [...quotes.values()]
         </p>
       ) : (
         <p class="quiet">One of the six founders this site turns to first.</p>
+      )}
+      {person.portrait && (
+        <p class="quiet">
+          Portrait: {person.portrait.credit}. {person.portrait.rights}.{' '}
+          <NewTabLink href={person.portrait.sourceUrl}>{person.portrait.sourceName}</NewTabLink>
+        </p>
       )}
     </div>
   </header>
@@ -61,6 +65,7 @@ const entries = [...quotes.values()]
 
 <style>
   header { background: var(--wash); text-align: center; padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+  header :global(.portrait) { margin: 0 auto 1.6rem; }
   h1 { font: 700 clamp(2.25rem, 1.6rem + 2.8vw, 3.75rem)/1.05 var(--serif); letter-spacing: -0.028em; text-shadow: 0.055em 0.05em 0 var(--mark); }
   .years { margin-top: 0.75rem; font: 600 1.25rem/1.3 var(--serif); color: var(--accent); }
   .bio { max-width: 34rem; margin: 1rem auto 0; font-size: 1.1875rem; text-wrap: balance; }

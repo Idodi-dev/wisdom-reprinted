@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import type { Story } from '../../src/lib/schema.ts';
-import { activeTopics, formatDate, href, isStale, showKey } from '../../src/lib/site.ts';
+import { activeTopics, firstSentences, formatDate, href, isStale, moreStories, previewSide, showKey } from '../../src/lib/site.ts';
 
 test('href adds the base exactly once', () => {
   expect(href('/stories/a/', '/wisdom-reprinted')).toBe('/wisdom-reprinted/stories/a/');
@@ -29,4 +29,27 @@ test('only topics with stories get a tab, in the site order', () => {
     { name: 'Executive Power', slug: 'executive-power' },
     { name: 'Society', slug: 'society' },
   ]);
+});
+
+test('a short summary keeps whole sentences', () => {
+  expect(firstSentences('One vote. Two votes. Three votes.', 2)).toBe('One vote. Two votes.');
+  expect(firstSentences('It sued OpenAI, the maker of ChatGPT. Raw Story joined. The end.', 2)).toBe('It sued OpenAI, the maker of ChatGPT. Raw Story joined.');
+  expect(firstSentences('The U.S. Supreme Court ruled 6-3. It cost $1.5 billion. The end.', 2)).toBe('The U.S. Supreme Court ruled 6-3. It cost $1.5 billion.');
+  expect(firstSentences('Only one.', 2)).toBe('Only one.');
+});
+
+test('more stories start with the same topic, then the newest, and leave out the current one', () => {
+  const story = (id: string, topic: string, eventDate: string) => ({ id, topic, eventDate }) as Story;
+  const current = story('now', 'World', '2026-12-10');
+  const all = [story('old-world', 'World', '2026-01-01'), story('new', 'AI', '2026-12-20'), current, story('newer', 'Economy', '2026-12-22'), story('last', 'AI', '2025-01-01')];
+  expect(moreStories(current, all, 3).map((s) => s.id)).toEqual(['old-world', 'newer', 'new']);
+});
+
+test('short cards take turns showing each side, unless the record leans one way', () => {
+  const story = (replies: number[], oneSidedNote?: string) =>
+    ({ oneSidedNote, groups: replies.map((n) => ({ replies: Array(n).fill({}) })) }) as unknown as Story;
+  expect([0, 1, 2].map((i) => previewSide(story([3, 3, 1]), i))).toEqual([0, 1, 0]);
+  expect(previewSide(story([4]), 1)).toBe(0);
+  // Showing only the less common view would mislead, so a leaning story shows the fuller side.
+  expect([0, 1].map((i) => previewSide(story([2, 4], 'The record leans.'), i))).toEqual([1, 1]);
 });

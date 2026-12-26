@@ -211,3 +211,10 @@ If time runs short, cut the misattributed page first, then people pages, then th
 - Every public-domain quote opens to its full document with the passage highlighted, and every copyrighted one links to an authorized copy.
 - Every wider voice has recorded poll evidence.
 - You have read and approved every story.
+
+## Changes from the design review (December 2026)
+
+- **Homepage and topic pages:** the newest story leads with its full summary and a quote from each side. The rest show two sentences and one quote. Those cards take turns showing each side. If the record leans one way, the card shows the fuller side.
+- **Story pages:** links under the summary go straight to each side's quotes, and every story ends with three others.
+- **People page:** lists everyone quoted, oldest first.
+- **Portraits:** only images that are free for anyone to use, credited on the person's page. The picture is `public/portraits/<id>.jpg` (400 by 500 pixels, gray), and the credit goes under `portrait` in the person's file. The site prints them all in the same brown.

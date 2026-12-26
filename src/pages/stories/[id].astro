@@ -4,21 +4,23 @@ import Reply from '../../components/Reply.astro';
 import Base from '../../layouts/Base.astro';
 import { getLibrary } from '../../lib/content.ts';
 import type { Story } from '../../lib/schema.ts';
-import { formatDate } from '../../lib/site.ts';
+import { formatDate, href, moreStories } from '../../lib/site.ts';
 
 export function getStaticPaths() {
   return [...getLibrary().stories.values()].map((story) => ({ params: { id: story.id }, props: { story } }));
 }
 const { story } = Astro.props as { story: Story };
-const { quotes } = getLibrary();
+const { quotes, stories } = getLibrary();
 const replies = story.groups.flatMap((group) => group.replies);
 const voices = new Set(replies.map((reply) => quotes.get(reply.quote)!.person)).size;
 // The first two arguments oppose each other. Any others weigh both sides.
 const sides = story.groups.slice(0, 2);
 const others = story.groups.slice(2);
+const sources = [...story.sources].sort((a, b) => Number(b.kind === 'official') - Number(a.kind === 'official'));
+const sideId = (group: Story['groups'][number]) => `side-${story.groups.indexOf(group) + 1}`;
 const NUMBERS = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'];
 ---
-<Base title={story.question} description={story.summary} searchable>
+<Base title={story.question} description={story.summary} tab={story.topic} searchable>
   <header class="cover">
     <div class="wrap">
       <p class="dateline">
@@ -27,6 +29,10 @@ const NUMBERS = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eig
       </p>
       <h1>{story.question}</h1>
       <p class="lead">{story.summary}</p>
+      <nav class="jump" aria-label="Quotes in this story" data-pagefind-ignore>
+        <p>Go to the quotes</p>
+        <ul>{story.groups.map((group) => <li><a href={`#${sideId(group)}`}>{group.heading} <span>({group.replies.length})</span></a></li>)}</ul>
+      </nav>
     </div>
   </header>
 
@@ -38,7 +44,7 @@ const NUMBERS = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eig
     {story.background.map((part) => <><h3>{part.heading}</h3><p>{part.text}</p></>)}
     <div class="sources quiet" data-pagefind-ignore>
       <h3>News sources</h3>
-      <ul>{story.sources.map((source) => <li><NewTabLink href={source.url}>{source.name}</NewTabLink></li>)}</ul>
+      <ul>{sources.map((source) => <li><NewTabLink href={source.url}>{source.name}</NewTabLink></li>)}</ul>
       <p>{story.status === 'developing' ? 'Developing story' : 'Settled story'}, last checked {formatDate(story.checkedOn)}</p>
     </div>
   </section>
@@ -56,7 +62,7 @@ const NUMBERS = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eig
             {groups.map((group, i) => (
               <>
                 {groups === sides && i === 1 && <p class="divider" data-pagefind-ignore><span>vs.</span></p>}
-                <section>
+                <section id={sideId(group)}>
                   <h3 data-pagefind-ignore>{group.heading}</h3>
                   <div class="replies">
                     {group.replies.map((reply) => <Reply quoteId={reply.quote} link={reply.link} storyId={story.id} />)}
@@ -76,6 +82,18 @@ const NUMBERS = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eig
       <ul>{story.updates.map((update) => <li><time datetime={update.on}>{formatDate(update.on)}</time>: {update.text}</li>)}</ul>
     </section>
   )}
+
+  <section class="more wrap" aria-labelledby="more" data-pagefind-ignore>
+    <h2 id="more">More stories</h2>
+    <ul>
+      {moreStories(story, [...stories.values()], 3).map((other) => (
+        <li>
+          <p class="dateline quiet"><span class="topic">{other.topic}</span><time datetime={other.eventDate}>{formatDate(other.eventDate)}</time></p>
+          <h3><a href={href(`/stories/${other.id}/`)}>{other.question}</a></h3>
+        </li>
+      ))}
+    </ul>
+  </section>
 </Base>
 
 <script>
@@ -106,6 +124,7 @@ const NUMBERS = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eig
   .stale { margin-top: 1.25rem; padding: 0.8rem 1.1rem; background: var(--mark); border-radius: 0.5rem; font-weight: 600; }
   .sources { margin-top: 2.25rem; }
   .sources h3 { font-weight: 700; font-size: inherit; }
+  .sources :global(a) { display: inline-block; padding-block: 0.3rem; }
   .sources p { margin-top: 0.75rem; }
 
   /* A change of background marks the move from the present to the past. */
@@ -128,5 +147,20 @@ const NUMBERS = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eig
     .divider { flex-direction: column; padding-top: 0.7rem; }
     .divider::before { display: none; }
   }
+  .groups section { scroll-margin-top: 1.5rem; }
   .updates h2 { font-size: 1.125rem; margin-bottom: 0.5rem; }
+
+  .jump { max-width: 42rem; margin: 1.75rem auto 0; text-align: left; }
+  .jump p { font-weight: 700; }
+  .jump ul { margin-top: 0.6rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .jump a { display: block; border: 1px solid var(--on-cover); border-radius: 2rem; padding: 0.45rem 1.1rem; color: inherit; font-weight: 600; text-decoration: none; }
+  .jump a:hover { background: var(--on-cover); color: var(--cover); }
+  .jump span { font-weight: 400; }
+
+  .more { padding-block: clamp(2.75rem, 6vw, 4.5rem) 1rem; }
+  .more h2 { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.375rem); line-height: 1.15; letter-spacing: -0.025em; font-weight: 800; }
+  .more ul { margin-top: 1.5rem; display: grid; gap: 1.75rem clamp(1.5rem, 4vw, 3rem); }
+  .more h3 { margin-top: 0.35rem; font-size: 1.375rem; line-height: 1.22; letter-spacing: -0.018em; font-weight: 750; text-wrap: balance; }
+  .more h3 a { color: inherit; text-decoration-color: var(--accent); }
+  @media (min-width: 48rem) { .more ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 </style>

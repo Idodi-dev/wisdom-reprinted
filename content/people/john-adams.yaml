@@ -5,3 +5,8 @@ core: true
 bio: >-
   A leader of the push for independence, a diplomat in Europe, the first vice president and
   the second president.
+portrait:
+  credit: "Gilbert Stuart, around 1800 to 1815"
+  rights: Released for any use by the National Gallery of Art
+  sourceName: Wikimedia Commons
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Gilbert_Stuart,_John_Adams,_c._1800-1815,_NGA_42933.jpg"

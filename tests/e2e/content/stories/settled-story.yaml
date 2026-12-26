@@ -7,6 +7,7 @@ summary: "This sample summary exists only for automated tests and describes noth
 background:
   - { heading: What happened, text: "This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests. This sample background exists only for automated tests." }
 sources:
+  - { name: Sample news, url: https://example.com/news, kind: news }
   - { name: Sample court, url: https://example.com/ruling, kind: official }
 groups:
   - heading: One sample argument

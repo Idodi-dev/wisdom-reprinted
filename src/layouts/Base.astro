@@ -44,10 +44,11 @@ const fullTitle = title ? `${title} | Wisdom Reprinted` : 'Wisdom Reprinted';
       <div class="wrap">
         <nav class="site-links" aria-label="Site">
           <a href={href('/search/')}>Search</a>
+          <a href={href('/people/')}>People</a>
           <a href={href('/about/')}>How we choose</a>
         </nav>
         <a class="wordmark" href={href('/')}>Wisdom Reprinted</a>
-        <button class="theme" type="button">Use dark colors</button>
+        <button class="theme" type="button" aria-label="Use dark colors">Dark colors</button>
       </div>
     </header>
     <TopicTabs current={tab} />
@@ -67,7 +68,11 @@ const fullTitle = title ? `${title} | Wisdom Reprinted` : 'Wisdom Reprinted';
       const button = document.querySelector<HTMLButtonElement>('.theme')!;
       const system = matchMedia('(prefers-color-scheme: dark)');
       const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : system.matches);
-      const label = () => (button.textContent = isDark() ? 'Use light colors' : 'Use dark colors');
+      const label = () => {
+        const next = isDark() ? 'light' : 'dark';
+        button.textContent = `${next[0]!.toUpperCase()}${next.slice(1)} colors`;
+        button.setAttribute('aria-label', `Use ${next} colors`);
+      };
       button.addEventListener('click', () => {
         root.dataset.theme = isDark() ? 'light' : 'dark';
         try {
