@@ -1,7 +1,7 @@
 topic: World
 question: Who decides when America goes to war?
 eventDate: 2026-12-10
-checkedOn: 2026-12-24
+checkedOn: 2026-12-25
 status: developing
 summary: >-
   The House voted 213-208 on December 10, 2026 to tell President Trump to pull U.S. forces
@@ -36,7 +36,9 @@ background:
       On May 1, as the 60 days ran out, Trump told Congress that a ceasefire had ended
       the hostilities. In July, the White House told Congress that strikes had started
       again. The Pentagon lists 25 American deaths in operations connected to the war,
-      according to a December 10 report.
+      according to a December 10 report. On December 20, the Senate failed to move
+      forward on its yearly defense bill. Most Democrats voted no because it did not limit
+      further strikes.
 sources:
   - name: "Congressional Record: the House debate and vote, December 10"
     url: https://www.govinfo.gov/content/pkg/CREC-2026-12-10/html/CREC-2026-12-10-pt1-PgH6842-2.htm
@@ -52,6 +54,12 @@ sources:
     kind: news
   - name: "PBS News: report on the strikes that resumed in July"
     url: https://www.pbs.org/newshour/politics/watch-live-senate-democrats-block-1-trillion-annual-defense-bill-in-protest-over-iran-war
+    kind: news
+  - name: "CNBC: report on the defense bill vote"
+    url: https://www.cnbc.com/2026/12/22/us-iran-war-trump-defense-bill-hormuz.html
+    kind: news
+  - name: "Roll Call: report on the defense bill"
+    url: https://rollcall.com/2026/12/23/dems-plan-2027-war-hearings-as-republicans-want-2026-ndaa-vote
     kind: news
   - name: "Fox News: report on the administration's legal argument"
     url: https://www.foxnews.com/politics/trumps-iran-strikes-get-legal-cover-scholars-say-article-ii-playbook-spans-obama-era-beyond.amp

@@ -1,0 +1,18 @@
+# Background facts and where they were checked
+
+The "What was happening then" notes come mostly from the quoted documents themselves. These are the facts that needed another source. Checked December 25, 2026.
+
+| Note | Fact | Checked against |
+|---|---|---|
+| Eisenhower, pledge | Students can't be made to say the pledge; decided in 1943 | [West Virginia v. Barnette](https://www.law.cornell.edu/supremecourt/text/319/624) |
+| Eisenhower, 1954 letter | Written during the Army-McCarthy hearings; covered internal advice | [Executive privilege](https://en.wikipedia.org/wiki/Executive_privilege) |
+| Grant, 1875 | Asked for an amendment against public money for religious schools; much of the fight was about Catholic schools | [Blaine Amendment](https://en.wikipedia.org/wiki/Blaine_Amendment) |
+| Franklin, 1749 | His planned academy became the University of Pennsylvania | [University of Pennsylvania archives](https://archives.upenn.edu/exhibits/penn-history/brief-history/) |
+| Jefferson, wall of separation | Courts applied this part of the First Amendment to the states in the 1900s | [Incorporation of the Bill of Rights](https://en.wikipedia.org/wiki/Incorporation_of_the_Bill_of_Rights) |
+| Jefferson, dog of war | Sent ships in 1801 and told Congress that going beyond defense needed its approval | [Jefferson's first annual message](https://avalon.law.yale.edu/19th_century/jeffmes1.asp) |
+| Jefferson, Burr papers | Burr's lawyers asked the court for Jefferson's papers | [Burr conspiracy](https://en.wikipedia.org/wiki/Burr_conspiracy) |
+| Lincoln, inventions | Held a patent himself, issued in 1849 | [Lincoln's patent](https://en.wikipedia.org/wiki/Abraham_Lincoln%27s_patent) |
+| T. Roosevelt, copyright | A new copyright law passed in 1909 | [Copyright Act of 1909](https://en.wikipedia.org/wiki/Copyright_Act_of_1909) |
+| F. Roosevelt, Greer | The destroyer had tracked the submarine for hours before it fired | [USS Greer](https://en.wikipedia.org/wiki/USS_Greer_(DD-145)) |
+| F. Roosevelt, 1937 | The Court had ruled in 1935 that he couldn't fire a trade commissioner over policy | [Humphrey's Executor](https://en.wikipedia.org/wiki/Humphrey%27s_Executor_v._United_States) |
+| F. Roosevelt, 1938 | Spending was cut in 1937 in an effort to balance the budget | [Recession of 1937–1938](https://en.wikipedia.org/wiki/Recession_of_1937%E2%80%931938) |

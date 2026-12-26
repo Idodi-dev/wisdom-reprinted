@@ -1,7 +1,7 @@
 topic: Executive Power
 question: How much control should a president have over independent agencies?
 eventDate: 2026-06-29
-checkedOn: 2026-12-24
+checkedOn: 2026-12-25
 status: settled
 summary: >-
   The Supreme Court ruled 6-3 on June 29, 2026 that a president can fire the leaders of the
@@ -37,15 +37,20 @@ background:
   - heading: What happens next
     text: >-
       The FTC is not the only agency with this kind of protection, so the ruling could
-      reach further. The Court left some questions open, including whether the same rule applies to
-      the Federal Reserve, which sets interest rates. The larger argument is much older. In
-      1789, the very first Congress debated who should be able to remove a government official.
+      reach further. The Federal Reserve, which sets interest rates, is being treated
+      differently. In a second case that same day, the Court let Fed governor Lisa Cook stay
+      in her job while her lawsuit continues. It said the Fed has a long history of
+      independence. The larger argument is much older. In 1789, the very first Congress
+      debated who should be able to remove a government official.
 sources:
   - name: "Supreme Court of the United States: Trump v. Slaughter (PDF)"
     url: https://www.supremecourt.gov/opinions/25pdf/609us2r62_g314.pdf
     kind: official
   - name: "Legal Information Institute, Cornell: full text of the opinions"
     url: https://www.law.cornell.edu/supremecourt/text/25-332
+    kind: official
+  - name: "Legal Information Institute, Cornell: Trump v. Cook, the Federal Reserve case"
+    url: https://www.law.cornell.edu/supremecourt/text/25A312
     kind: official
   - name: "Ballotpedia News: report on the ruling"
     url: https://news.ballotpedia.org/2026/07/01/u-s-supreme-court-rules-6-3-for-presidential-removal-of-independent-agency-commissioners/
