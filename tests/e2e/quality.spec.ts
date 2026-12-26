@@ -43,10 +43,14 @@ for (const colorScheme of ['light', 'dark'] as const) {
 }
 
 for (const colorScheme of ['light', 'dark'] as const) {
-  test(`the search box has a visible edge in ${colorScheme} mode`, async ({ page }) => {
+  test(`the search box stands out in ${colorScheme} mode`, async ({ page }) => {
     await page.emulateMedia({ colorScheme });
     await page.goto('search/');
-    const contrast = await page.getByRole('searchbox').evaluate((box) => {
+    const box = page.getByRole('searchbox');
+    await expect(box).toHaveCSS('border-top-width', '2px');
+    const fills = await box.evaluate((el) => [getComputedStyle(el).backgroundColor, getComputedStyle(document.body).backgroundColor]);
+    expect(fills[0]).not.toBe(fills[1]);
+    const contrast = await box.evaluate((box) => {
       const light = (color: string) => {
         const context = document.createElement('canvas').getContext('2d')!;
         context.fillStyle = color;
@@ -57,6 +61,6 @@ for (const colorScheme of ['light', 'dark'] as const) {
       const [a, b] = [light(getComputedStyle(box).borderTopColor), light(getComputedStyle(document.body).backgroundColor)];
       return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
     });
-    expect(contrast).toBeGreaterThanOrEqual(3);
+    expect(contrast).toBeGreaterThanOrEqual(4.5);
   });
 }

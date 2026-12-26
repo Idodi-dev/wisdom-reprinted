@@ -136,3 +136,11 @@ test('a portrait loads and is credited, and a person without one still has a ful
   await expect(page.locator('main img')).toHaveCount(0);
   await expect(page.locator('h1')).toHaveText('Modern Voice');
 });
+
+test('if the search tool fails to load, the page says so instead of showing nothing', async ({ page }) => {
+  await page.goto('search/');
+  await expect(page.getByText('Search did not load')).toBeHidden();
+  await page.route('**/pagefind/**', (route) => route.fulfill({ status: 404, body: '' }));
+  await page.reload();
+  await expect(page.getByText('Search did not load')).toBeVisible();
+});
