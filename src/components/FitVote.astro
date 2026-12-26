@@ -1,0 +1,33 @@
+---
+interface Props {
+  storyId: string;
+  quoteId: string;
+}
+const { storyId, quoteId } = Astro.props;
+---
+<div class="fit" data-story={storyId} data-quote={quoteId} data-pagefind-ignore>
+  <p class="ask" id={`fit-${quoteId}`}>Does this quote fit the story?</p>
+  <div class="answers" role="group" aria-labelledby={`fit-${quoteId}`}>
+    <button type="button" data-fits="true" aria-pressed="false">Fits</button>
+    <button type="button" data-fits="false" aria-pressed="false">Doesn't fit</button>
+    <p class="score quiet"></p>
+  </div>
+  <p class="problem" hidden></p>
+</div>
+
+<script>
+  import { startVoting } from '../lib/community/votes.ts';
+  startVoting();
+</script>
+
+<style>
+  .fit { margin-top: 1.5rem; padding-top: 1.1rem; border-top: 1px solid var(--line); }
+  :global(html:not([data-js])) .fit { display: none; }
+  .ask { font-size: 0.9375rem; font-weight: 700; }
+  .answers { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin-top: 0.6rem; min-height: 2.5rem; }
+  button { border: 1px solid var(--accent); border-radius: 0.4rem; padding: 0.45rem 1rem; color: var(--accent); font-weight: 600; font-size: 0.9375rem; line-height: 1.5; }
+  button:hover { background: var(--mark); }
+  button[aria-pressed='true'] { background: var(--accent); color: var(--paper); }
+  .problem { margin-top: 0.5rem; font-size: 0.9375rem; font-weight: 600; }
+  .off .answers { display: none; }
+</style>
