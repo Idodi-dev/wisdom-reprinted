@@ -1,6 +1,7 @@
 ---
 import NewTabLink from '../components/NewTabLink.astro';
 import Base from '../layouts/Base.astro';
+import { community } from '../lib/community/config.ts';
 import { href, ISSUES } from '../lib/site.ts';
 ---
 <Base title="How we choose" description="The rules behind the stories, quotes and speakers on Wisdom Reprinted.">
@@ -25,6 +26,14 @@ import { href, ISSUES } from '../lib/site.ts';
     <p>Headlines are questions, and news summaries stick to sourced facts. When the past was divided, we show the disagreement. Sides are named for arguments, never for parties.</p>
     <p>Sometimes most of the record points one way. A story may lean then, but only if at least three quarters of the quotes that pass our tests agree, from at least three speakers. The page says so, and still includes the strongest reply we found from the other side.</p>
     <p>We never claim to know which side a speaker would take today.</p>
+
+    {community && (
+      <>
+        <h2>What votes do</h2>
+        <p>Members can say whether a quote fits its story. Once a quote has 10 votes, its score can move it up or down on its own side. We update the order once a day.</p>
+        <p>Votes never rank one side against the other, and a low score never removes a quote. It tells us to check that quote again.</p>
+      </>
+    )}
 
     <h2>News</h2>
     <p>Each story relies on an official document or at least two separate news outlets, all linked on the page. It also shows when we last checked it. If a story is still developing and nobody has checked it for more than 14 days, a notice says it may be out of date.</p>

@@ -12,6 +12,8 @@ const paths = [
   'search/',
   'about/',
   'misattributed/',
+  'account/',
+  'privacy/',
 ];
 
 for (const path of paths) {

@@ -4,6 +4,7 @@ import '@fontsource-variable/source-serif-4/opsz.css';
 import '../styles/global.css';
 import NewTabLink from '../components/NewTabLink.astro';
 import TopicTabs from '../components/TopicTabs.astro';
+import { community } from '../lib/community/config.ts';
 import type { Topic } from '../lib/schema.ts';
 import { href, ISSUES } from '../lib/site.ts';
 
@@ -14,8 +15,10 @@ interface Props {
   tab?: Topic | 'All stories';
   /** Whether the search page should find this page. */
   searchable?: boolean;
+  /** Ask search engines to leave this page out. */
+  noindex?: boolean;
 }
-const { title, description, tab, searchable = false } = Astro.props;
+const { title, description, tab, searchable = false, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} | Wisdom Reprinted` : 'Wisdom Reprinted';
 ---
 <!doctype html>
@@ -27,11 +30,13 @@ const fullTitle = title ? `${title} | Wisdom Reprinted` : 'Wisdom Reprinted';
     <meta name="description" content={description} />
     <meta property="og:title" content={title ?? 'Wisdom Reprinted'} />
     <meta property="og:description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <script is:inline>
-      // Runs before the page is drawn, so the saved theme never flashes.
+      // Runs before the page is drawn, so the saved theme and "Sign in" never flash.
       document.documentElement.dataset.js = '';
       try {
+        if (localStorage.getItem('wisdom-session')) document.documentElement.dataset.member = '';
         const saved = localStorage.getItem('theme');
         if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
       } catch {}
@@ -45,10 +50,13 @@ const fullTitle = title ? `${title} | Wisdom Reprinted` : 'Wisdom Reprinted';
         <nav class="site-links" aria-label="Site">
           <a href={href('/search/')}>Search</a>
           <a href={href('/people/')}>People</a>
-          <a href={href('/about/')}>How we choose</a>
+          <a class:list={{ roomy: community }} href={href('/about/')}>How we choose</a>
         </nav>
         <a class="wordmark" href={href('/')}>Wisdom Reprinted</a>
-        <button class="theme" type="button" aria-label="Use dark colors">Dark colors</button>
+        <div class="tools">
+          {community && <a class="account-link" href={href('/account/')}><span class="when-out">Sign in</span><span class="when-in">Account</span></a>}
+          <button class="theme" type="button" aria-label="Use dark colors">Dark colors</button>
+        </div>
       </div>
     </header>
     <TopicTabs current={tab} />
@@ -59,6 +67,7 @@ const fullTitle = title ? `${title} | Wisdom Reprinted` : 'Wisdom Reprinted';
         <p class="footer-links">
           <a href={href('/about/')}>How we choose</a>
           <a href={href('/misattributed/')}>Misattributed quotes</a>
+          {community && <a href={href('/privacy/')}>Privacy</a>}
           <NewTabLink href={ISSUES}>Report an error</NewTabLink>
         </p>
       </div>

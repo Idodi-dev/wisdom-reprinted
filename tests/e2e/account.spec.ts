@@ -1,0 +1,141 @@
+import { expect, test, type Page } from '@playwright/test';
+import { signedIn, startService } from './service.ts';
+
+const google = (page: Page) => page.getByRole('button', { name: 'Continue with Google' });
+const join = async (page: Page, name: string) => {
+  await page.getByLabel('Public name').fill(name);
+  await page.getByLabel("I'm 13 or older").check();
+  await page.getByRole('button', { name: 'Join' }).click();
+};
+const votesSent = (service: { calls: { name: string }[] }) => service.calls.filter((call) => call.name === 'cast_vote').length;
+
+test('someone new signs in with Google, chooses a name and joins', async ({ page }) => {
+  const service = await startService(page, { taken: ['Anna'] });
+  await page.goto('');
+  await page.getByRole('link', { name: 'Sign in' }).click();
+  await expect(page.locator('main').getByRole('link', { name: /privacy/i })).toBeVisible();
+  await google(page).click();
+  await page.getByRole('link', { name: 'Yes' }).click();
+
+  await expect(page).toHaveURL(/\/account\/$/);
+  await join(page, 'Anna');
+  await expect(page.getByText('That name is taken. Try another one.')).toBeVisible();
+  await expect(page.getByLabel('Public name')).toHaveValue('Anna');
+  await expect(page.getByLabel('Public name')).toHaveAttribute('aria-invalid', 'true');
+  await join(page, 'Anna B');
+  await expect(page.getByRole('heading', { name: 'Signed in as Anna B' })).toBeFocused();
+  expect(service.calls.filter((call) => call.name === 'join_site').at(-1)!.args).toEqual({ p_name: 'Anna B', p_is_13: true });
+  await expect(page.getByRole('banner').getByRole('link', { name: 'Account' })).toBeVisible();
+});
+
+test('nobody joins without saying they are 13 or older, and anyone can back out', async ({ page }) => {
+  const service = await startService(page);
+  await signedIn(page);
+  await page.goto('account/');
+  await page.getByLabel('Public name').fill('Young Reader');
+  await page.getByRole('button', { name: 'Join' }).click();
+  await expect(page.getByText('You need to be 13 or older to join.')).toBeVisible();
+  expect(service.calls.some((call) => call.name === 'join_site')).toBe(false);
+
+  await page.getByRole('button', { name: 'Cancel and remove my sign-in' }).click();
+  await expect(page.getByText('Your sign-in is removed.')).toBeVisible();
+  expect(service.calls.at(-1)!.name).toBe('delete_my_account');
+  await expect(page.getByRole('banner').getByRole('link', { name: 'Sign in' })).toBeVisible();
+});
+
+test('a vote made while signed out is counted once after joining', async ({ page }) => {
+  const service = await startService(page, { scores: { zephyr: [2, 3] } });
+  await page.goto('stories/settled-story/');
+  await page.locator('#r-zephyr .fit').getByRole('button', { name: 'Fits', exact: true }).click();
+  await expect(page.getByText('Your vote will be counted once you sign in.')).toBeVisible();
+  await google(page).click();
+  await page.getByRole('link', { name: 'Yes' }).click();
+  await join(page, 'Anna');
+
+  await expect(page).toHaveURL(/stories\/settled-story\/#r-zephyr$/);
+  await expect(page.locator('#r-zephyr .score')).toHaveText('3 of 4 readers say it fits');
+  await expect(page.locator('#r-zephyr')).toBeInViewport();
+  expect(votesSent(service)).toBe(1);
+  await page.goBack();
+  await page.goForward();
+  await page.goto('account/');
+  await expect(page.getByRole('heading', { name: 'Signed in as Anna' })).toBeVisible();
+  expect(votesSent(service)).toBe(1);
+});
+
+test('a waiting vote never sends anyone to another site', async ({ page }) => {
+  await startService(page, { name: 'Anna' });
+  await signedIn(page);
+  for (const returnTo of ['https://evil.example/', '//evil.example/', '/another-project/', 'javascript:alert(1)']) {
+    await page.goto('privacy/');
+    await page.evaluate((to) => sessionStorage.setItem('wisdom-pending-vote', JSON.stringify({ story: 'a', quote: 'b', fits: true, returnTo: to })), returnTo);
+    await page.goto('account/');
+    await expect(page.getByRole('heading', { name: 'Signed in as Anna' })).toBeVisible();
+    await expect(page).toHaveURL(/\/wisdom-reprinted\/account\/$/);
+  }
+});
+
+test('turning Google down leads back to a page that says so', async ({ page }) => {
+  await startService(page);
+  await page.goto('account/');
+  await google(page).click();
+  await page.getByRole('link', { name: 'No' }).click();
+  await expect(page.getByText("Sign-in was cancelled, so you're not signed in.")).toBeVisible();
+  await expect(google(page)).toBeVisible();
+  await expect(page).toHaveURL(/\/account\/$/);
+});
+
+test('a member can sign out', async ({ page }) => {
+  await startService(page, { name: 'Anna' });
+  await signedIn(page);
+  await page.goto('account/');
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await expect(google(page)).toBeVisible();
+  await expect(page.getByRole('banner').getByRole('link', { name: 'Sign in' })).toBeVisible();
+  await page.reload();
+  await expect(google(page)).toBeVisible();
+});
+
+test('deleting an account takes a second press, then says what is gone', async ({ page }) => {
+  const service = await startService(page, { name: 'Anna', mine: { first: true } });
+  await signedIn(page);
+  await page.goto('account/');
+  await page.getByRole('button', { name: 'Delete my account' }).click();
+  await page.getByRole('button', { name: 'Keep it' }).click();
+  expect(service.name).toBe('Anna');
+  await page.getByRole('button', { name: 'Delete my account' }).click();
+  await page.getByRole('button', { name: 'Yes, delete it' }).click();
+  await expect(page.getByText('Your account and votes are deleted.')).toBeVisible();
+  expect(service.name).toBeUndefined();
+  await expect(google(page)).toBeVisible();
+});
+
+test('if the service is down, the account page says so and keeps the sign-in', async ({ page }) => {
+  const service = await startService(page, { name: 'Anna', down: true });
+  await signedIn(page);
+  await page.goto('account/');
+  await expect(page.getByText("We can't reach the service right now.")).toBeVisible();
+  service.down = false;
+  await page.getByRole('button', { name: 'Try again' }).click();
+  await expect(page.getByRole('heading', { name: 'Signed in as Anna' })).toBeVisible();
+});
+
+test('search engines skip the account page, and the privacy page is easy to find', async ({ page }) => {
+  await page.goto('account/');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Privacy' }).click();
+  await expect(page.locator('h1')).toHaveText('Privacy');
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  await page.goto('about/');
+  await expect(page.getByRole('heading', { name: 'What votes do' })).toBeVisible();
+});
+
+test('the links at the top stay on one row on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('');
+  const banner = page.getByRole('banner');
+  const tops = await banner.locator('a:visible, button:visible').evaluateAll((all) => all.slice(0).map((el) => Math.round(el.getBoundingClientRect().top)));
+  expect(new Set(tops).size).toBe(2); // The site's name, then one row.
+  await expect(banner.getByRole('link', { name: 'Sign in' })).toBeVisible();
+  await expect(page.getByRole('contentinfo').getByRole('link', { name: 'How we choose' })).toBeVisible();
+});
