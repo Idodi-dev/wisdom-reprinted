@@ -1,0 +1,11 @@
+name: Ulysses S. Grant
+born: 1822
+died: 1885
+bio: >-
+  The general who led the Union to victory in the Civil War and the 18th president.
+poll:
+  source: YouGov Ratings
+  url: https://yougov.com/en-us/ratings/US-presidents
+  date: Q3 2026
+  known: 91
+  positive: 58
