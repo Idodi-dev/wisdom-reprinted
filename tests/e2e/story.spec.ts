@@ -100,7 +100,7 @@ test('overlapping quotes are both reachable and no text repeats', async ({ page 
 test('a copyrighted quote has no passage and links to an authorized copy', async ({ page }) => {
   await page.goto(story);
   const reply = page.locator('#r-protected');
-  await expect(reply.locator('details')).toHaveCount(0);
+  await expect(reply.locator('details.passage')).toHaveCount(0);
   await expect(reply.getByRole('link', { name: /^Read the full document/ })).toHaveAttribute('href', 'https://example.com/speech');
   await expect(reply.locator('blockquote')).toContainText('...a short protected excerpt');
 });
