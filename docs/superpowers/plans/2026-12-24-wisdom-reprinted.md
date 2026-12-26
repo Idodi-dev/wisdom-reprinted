@@ -265,7 +265,7 @@ e2e tests in `story.spec.ts`:
 - [x] **Step 2:** Add each story with the procedure in Task 4, one commit per story. For Free Speech or AI, consider Silence Dogood No. 8: `proof: quoting`, original author Thomas Gordon ("Cato"), with the attribution checked against a second source.
 - [x] **Step 3:** For each wider voice, record poll numbers in the person's file. Starting data is in the spec. For King, link to an authorized copy and complete `check`.
 - [x] **Step 4:** Run `npm run build`. Expected: no errors, and any warning is explained in the pull request.
-- [ ] **Step 5: OWNER** Read the four stories, cut weak quotes and adjust the notes in the `day-2` pull request.
+- [x] **Step 5: OWNER** Read the four stories, cut weak quotes and adjust the notes in the `day-2` pull request.
 
 ---
 
@@ -273,9 +273,9 @@ e2e tests in `story.spec.ts`:
 
 ### Task 7: Last three stories
 
-- [ ] **Step 1: OWNER** Offer candidates as in Task 6: one for Society, and two from any topic, favoring whichever has the most significant recent news.
-- [ ] **Step 2:** Add them with the procedure in Task 4. For Society, include wider voices such as Douglass.
-- [ ] **Step 3:** Count the whole set: 8 stories, about 40 quotes, at least 5 topics. No one person should supply more than a quarter of the replies. If someone does, look for other voices that pass the tests.
+- [x] **Step 1: OWNER** Offer candidates as in Task 6: one for Society, and two from any topic, favoring whichever has the most significant recent news.
+- [x] **Step 2:** Add them with the procedure in Task 4. For Society, include wider voices such as Douglass.
+- [x] **Step 3:** Count the whole set: 8 stories, about 40 quotes, at least 5 topics. No one person should supply more than a quarter of the replies. If someone does, look for other voices that pass the tests.
 - [ ] **Step 4: OWNER** Read and cut.
 
 ### Task 8: Topics, people and search
