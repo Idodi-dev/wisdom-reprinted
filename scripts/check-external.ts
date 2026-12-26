@@ -7,7 +7,7 @@ const urls = [
   ...new Set([
     ...[...library.stories.values()].flatMap((story) => story.sources.map((source) => source.url)),
     ...[...library.documents.values()].flatMap((doc) => [doc.archiveUrl, doc.secondSourceUrl ?? []].flat()),
-    ...[...library.people.values()].flatMap((person) => person.poll?.url ?? []),
+    ...[...library.people.values()].flatMap((person) => [person.poll?.url ?? [], person.portrait?.sourceUrl ?? []].flat()),
     ...library.misattributed.map((entry) => entry.sourceUrl),
   ]),
 ];

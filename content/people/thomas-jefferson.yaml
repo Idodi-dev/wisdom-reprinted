@@ -5,3 +5,8 @@ core: true
 bio: >-
   The main author of the Declaration of Independence, the first secretary of state and the
   third president.
+portrait:
+  credit: "Rembrandt Peale, 1800"
+  rights: Public domain because of its age
+  sourceName: Wikimedia Commons
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Official_Presidential_portrait_of_Thomas_Jefferson_(by_Rembrandt_Peale,_1800).jpg"

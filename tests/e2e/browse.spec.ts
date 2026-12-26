@@ -93,3 +93,54 @@ test('a mistyped address leads back to the stories', async ({ page }) => {
   await page.getByRole('main').getByRole('link', { name: 'See all stories' }).click();
   await expect(page.locator('h1')).toHaveText('Old words for present questions');
 });
+
+test('the newest story leads the home page and the rest are shorter', async ({ page }) => {
+  await page.goto('');
+  const cards = page.locator('.stories article');
+  await expect(cards).toHaveCount(2);
+  await expect(cards.nth(0).locator('blockquote')).toHaveCount(2);
+  await expect(cards.nth(1).locator('blockquote')).toHaveCount(1);
+  await expect(cards.nth(0)).toContainText('simply adds a few more words');
+  await expect(cards.nth(1)).not.toContainText('simply adds a few more words');
+  await expect(page.getByRole('heading', { name: 'The past weighs in' })).toHaveCount(1);
+});
+
+test('every card has a link straight to its quotes', async ({ page }) => {
+  await page.goto('');
+  const links = page.getByRole('main').getByRole('link', { name: 'Read 4 quotes from both sides' });
+  await expect(links).toHaveCount(2);
+  await expect(links.nth(1)).toHaveAccessibleDescription('Is this the settled sample?');
+  await links.nth(1).click();
+  await expect(page).toHaveURL(/stories\/settled-story\/#past$/);
+  await expect(page.getByRole('heading', { name: 'The past weighs in' })).toBeInViewport();
+});
+
+test('the people page lists everyone quoted, oldest first', async ({ page }) => {
+  await page.goto('');
+  await page.getByRole('banner').first().getByRole('link', { name: 'People' }).click();
+  await expect(page.locator('h1')).toHaveText('People');
+  await expect(page.locator('main h2')).toHaveText(['James Madison', 'Modern Voice']);
+  await expect(page.getByText('3 quotes')).toBeVisible();
+  await expect(page.getByText('1 quote', { exact: true })).toBeVisible();
+  await page.getByRole('main').getByRole('link', { name: 'Modern Voice' }).click();
+  await expect(page.locator('h1')).toHaveText('Modern Voice');
+});
+
+test('a portrait loads and is credited, and a person without one still has a full page', async ({ page }) => {
+  await page.goto('people/james-madison/');
+  const portrait = page.getByRole('img', { name: 'Portrait of James Madison' });
+  await expect(portrait).toBeVisible();
+  await expect.poll(() => portrait.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  await expect(page.getByRole('link', { name: /^Sample museum/ })).toHaveAttribute('href', 'https://example.com/portrait');
+  await page.goto('people/modern-voice/');
+  await expect(page.locator('main img')).toHaveCount(0);
+  await expect(page.locator('h1')).toHaveText('Modern Voice');
+});
+
+test('if the search tool fails to load, the page says so instead of showing nothing', async ({ page }) => {
+  await page.goto('search/');
+  await expect(page.getByText('Search did not load')).toBeHidden();
+  await page.route('**/pagefind/**', (route) => route.fulfill({ status: 404, body: '' }));
+  await page.reload();
+  await expect(page.getByText('Search did not load')).toBeVisible();
+});

@@ -1,52 +1,68 @@
 ---
+import Portrait from './Portrait.astro';
 import { getLibrary } from '../lib/content.ts';
 import type { Story } from '../lib/schema.ts';
-import { formatDate, href, showKey } from '../lib/site.ts';
+import { firstSentences, formatDate, href, showKey } from '../lib/site.ts';
 
 interface Props {
   story: Story;
+  /** The first story on a page gets the full summary and a quote from each side. */
+  lead?: boolean;
+  /** Which side a shorter card quotes. */
+  side?: number;
 }
-const { story } = Astro.props;
+const { story, lead = false, side = 0 } = Astro.props;
 const { people, quotes, documents } = getLibrary();
 const count = story.groups.reduce((total, group) => total + group.replies.length, 0);
-// One quote from each of the first two arguments, so the preview is balanced too.
-const previews = story.groups.slice(0, 2).map((group) => {
+const sides = story.groups.slice(0, 2);
+const previews = (lead ? sides : [sides[side]!]).map((group) => {
   const quote = quotes.get(group.replies[0]!.quote)!;
-  return { quote, name: people.get(quote.person)!.name, year: documents.get(quote.document)!.year };
+  return { quote, person: people.get(quote.person)!, year: documents.get(quote.document)!.year };
 });
+const path = `/stories/${story.id}/`;
 ---
-<article>
+<article class:list={{ lead }}>
   <div class="news">
     <p class="dateline"><span class="topic">{story.topic}</span><time datetime={story.eventDate}>{formatDate(story.eventDate)}</time></p>
-    <h2><a href={href(`/stories/${story.id}/`)}>{story.question}</a></h2>
-    <p>{story.summary}</p>
+    <h2 id={`story-${story.id}`}><a href={href(path)}>{story.question}</a></h2>
+    <p>{lead ? story.summary : firstSentences(story.summary, 2)}</p>
   </div>
   <div class="past">
-    <h3>The past weighs in</h3>
-    {previews.map(({ quote, name, year }) => (
+    {lead && <h3>The past weighs in</h3>}
+    {previews.map(({ quote, person, year }) => (
       <figure>
         <blockquote>“{showKey(quote.key)}”</blockquote>
-        <figcaption>{name}, {year}</figcaption>
+        <figcaption><Portrait person={person} width="2.5rem" />{person.name}, {year}</figcaption>
       </figure>
     ))}
-    <p class="quiet">{count} quotes in this story</p>
+    <p class="all"><a href={href(`${path}#past`)} aria-describedby={`story-${story.id}`}>{sides.length > 1 ? `Read ${count} quotes from both sides` : `Read all ${count} quotes`}</a></p>
   </div>
 </article>
 
 <style>
-  article { display: grid; border-radius: 0.75rem; overflow: hidden; }
-  .news { background: var(--cover); color: var(--on-cover); padding: clamp(1.5rem, 4vw, 3rem); display: grid; gap: 1rem; align-content: center; }
+  article { display: grid; grid-template-rows: auto 1fr; border-radius: 0.75rem; overflow: hidden; --pad: clamp(1.5rem, 2.4vw, 2rem); }
+  .news { background: var(--cover); color: var(--on-cover); padding: var(--pad); display: grid; gap: 0.75rem; align-content: start; }
   .dateline { color: var(--on-cover-quiet); }
-  h2 { font-size: clamp(1.625rem, 1.2rem + 1.9vw, 2.625rem); line-height: 1.1; letter-spacing: -0.028em; font-weight: 800; text-wrap: balance; }
+  .news > p { text-wrap: pretty; }
+  h2 { font-size: clamp(1.4375rem, 1.3rem + 0.7vw, 1.75rem); line-height: 1.14; letter-spacing: -0.024em; font-weight: 800; text-wrap: balance; }
   h2 a { color: inherit; text-decoration: none; }
   h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
   h2 a:focus-visible { outline-color: var(--on-cover); }
-  .past { background: var(--wash); padding: clamp(1.5rem, 4vw, 3rem); display: grid; gap: 1.5rem; align-content: center; }
+  .past { background: var(--wash); padding: var(--pad); display: flex; flex-direction: column; gap: 1.4rem; }
   h3 { font: 700 1.5rem/1.15 var(--serif); letter-spacing: -0.02em; text-shadow: 0.07em 0.06em 0 var(--mark); }
   figure { margin: 0; }
   blockquote { font: 400 1.1875rem/1.42 var(--serif); }
-  figcaption { margin-top: 0.4rem; font-weight: 650; font-size: 0.9375rem; color: var(--accent); }
+  figcaption { margin-top: 0.8rem; display: flex; align-items: center; gap: 0.8rem; font-weight: 650; font-size: 0.9375rem; color: var(--accent); }
+  .all { margin-top: auto; }
+  .all a { display: inline-block; padding-block: 0.25rem; font-weight: 650; }
+
+  .lead { --pad: clamp(1.5rem, 4vw, 3rem); }
+  .lead .news { gap: 1rem; }
+  .lead h2 { font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.875rem); line-height: 1.08; letter-spacing: -0.03em; }
   @media (min-width: 58rem) {
-    article { grid-template-columns: 1.15fr 1fr; }
+    .lead { grid-template: auto / 1.15fr 1fr; }
+    .lead .news, .lead .past { align-content: center; justify-content: center; }
+    .lead .news { justify-content: stretch; }
+    .lead .all { margin-top: 0; }
   }
 </style>

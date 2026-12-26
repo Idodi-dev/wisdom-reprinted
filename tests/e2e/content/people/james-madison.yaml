@@ -3,3 +3,4 @@ born: 1751
 died: 1836
 core: true
 bio: Sample biography.
+portrait: { credit: "Sample painter, 1816", rights: Sample rights, sourceName: Sample museum, sourceUrl: https://example.com/portrait }

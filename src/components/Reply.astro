@@ -1,5 +1,6 @@
 ---
 import NewTabLink from './NewTabLink.astro';
+import Portrait from './Portrait.astro';
 import { getLibrary } from '../lib/content.ts';
 import { findPassage, segment, wordCount } from '../lib/match.ts';
 import { href, showKey, showText } from '../lib/site.ts';
@@ -23,8 +24,9 @@ const fullDocument =
 ---
 <article class="reply" id={`r-${quote.id}`}>
   <header>
-    <p class="year" aria-hidden="true" data-pagefind-ignore>{doc.year}</p>
+    <Portrait person={person} width="5rem" />
     <div>
+      <p class="year" aria-hidden="true" data-pagefind-ignore>{doc.year}</p>
       <h4 id={`s-${quote.id}`}><a href={href(`/people/${person.id}/`)}>{person.name}</a></h4>
       <p class="quiet">{doc.title}, {doc.date}</p>
     </div>
@@ -49,7 +51,6 @@ const fullDocument =
     </details>
   )}
   <p class="actions" data-pagefind-ignore>
-    {quote.proof === 'own' && <span class="quiet">Own words</span>}
     <NewTabLink href={fullDocument}>Read the full document</NewTabLink>
     <a href={`#r-${quote.id}`}>Link to this quote</a>
   </p>
@@ -58,9 +59,9 @@ const fullDocument =
 <style>
   .reply { scroll-margin-top: 1.5rem; max-width: var(--measure); }
   header { display: flex; align-items: center; gap: 1.1rem; }
-  .year { flex: none; font: 700 2.75rem/1 var(--serif); letter-spacing: -0.03em; color: var(--accent); text-shadow: 0.07em 0.06em 0 var(--mark); }
+  .year { margin-bottom: 0.4rem; font: 700 2.5rem/0.9 var(--serif); letter-spacing: -0.03em; color: var(--accent); text-shadow: 0.07em 0.06em 0 var(--mark); }
   h4 { font-size: 1.0625rem; line-height: 1.35; font-weight: 700; }
-  h4 a { color: inherit; text-decoration-color: var(--accent); }
+  h4 a { display: inline-block; padding-block: 0.1rem; color: inherit; text-decoration-color: var(--accent); }
   header .quiet { line-height: 1.4; }
   blockquote { margin-top: 1.1rem; font: 400 clamp(1.4375rem, 1.2rem + 0.95vw, 1.8125rem)/1.34 var(--serif); letter-spacing: -0.01em; text-wrap: pretty; }
   .proof { margin-top: 0.75rem; font-weight: 600; }
@@ -77,5 +78,6 @@ const fullDocument =
   .when-open, [open] .when-closed { display: none; }
   [open] .when-open { display: inline; }
   .full { margin-top: 0.9rem; padding: 1.25rem 1.4rem; background: var(--paper); border-radius: 0.5rem; font: 400 1.125rem/1.68 var(--serif); white-space: pre-line; }
+  .actions :global(a) { padding-block: 0.2rem; }
   .actions { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin-top: 1rem; font-size: 0.9375rem; }
 </style>

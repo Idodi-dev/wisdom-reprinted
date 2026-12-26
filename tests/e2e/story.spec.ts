@@ -143,3 +143,52 @@ test('a divider stands between two opposing sides', async ({ page }) => {
   expect(line!.y + line!.height).toBeLessThan(right!.y);
   expect(line!.width).toBeCloseTo(left!.width, 0);
 });
+
+test('the top of a story links to each side, with how many quotes it has', async ({ page }) => {
+  await page.goto(story);
+  const jump = page.getByRole('navigation', { name: 'Quotes in this story' }).getByRole('link');
+  await expect(jump).toHaveText(['One sample argument (2)', 'Another argument (2)']);
+  await jump.nth(1).click();
+  await expect(page.getByRole('heading', { name: 'Another argument' })).toBeInViewport();
+});
+
+test('a story ends with other stories to read', async ({ page }) => {
+  await page.goto(story);
+  const more = page.getByRole('region', { name: 'More stories' });
+  await expect(more.getByRole('link')).toHaveText(['Is this the developing sample?']);
+});
+
+test('a story page highlights its topic without claiming to be that page', async ({ page }) => {
+  await page.goto(story);
+  const topics = page.getByRole('navigation', { name: 'Topics' });
+  await expect(topics.locator('[aria-current]')).toHaveText(['Executive Power']);
+  await expect(topics.locator('[aria-current]')).toHaveAttribute('aria-current', 'true');
+});
+
+test('official sources come first and are easy to tap', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto(story);
+  const links = page.locator('.sources a');
+  await expect(links).toHaveText([/^Sample court/, /^Sample news/]);
+  for (const link of await links.all()) expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(24);
+});
+
+test('only borrowed words get a label', async ({ page }) => {
+  await page.goto(story);
+  await expect(page.getByText('Own words')).toHaveCount(0);
+});
+
+test('the summary under a headline is not centered', async ({ page }) => {
+  await page.goto(story);
+  await expect(page.locator('.cover h1')).toHaveCSS('text-align', 'center');
+  await expect(page.locator('.cover .lead')).toHaveCSS('text-align', 'left');
+});
+
+test('the top of the page stays small on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto(story);
+  expect((await page.getByRole('button', { name: 'Use dark colors' }).boundingBox())!.height).toBeLessThan(45);
+  const rows = await page.getByRole('navigation', { name: 'Topics' }).getByRole('link').evaluateAll((links) => new Set(links.map((a) => a.getBoundingClientRect().top)).size);
+  expect(rows).toBeLessThanOrEqual(2);
+  expect((await page.getByRole('main').boundingBox())!.y).toBeLessThan(190);
+});

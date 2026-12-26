@@ -4,6 +4,7 @@ import type { Topic } from '../lib/schema.ts';
 import { activeTopics, href } from '../lib/site.ts';
 
 interface Props {
+  /** The tab to highlight. On a story, that is its topic. */
   current?: Topic | 'All stories';
 }
 const { current } = Astro.props;
@@ -15,7 +16,7 @@ const tabs = [
 <nav aria-label="Topics">
   <ul class="wrap">
     {tabs.map(({ name, path }) => (
-      <li><a href={href(path)} aria-current={name === current ? 'page' : undefined}>{name}</a></li>
+      <li><a href={href(path)} aria-current={name !== current ? undefined : href(path) === Astro.url.pathname ? 'page' : 'true'}>{name}</a></li>
     ))}
   </ul>
 </nav>
@@ -30,6 +31,7 @@ const tabs = [
   a:focus-visible { outline-offset: -3px; }
   @media (max-width: 40rem) {
     nav { padding-bottom: 0.6rem; }
-    a { border-radius: 0.5rem; padding: 0.35rem 0.6rem; font-size: 0.875rem; }
+    ul { gap: 0.1rem; }
+    a, a[aria-current] { border-radius: 0.5rem; padding: 0.35rem 0.55rem; font-size: 0.875rem; font-weight: 600; }
   }
 </style>
