@@ -21,7 +21,7 @@ It should feel more modern than Goodreads or A-Z Quotes without being flashy.
 
 ## Not in the first version
 
-Accounts, comments, likes, newsletters, ads, and automatic publishing.
+Accounts, comments, likes, newsletters, ads, and automatic publishing. *(Accounts, votes and comments were added on December 25: see the [community design](2026-12-25-community-design.md).)*
 
 ## What would make it a failure
 
