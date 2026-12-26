@@ -74,7 +74,7 @@ function connect(area: HTMLDetailsElement) {
     if (comment.status === 'hidden') item.append(make('p', { class: 'only-you' }, 'Someone reported this. Only you can see it until we look at it.'));
     if (!hasSession()) return item;
 
-    const tools = make('p', { class: 'tools' });
+    const tools = make('p', { class: 'choices' });
     /** Ask once more before doing something that can't be taken back. */
     const confirmed = (yes: string, no: string, action: () => Promise<string>, from: () => HTMLButtonElement) => {
       const before = [...tools.children];

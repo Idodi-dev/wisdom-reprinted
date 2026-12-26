@@ -1,6 +1,6 @@
-# Set up votes and accounts
+# Set up votes, accounts and comments
 
-Do this once, in order. It uses two free accounts: Supabase, which stores votes, and Google Cloud, which handles sign-in. Neither needs a payment card for this.
+Do this once, in order. It uses two free accounts: Supabase, which stores votes and comments, and Google Cloud, which handles sign-in. Neither needs a payment card for this.
 
 **Keep private:** the database password, the Google client secret, and any Supabase key that starts with `sb_secret_`. Never put them in the project, on GitHub or in a chat.
 
@@ -45,3 +45,16 @@ In Supabase, find the **Project URL** and the **publishable key**, which starts 
 
 - On this computer: put them in a file named `.env`, as `PUBLIC_COMMUNITY_URL=` and `PUBLIC_COMMUNITY_KEY=`.
 - For the public site: add both as GitHub repository **variables** with the same names.
+
+## 7. Turn on comments
+
+1. In Supabase, open **SQL Editor**, paste everything in [0002_comments.sql](../supabase/migrations/0002_comments.sql) and press **Run**. Do this once, after step 2.
+2. Sign in on the site and choose your public name.
+3. Make that account the reviewer. Put your own public name between the quotes and press **Run**:
+
+   ```sql
+   update private.members set can_review = true where lower(name) = lower('Your Public Name') returning name;
+   ```
+
+   It should show one row, with your name. If it shows none, check the spelling.
+4. Reload the Account page. It now has a link to **Review comments**.

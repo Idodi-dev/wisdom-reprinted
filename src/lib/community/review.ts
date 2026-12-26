@@ -40,7 +40,7 @@ export async function startReview() {
   function draw(item: Item) {
     const who = `who-${item.id}`;
     const about = { 'aria-describedby': who };
-    const tools = make('p', { class: 'tools' });
+    const tools = make('p', { class: 'choices' });
     const decide = async (decision: Decision) => {
       const buttons = [...tools.querySelectorAll('button')];
       for (const each of buttons) each.disabled = true;
