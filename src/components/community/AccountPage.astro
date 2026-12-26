@@ -37,6 +37,7 @@ import { href } from '../../lib/site.ts';
     <section data-state="member" hidden>
       <h2 tabindex="-1">Signed in as <span class="name"></span></h2>
       <p>You can vote and comment on any quote in any story.</p>
+      <p class="to-review" hidden><a href={href('/review/')}>Review comments</a></p>
       <p><button class="main leave" type="button">Sign out</button></p>
       <div class="danger">
         <p><button class="plain delete" type="button">Delete my account</button></p>

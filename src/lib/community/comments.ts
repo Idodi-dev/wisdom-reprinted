@@ -1,5 +1,6 @@
 import { href } from '../site.ts';
 import { call, CommunityError } from './api.ts';
+import { button, longDate, make } from './dom.ts';
 import { hasSession } from './session.ts';
 import { rememberPlace } from './waiting.ts';
 
@@ -14,20 +15,6 @@ interface Comment {
 }
 
 const LIMIT = 1000;
-
-/** Make an element. Text always goes in as text, so nothing a member writes can act as code. */
-function make<K extends keyof HTMLElementTagNameMap>(tag: K, attributes: Record<string, string> = {}, ...children: (Node | string)[]) {
-  const element = document.createElement(tag);
-  for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
-  element.append(...children);
-  return element;
-}
-function button(text: string, action: () => unknown, attributes: Record<string, string> = {}) {
-  const element = make('button', { type: 'button', ...attributes }, text);
-  element.addEventListener('click', () => void action());
-  return element;
-}
-const longDate = (posted: string) => new Date(posted).toLocaleDateString('en-US', { dateStyle: 'long' });
 
 function connect(area: HTMLDetailsElement) {
   const { story, quote } = area.dataset;

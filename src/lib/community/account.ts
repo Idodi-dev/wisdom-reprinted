@@ -31,6 +31,18 @@ async function goBack(): Promise<boolean> {
   return true;
 }
 
+/** Only the owner sees the way to the review page, with how many comments are waiting. */
+async function offerReview() {
+  const link = find('.to-review');
+  link.hidden = false;
+  try {
+    const { length } = await call<unknown[]>('review_queue');
+    link.querySelector('a')!.textContent = length ? `Review comments (${length})` : 'Review comments';
+  } catch {
+    // The review page says what went wrong.
+  }
+}
+
 async function refresh() {
   if (!hasSession()) return show('out');
   try {
@@ -40,6 +52,7 @@ async function refresh() {
     else if (await goBack()) return;
     find('.name').textContent = account.name;
     show('member');
+    if (account.can_review) void offerReview();
   } catch (error) {
     if ((error as CommunityError).code === 'not_signed_in') {
       // The saved sign-in has expired, or the account is gone.
