@@ -1,7 +1,6 @@
-import { href } from '../site.ts';
 import { call, CommunityError, message } from './api.ts';
 import { finishSignIn, hasSession, signIn, signOut } from './session.ts';
-import { PENDING, type PendingVote } from './votes.ts';
+import { forgetWaiting, pendingVote, whatWaits } from './waiting.ts';
 
 type State = 'loading' | 'out' | 'join' | 'member' | 'down';
 interface Account {
@@ -18,31 +17,37 @@ const complain = (text = '') => { find('.problem').textContent = text; };
 function show(state: State) {
   for (const section of page().querySelectorAll<HTMLElement>('[data-state]')) section.hidden = section.dataset.state !== state;
   document.documentElement.toggleAttribute('data-member', hasSession());
-  find('.waiting').hidden = !readPending();
+  find('.waiting').hidden = !pendingVote();
   // Move to the new part of the page, so people using a keyboard or a screen reader aren't left behind.
   if (state !== 'loading') find(`[data-state="${state}"]`).querySelector<HTMLElement>('h2')?.focus();
 }
 
-function readPending(): PendingVote | undefined {
+/** Count the vote the reader made before signing in, then take them back to where they were. */
+async function goBack(): Promise<boolean> {
+  const { vote, target } = whatWaits();
   try {
-    return JSON.parse(sessionStorage.getItem(PENDING) ?? 'null') ?? undefined;
-  } catch {
-    return undefined;
+    if (target && vote) await call('cast_vote', { p_story: vote.story, p_quote: vote.quote, p_fits: vote.fits });
+  } catch (error) {
+    // Keep the vote for "Try again", unless trying again can't help.
+    if ((error as CommunityError).code !== 'unavailable') forgetWaiting();
+    throw error;
   }
-}
-
-/** Count the vote the reader made before signing in, then take them back to that quote. */
-async function sendPending(): Promise<boolean> {
-  const pending = readPending();
-  // Forget it first, so going back or reloading never sends it again.
-  if (pending) sessionStorage.removeItem(PENDING);
-  if (!pending || !URL.canParse(pending.returnTo, location.origin)) return false;
-  // Only ever return to a page of this site.
-  const target = new URL(pending.returnTo, location.origin);
-  if (target.origin !== location.origin || !target.pathname.startsWith(href('/stories/'))) return false;
-  await call('cast_vote', { p_story: pending.story, p_quote: pending.quote, p_fits: pending.fits });
+  forgetWaiting();
+  if (!target) return false;
   location.replace(target);
   return true;
+}
+
+/** Only the owner sees the way to the review page, with how many comments are waiting. */
+async function offerReview() {
+  const link = find('.to-review');
+  link.hidden = false;
+  try {
+    const { length } = await call<unknown[]>('review_queue');
+    link.querySelector('a')!.textContent = length ? `Review comments (${length})` : 'Review comments';
+  } catch {
+    // The review page says what went wrong.
+  }
 }
 
 async function refresh() {
@@ -51,9 +56,10 @@ async function refresh() {
     const [account] = await call<Account[]>('my_account');
     if (!account) return show('join');
     if (account.blocked) complain(message('blocked'));
-    else if (await sendPending()) return;
+    else if (await goBack()) return;
     find('.name').textContent = account.name;
     show('member');
+    if (account.can_review) void offerReview();
   } catch (error) {
     if ((error as CommunityError).code === 'not_signed_in') {
       // The saved sign-in has expired, or the account is gone.
@@ -88,9 +94,7 @@ function on(selector: string, action: () => Promise<void> | void, event = 'click
 async function leaveForGood(farewell: string) {
   await call('delete_my_account');
   await signOut().catch(() => {});
-  try {
-    sessionStorage.removeItem(PENDING);
-  } catch {}
+  forgetWaiting();
   show('out');
   say(farewell);
 }
@@ -131,7 +135,7 @@ export async function startAccount() {
   const sure = find('.sure');
   on('.delete', () => { sure.hidden = false; find('.really').focus(); });
   on('.keep', () => { sure.hidden = true; find('.delete').focus(); });
-  on('.really', () => leaveForGood('Your account and votes are deleted.'));
+  on('.really', () => leaveForGood('Your account, votes and comments are deleted.'));
   on('.again', refresh);
 
   try {

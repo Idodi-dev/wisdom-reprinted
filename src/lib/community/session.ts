@@ -11,7 +11,11 @@ function getClient(): Promise<SupabaseClient> {
   client ??= import('@supabase/supabase-js').then(({ createClient }) =>
     createClient(community!.url, community!.key, {
       auth: { flowType: 'pkce', storageKey: STORED, detectSessionInUrl: false },
-    }));
+    })).catch(() => {
+      // Forget the failure, so the next press tries again.
+      client = undefined;
+      throw new CommunityError('unavailable');
+    });
   return client;
 }
 
@@ -58,6 +62,8 @@ export async function signOut(): Promise<void> {
 
 export async function token(): Promise<string | undefined> {
   if (!hasSession()) return undefined;
-  const { data } = await (await getClient()).auth.getSession();
+  const { data, error } = await (await getClient()).auth.getSession();
+  // When the service can't be reached to renew a sign-in, the reader is still signed in.
+  if (error?.name === 'AuthRetryableFetchError') throw new CommunityError('unavailable');
   return data.session?.access_token;
 }

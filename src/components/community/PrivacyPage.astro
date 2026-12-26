@@ -10,23 +10,28 @@ import NewTabLink from '../NewTabLink.astro';
 
     <h2>If you only read</h2>
     <p>Your browser remembers whether you chose light or dark colors. We don't receive that.</p>
-    <p>Two companies run the site for us: GitHub sends you the pages, and Supabase sends you the vote counts. Like any website, they can see your internet address when they do.</p>
+    <p>Two companies run the site for us: GitHub sends you the pages, and Supabase sends you the vote counts and comments. Like any website, they can see your internet address when they do.</p>
 
     <h2>If you have an account</h2>
     <p>You sign in with Google, so we never see your password. Google sends us your email address, and the name and picture on your Google account. Supabase stores them for us. We use your email address only to recognize you, and we don't use the name or picture.</p>
     <p>We also store:</p>
     <ul>
       <li>the public name you choose, and the day you joined</li>
-      <li>your votes</li>
+      <li>your votes and comments, and the comments you report</li>
     </ul>
-    <p>Your browser keeps you signed in until you sign out.</p>
+    <p>Your browser keeps you signed in until you sign out. It also keeps a comment you haven't posted, or a vote you made before signing in, until you send it or close the tab.</p>
 
     <h2>What other people see</h2>
-    <p>Readers see how many people voted, never who. Your email address is never shown. The person who runs this site can see what is stored, including who voted for what.</p>
+    <p>Everyone can read your comments, with your public name and the date. Readers see how many people voted, never who. Nobody is told who reported a comment.</p>
+    <p>Your email address is never shown. The person who runs this site can see what is stored, including who voted for what.</p>
 
     <h2>Deleting it</h2>
-    <p>Use "Delete my account" on the <a href={href('/account/')}>Account page</a>. It removes your sign-in, your name and your votes right away. Supabase's backups may keep a copy for a short time.</p>
-    <p>There is one exception. If we block someone for breaking the rules, we keep a scrambled code made from their email address, so they can't return by making a new account. It can't be turned back into the address.</p>
+    <p>Use "Delete my account" on the <a href={href('/account/')}>Account page</a>. It removes your sign-in, your name, your votes and everything you wrote in comments right away. Supabase's backups may keep a copy for a short time.</p>
+    <p>There are two exceptions. Both use a scrambled code made from your email address. The code doesn't show the address, but someone who had the code could check whether it matches an address they already know.</p>
+    <ul>
+      <li>If we block someone for breaking the rules, we keep their code, so they can't return by making a new account.</li>
+      <li>When you report a comment, we keep your code to count your reports for the day. We stop using it after 24 hours, and it's erased the next time anyone reports a comment.</li>
+    </ul>
 
     <h2>Children</h2>
     <p>Accounts are for people 13 and older. If we learn that a younger child has one, we delete it.</p>

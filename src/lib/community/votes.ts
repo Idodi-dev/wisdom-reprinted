@@ -1,15 +1,7 @@
 import { href } from '../site.ts';
 import { call, CommunityError } from './api.ts';
 import { hasSession } from './session.ts';
-
-/** A vote waiting for its reader to sign in. The Account page sends it. */
-export const PENDING = 'wisdom-pending-vote';
-export interface PendingVote {
-  story: string;
-  quote: string;
-  fits: boolean;
-  returnTo: string;
-}
+import { rememberPlace } from './waiting.ts';
 
 interface Tally {
   fits: number;
@@ -76,10 +68,7 @@ function connect(area: HTMLElement, announce: (text: string) => void) {
   }
 
   function signInFirst(fits: boolean) {
-    const waiting: PendingVote = { story, quote, fits, returnTo: `${location.pathname}#r-${quote}` };
-    try {
-      sessionStorage.setItem(PENDING, JSON.stringify(waiting));
-    } catch {}
+    rememberPlace(`r-${quote}`, { story, quote, fits });
     location.href = href('/account/');
   }
 

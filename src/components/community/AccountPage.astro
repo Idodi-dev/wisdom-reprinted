@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { href } from '../../lib/site.ts';
 ---
-<Base title="Account" description="Sign in to vote on which quotes fit a story." noindex>
+<Base title="Account" description="Sign in to vote on quotes and join the discussion." noindex>
   <div class="wrap account" data-pagefind-ignore>
     <h1>Account</h1>
     <p class="no-js">Accounts need JavaScript. You can read everything on this site without one.</p>
@@ -12,9 +12,9 @@ import { href } from '../../lib/site.ts';
     <section data-state="loading"><p>One moment...</p></section>
 
     <section data-state="out" hidden>
-      <h2 tabindex="-1">Sign in to vote</h2>
+      <h2 tabindex="-1">Sign in to vote and comment</h2>
       <p class="waiting" hidden>Your vote will be counted once you sign in.</p>
-      <p>Members say whether each quote fits its story. Reading never needs an account.</p>
+      <p>Members say whether each quote fits its story, and discuss quotes and stories. Reading never needs an account.</p>
       <p><button class="main google" type="button">Continue with Google</button></p>
       <p class="quiet">We never see your password, and your email address is never shown. <a href={href('/privacy/')}>Read about your privacy</a>.</p>
     </section>
@@ -24,7 +24,7 @@ import { href } from '../../lib/site.ts';
       <form novalidate>
         <div>
           <label for="name">Public name</label>
-          <p class="quiet" id="name-hint">Other people may see it. It doesn't have to be your real name. Use 3 to 24 letters and numbers.</p>
+          <p class="quiet" id="name-hint">It appears beside your comments. It doesn't have to be your real name. Use 3 to 24 letters and numbers.</p>
           <input id="name" name="name" type="text" maxlength="24" autocomplete="nickname" spellcheck="false" aria-describedby="name-hint form-problem" />
         </div>
         <label class="check"><input name="age" type="checkbox" aria-describedby="form-problem" /> I'm 13 or older</label>
@@ -36,12 +36,13 @@ import { href } from '../../lib/site.ts';
 
     <section data-state="member" hidden>
       <h2 tabindex="-1">Signed in as <span class="name"></span></h2>
-      <p>You can vote on any quote in any story.</p>
+      <p>You can vote and comment on any quote in any story.</p>
+      <p class="to-review" hidden><a href={href('/review/')}>Review comments</a></p>
       <p><button class="main leave" type="button">Sign out</button></p>
       <div class="danger">
         <p><button class="plain delete" type="button">Delete my account</button></p>
         <div class="sure" hidden>
-          <p>This removes your name and all your votes. It can't be undone.</p>
+          <p>This removes your name, your votes and everything you wrote in comments. It can't be undone.</p>
           <p class="choices"><button class="main really" type="button">Yes, delete it</button> <button class="plain keep" type="button">Keep it</button></p>
         </div>
       </div>

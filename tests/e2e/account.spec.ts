@@ -105,7 +105,7 @@ test('deleting an account takes a second press, then says what is gone', async (
   expect(service.name).toBe('Anna');
   await page.getByRole('button', { name: 'Delete my account' }).click();
   await page.getByRole('button', { name: 'Yes, delete it' }).click();
-  await expect(page.getByText('Your account and votes are deleted.')).toBeVisible();
+  await expect(page.getByText('Your account, votes and comments are deleted.')).toBeVisible();
   expect(service.name).toBeUndefined();
   await expect(google(page)).toBeVisible();
 });
@@ -138,4 +138,41 @@ test('the links at the top stay on one row on a phone', async ({ page }) => {
   expect(new Set(tops).size).toBe(2); // The site's name, then one row.
   await expect(banner.getByRole('link', { name: 'Sign in' })).toBeVisible();
   await expect(page.getByRole('contentinfo').getByRole('link', { name: 'How we choose' })).toBeVisible();
+});
+
+test('an outage never signs out a member whose sign-in has run out', async ({ page }) => {
+  const service = await startService(page, { name: 'Anna', down: true });
+  await signedIn(page, { expired: true });
+  await page.goto('account/');
+  const retry = page.getByRole('button', { name: 'Try again' });
+  await expect(retry).toBeVisible({ timeout: 11_000 });
+  service.down = false;
+  await retry.click();
+  await expect(page.getByRole('heading', { name: 'Signed in as Anna' })).toBeVisible();
+});
+
+test('a vote that could not be sent after signing in is kept for the next try', async ({ page }) => {
+  const service = await startService(page, { name: 'Anna' });
+  service.failing = ['cast_vote'];
+  await page.goto('stories/settled-story/');
+  await page.locator('#r-first').getByRole('button', { name: 'Fits', exact: true }).click();
+  await page.getByRole('button', { name: 'Continue with Google' }).click();
+  await page.getByRole('link', { name: 'Yes' }).click();
+  await expect(page.getByText("We can't reach the service right now.")).toBeVisible();
+  service.failing = [];
+  await page.getByRole('button', { name: 'Try again' }).click();
+  await expect(page).toHaveURL(/stories\/settled-story\/#r-first$/);
+  expect(service.mine).toEqual({ first: true });
+});
+
+test('if the sign-in library cannot load, pressing again can still work', async ({ page }) => {
+  await startService(page);
+  await page.goto('account/');
+  await expect(page.getByRole('heading', { name: 'Sign in to vote and comment' })).toBeVisible();
+  await page.route('**/_astro/**', (route) => route.abort());
+  await page.getByRole('button', { name: 'Continue with Google' }).click();
+  await expect(page.getByText("We can't reach the service right now.")).toBeVisible();
+  await page.unroute('**/_astro/**');
+  await page.getByRole('button', { name: 'Continue with Google' }).click();
+  await expect(page.getByRole('heading', { name: 'Google' })).toBeVisible();
 });

@@ -14,6 +14,7 @@ const paths = [
   'misattributed/',
   'account/',
   'privacy/',
+  'comment-rules/',
 ];
 
 for (const path of paths) {

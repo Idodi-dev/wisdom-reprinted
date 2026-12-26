@@ -152,7 +152,9 @@ describe('what the browser can reach', () => {
       from pg_proc where pronamespace = 'public'::regnamespace order by proname`);
     const open = (name: string, visitors = false) => ({ name, visitors, signed_in: true, as_owner: true, settings: '{"search_path=\\"\\""}' });
     expect(actions).toEqual([
-      open('cast_vote'), open('delete_my_account'), open('join_site'), open('my_account'), open('my_votes'), open('quote_scores', true),
+      open('add_comment'), open('cast_vote'), open('comment_counts', true), open('delete_my_account'), open('join_site'),
+      open('list_comments', true), open('my_account'), open('my_votes'), open('quote_scores', true), open('remove_my_comment'),
+      open('report_comment'), open('review_comment'), open('review_queue'),
     ]);
   });
 });
