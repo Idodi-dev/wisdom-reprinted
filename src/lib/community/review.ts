@@ -31,7 +31,7 @@ export async function startReview() {
 
   function where({ story, quote }: Item) {
     const title = places.stories[story];
-    const place = title ? make('a', { href: `${href(`/stories/${story}/`)}#comments${quote ? `-${quote}` : ''}` }, title) : story;
+    const place = title ? make('a', { href: `${href(`/stories/${story}/`)}#${quote ? `r-${quote}` : 'discussion'}` }, title) : story;
     if (!quote) return make('p', { class: 'where' }, 'On the story ', place);
     const speaker = places.speakers[quote];
     return make('p', { class: 'where' }, speaker ? `On a quote by ${speaker} in ` : 'On a quote in ', place);

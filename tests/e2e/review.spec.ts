@@ -16,7 +16,7 @@ test('the owner sees what each comment is about and why it is here', async ({ pa
   const first = page.locator('.item').first();
   await expect(first).toContainText('First comment from this member');
   await expect(first).toContainText('Hello <b>there</b>');
-  await expect(first.getByRole('link', { name: 'Is this the settled sample?' })).toHaveAttribute('href', '/wisdom-reprinted/stories/settled-story/#comments-zephyr');
+  await expect(first.getByRole('link', { name: 'Is this the settled sample?' })).toHaveAttribute('href', '/wisdom-reprinted/stories/settled-story/#r-zephyr');
   await expect(first).toContainText('On a quote by James Madison');
   await expect(page.locator('.item').nth(1)).toContainText('Reported by a member');
   // A story that was taken down still shows, by its file name.

@@ -1,5 +1,4 @@
 ---
-import Comments from './Comments.astro';
 import FitVote from './FitVote.astro';
 import NewTabLink from './NewTabLink.astro';
 import Portrait from './Portrait.astro';
@@ -56,12 +55,13 @@ const fullDocument =
   <p class="actions" data-pagefind-ignore>
     <NewTabLink href={fullDocument}>Read the full document</NewTabLink>
     <a href={`#r-${quote.id}`}>Link to this quote</a>
+    {community && <a class="discuss needs-js" href="#discussion" data-quote={quote.id}>Discuss this quote<span class="n"></span></a>}
   </p>
-  {community && <><FitVote storyId={storyId} quoteId={quote.id} /><Comments storyId={storyId} quoteId={quote.id} /></>}
+  {community && <FitVote storyId={storyId} quoteId={quote.id} />}
 </article>
 
 <style>
-  .reply { scroll-margin-top: 1.5rem; max-width: var(--measure); }
+  .reply { scroll-margin-top: 4.5rem; max-width: var(--measure); }
   header { display: flex; align-items: center; gap: 1.1rem; }
   .year { margin-bottom: 0.4rem; font: 700 2.5rem/0.9 var(--serif); letter-spacing: -0.03em; color: var(--accent); text-shadow: 0.07em 0.06em 0 var(--mark); }
   h4 { font-size: 1.0625rem; line-height: 1.35; font-weight: 700; }

@@ -9,7 +9,7 @@ import NewTabLink from '../NewTabLink.astro';
     <p class="lead">You can read everything here without an account. There are no ads and no trackers, and we never sell information about anyone.</p>
 
     <h2>If you only read</h2>
-    <p>Your browser remembers whether you chose light or dark colors. We don't receive that.</p>
+    <p>Your browser remembers whether you chose light or dark colors, and any side you take on a story. We don't receive either one unless you sign in. Then the sides you took are added to your account.</p>
     <p>Two companies run the site for us: GitHub sends you the pages, and Supabase sends you the vote counts and comments. Like any website, they can see your internet address when they do.</p>
 
     <h2>If you have an account</h2>
@@ -17,16 +17,18 @@ import NewTabLink from '../NewTabLink.astro';
     <p>We also store:</p>
     <ul>
       <li>the public name you choose, and the day you joined</li>
-      <li>your votes and comments, and the comments you report</li>
+      <li>the side you take on each story, and your votes on quotes</li>
+      <li>your comments, the comments you like or report, and the ones that changed your mind</li>
     </ul>
     <p>Your browser keeps you signed in until you sign out. It also keeps a comment you haven't posted, or a vote you made before signing in, until you send it or close the tab.</p>
 
     <h2>What other people see</h2>
-    <p>Everyone can read your comments, with your public name and the date. Readers see how many people voted, never who. Nobody is told who reported a comment.</p>
+    <p>Everyone can read your comments, with your public name and the date. A well-liked comment can appear on the front page. Readers see how many people voted, liked a comment or changed their mind, never who. Nobody is told who reported a comment.</p>
+    <p>The sides you take can show your political opinions, so think about that before you vote. "Who do you side with?" is worked out in your browser, and we don't store the result.</p>
     <p>Your email address is never shown. The person who runs this site can see what is stored, including who voted for what.</p>
 
     <h2>Deleting it</h2>
-    <p>Use "Delete my account" on the <a href={href('/account/')}>Account page</a>. It removes your sign-in, your name, your votes and everything you wrote in comments right away. Supabase's backups may keep a copy for a short time.</p>
+    <p>Use "Delete my account" on the <a href={href('/account/')}>Account page</a>. It removes your sign-in, your name, your votes, your likes and everything you wrote in comments right away. Supabase's backups may keep a copy for a short time.</p>
     <p>There are two exceptions. Both use a scrambled code made from your email address. The code doesn't show the address, but someone who had the code could check whether it matches an address they already know.</p>
     <ul>
       <li>If we block someone for breaking the rules, we keep their code, so they can't return by making a new account.</li>
@@ -38,15 +40,15 @@ import NewTabLink from '../NewTabLink.astro';
 
     <h2>Questions</h2>
     <p>Please <NewTabLink href={ISSUES}>ask on GitHub</NewTabLink>. Anyone can read what is posted there, so leave out private details.</p>
-    <p class="quiet">Last changed December 25, 2026.</p>
+    <p class="quiet">Last changed December 26, 2026.</p>
   </div>
 </Base>
 
 <style>
   .wrap { max-width: 42rem; padding-block: clamp(1.75rem, 4vw, 3rem) 2rem; }
-  h1 { font: 700 clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem)/1.06 var(--serif); letter-spacing: -0.028em; text-align: center; }
+  h1 { font: 800 clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem)/1.06 var(--sans); letter-spacing: -0.028em; text-align: center; }
   .lead { margin-top: 1.1rem; font-size: 1.1875rem; }
-  h2 { margin-top: 2.4rem; font: 700 1.5rem/1.25 var(--serif); letter-spacing: -0.015em; }
+  h2 { margin-top: 2.4rem; font: 800 1.5rem/1.25 var(--sans); letter-spacing: -0.015em; }
   p, ul { margin-top: 0.7rem; }
   ul { padding-left: 1.2rem; }
   li { margin-top: 0.25rem; }

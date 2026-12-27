@@ -127,15 +127,16 @@ test('search engines skip the account page, and the privacy page is easy to find
   await expect(page.locator('h1')).toHaveText('Privacy');
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
   await page.goto('about/');
-  await expect(page.getByRole('heading', { name: 'What votes do' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'What quote votes do' })).toBeVisible();
 });
 
 test('the links at the top stay on one row on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto('');
   const banner = page.getByRole('banner');
-  const tops = await banner.locator('a:visible, button:visible').evaluateAll((all) => all.slice(0).map((el) => Math.round(el.getBoundingClientRect().top)));
-  expect(new Set(tops).size).toBe(2); // The site's name, then one row.
+  const middles = await banner.locator('a:visible, button:visible').evaluateAll((all) => all.map((el) => el.getBoundingClientRect()).map(({ top, height }) => top + height / 2));
+  const rows = middles.sort((a, b) => a - b).filter((middle, i, all) => i === 0 || middle - all[i - 1]! > 1.5);
+  expect(rows).toHaveLength(2); // The site's name, then one row.
   await expect(banner.getByRole('link', { name: 'Sign in' })).toBeVisible();
   await expect(page.getByRole('contentinfo').getByRole('link', { name: 'How we choose' })).toBeVisible();
 });

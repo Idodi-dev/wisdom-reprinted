@@ -12,8 +12,8 @@ afterAll(() => db.close());
 
 const add = async (user: string | null, story: string, body = 'A thought.', parent: number | null = null, quote: string | null = null) =>
   (await db.as(user, 'select add_comment($1, $2, $3, $4) as status', [story, quote, parent, body]))[0].status;
-const list = (user: string | null, story: string, quote: string | null = null) =>
-  db.as(user, 'select id::int, parent::int, name, body, status, mine from list_comments($1, $2)', [story, quote]);
+const list = (user: string | null, story: string) =>
+  db.as(user, 'select id::int, parent::int, name, body, status, mine from story_thread($1)', [story]);
 const review = (user: string, id: number, decision: string) => db.as(user, 'select review_comment($1, $2)', [id, decision]);
 const queue = (user: string) => db.as(user, 'select id::int, story, quote, name, body, reason from review_queue()');
 const report = async (user: string | null, id: number) => (await db.as(user, 'select report_comment($1) as result', [id]))[0].result;
@@ -43,28 +43,13 @@ describe('posting', () => {
     expect(await add(owner, 'by-owner')).toBe('shown');
   });
 
-  test('comments on a story and on each of its quotes are kept apart and counted', async () => {
-    const writer = await regular();
-    await add(writer, 'apart', 'On the story');
-    await add(writer, 'apart', 'On a quote', null, 'a-quote');
-    await add(writer, 'apart', 'On a quote too', null, 'a-quote');
-    expect((await list(null, 'apart')).map((comment) => comment.body)).toEqual(['On the story']);
-    expect(await list(null, 'apart', 'a-quote')).toHaveLength(2);
-    expect(await db.as(null, 'select * from comment_counts($1) order by total', ['apart'])).toEqual([{ quote: null, total: 1 }, { quote: 'a-quote', total: 2 }]);
-  });
-
-  test('replies go one level deep, under their own comment', async () => {
+  test('a reply belongs to a comment in the same story', async () => {
     const writer = await regular();
     await add(writer, 'thread', 'One');
     const one = await newest('thread');
-    await add(writer, 'thread', 'Two');
     await add(writer, 'thread', 'Reply to one', one);
-    const reply = await newest('thread');
-    expect((await list(null, 'thread')).map((comment) => comment.body)).toEqual(['One', 'Reply to one', 'Two']);
-
-    await expect(add(writer, 'thread', 'Too deep', reply)).rejects.toThrow('bad_request');
+    expect(await list(null, 'thread')).toMatchObject([{ body: 'One', parent: null }, { body: 'Reply to one', parent: one }]);
     await expect(add(writer, 'elsewhere', 'Wrong story', one)).rejects.toThrow('bad_request');
-    await expect(add(writer, 'thread', 'Wrong quote', one, 'a-quote')).rejects.toThrow('bad_request');
     await expect(add(writer, 'thread', 'No such comment', 999999)).rejects.toThrow('bad_request');
   });
 
@@ -113,7 +98,7 @@ describe('reporting', () => {
     expect(await report(second, id)).toBe('hidden');
     expect(await list(null, 'report')).toEqual([]);
     expect(await list(writer, 'report')).toMatchObject([{ body: 'Debatable', status: 'hidden', mine: true }]);
-    expect(await db.as(null, 'select * from comment_counts($1)', ['report'])).toEqual([]);
+    expect(await db.as(null, 'select * from story_pulse($1)', ['report'])).toEqual([]);
     expect((await queue(owner)).find((item) => item.id === id)).toEqual({ id, story: 'report', quote: null, name: 'Reported Writer', body: 'Debatable', reason: 'reported' });
 
     await review(owner, id, 'approve');
@@ -272,7 +257,7 @@ describe('reviewing', () => {
     await expect(review(owner, id, 'shrug')).rejects.toThrow('bad_request');
     await review(owner, id, 'remove');
     expect((await queue(owner)).some((item) => item.id === id)).toBe(false);
-    expect(await list(newcomer, 'inbox', 'a-quote')).toEqual([]);
+    expect(await list(newcomer, 'inbox')).toEqual([]);
     expect(await add(newcomer, 'inbox')).toBe('waiting');
     await expect(review(owner, id, 'approve')).rejects.toThrow('bad_request');
   });

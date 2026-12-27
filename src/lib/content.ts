@@ -35,3 +35,14 @@ export function speakers(): { person: Person; quotes: Quote[] }[] {
     .filter((speaker) => speaker.quotes.length > 0)
     .sort((a, b) => a.person.born - b.person.born);
 }
+
+/** Everyone quoted in one story, in the order they spoke. `side` is 1 or 2, or 3 for quotes that weigh both. */
+export function storyVoices(story: Story) {
+  const { people, quotes, documents } = getLibrary();
+  return story.groups
+    .flatMap((group, i) => group.replies.map((reply) => {
+      const quote = quotes.get(reply.quote)!;
+      return { quote, person: people.get(quote.person)!, year: documents.get(quote.document)!.year, side: Math.min(i + 1, 3) };
+    }))
+    .sort((a, b) => a.year - b.year);
+}

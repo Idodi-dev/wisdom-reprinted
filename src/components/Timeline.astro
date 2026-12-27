@@ -1,0 +1,49 @@
+---
+import Portrait from './Portrait.astro';
+import { community } from '../lib/community/config.ts';
+import { storyVoices } from '../lib/content.ts';
+import type { Story } from '../lib/schema.ts';
+import { shortName } from '../lib/site.ts';
+
+interface Props {
+  story: Story;
+}
+const { story } = Astro.props;
+const voices = storyVoices(story);
+---
+<nav class="timeline" aria-label="Quotes by year" data-pagefind-ignore tabindex="-1">
+  <ol>
+    {voices.map(({ quote, person, year, side }) => (
+      <li class={`on${side}`}>
+        <a href={`#r-${quote.id}`}>
+          <span class="face"><Portrait person={person} width="3.75rem" /></span>
+          <b>{year}</b>
+          <span class="who">{shortName(person.name)}</span>
+        </a>
+      </li>
+    ))}
+    {community && <li class="now needs-js"><a href="#discussion"><span class="face"></span><b>{story.eventDate.slice(0, 4)}</b><span class="who">You</span></a></li>}
+  </ol>
+</nav>
+
+<style>
+  .timeline { overflow-x: auto; padding: 0.5rem 0.25rem 0.75rem; }
+  ol { display: flex; justify-content: center; width: max-content; min-width: 100%; margin: 0; padding: 0; list-style: none; }
+  li { --side: var(--side1); position: relative; width: 6.5rem; text-align: center; font-size: 0.875rem; line-height: 1.3; }
+  .on2 { --side: var(--side2); }
+  .on3 { --side: var(--side3); }
+  .now { --side: var(--ink); }
+  a { display: block; color: inherit; text-decoration: none; }
+  a:hover .who { text-decoration: underline; }
+  .face { display: grid; place-items: end center; height: 5rem; }
+  .who { display: block; color: var(--quiet); padding-inline: 0.2rem; }
+  /* The line through time, with a dot in the color of the quote's side. */
+  b { position: relative; display: block; margin-top: 0.7rem; padding-top: 1.35rem; font: 700 1.125rem/1.3 var(--serif); }
+  b::before { content: ''; position: absolute; top: 0.4rem; left: 0; right: 0; border-top: 2px solid var(--quiet); }
+  li:first-child b::before { left: 50%; }
+  li:last-child b::before { right: 50%; }
+  b::after { content: ''; position: absolute; top: 0; left: 50%; width: 0.9rem; height: 0.9rem; margin-left: -0.45rem; border-radius: 50%; background: var(--side); box-shadow: 0 0 0 3px var(--wash); }
+  .now b { font-family: var(--sans); font-weight: 800; }
+  .now .face::after { content: ''; width: 3.75rem; height: 4.69rem; border: 2px dashed var(--quiet); border-radius: 0.25rem; }
+  @media (max-width: 58rem) { ol { justify-content: flex-start; } }
+</style>

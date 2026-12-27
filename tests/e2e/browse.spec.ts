@@ -9,7 +9,7 @@ test('a topic tab shows only its stories and is marked as current', async ({ pag
   await tabs.nth(1).click();
   await expect(page).toHaveURL(/topics\/ai\/$/);
   await expect(page.locator('h1')).toHaveText('AI');
-  await expect(page.locator('main h2')).toHaveText(['Is this the developing sample?']);
+  await expect(page.locator('main article h2')).toHaveText(['Is this the developing sample?']);
   await expect(page.locator('[aria-current="page"]')).toHaveText(['AI']);
 });
 
@@ -91,7 +91,7 @@ test('a mistyped address leads back to the stories', async ({ page }) => {
   expect((await page.goto('no-such-page/'))!.status()).toBe(404);
   await expect(page.locator('h1')).toHaveText('Page not found');
   await page.getByRole('main').getByRole('link', { name: 'See all stories' }).click();
-  await expect(page.locator('h1')).toHaveText('Old words for present questions');
+  await expect(page.locator('h1')).toHaveText('The news, up for debate');
 });
 
 test('the newest story leads the home page and the rest are shorter', async ({ page }) => {
@@ -102,7 +102,8 @@ test('the newest story leads the home page and the rest are shorter', async ({ p
   await expect(cards.nth(1).locator('blockquote')).toHaveCount(1);
   await expect(cards.nth(0)).toContainText('simply adds a few more words');
   await expect(cards.nth(1)).not.toContainText('simply adds a few more words');
-  await expect(page.getByRole('heading', { name: 'The past weighs in' })).toHaveCount(1);
+  // Each card shows its picture. A story without one gets the drawing of a newspaper.
+  for (const picture of await cards.locator('.picture img').all()) await expect.poll(() => picture.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
 });
 
 test('every card has a link straight to its quotes', async ({ page }) => {
