@@ -1,0 +1,98 @@
+topic: Society
+question: Should Supreme Court justices have term limits?
+vote:
+  - Limit how long justices serve
+  - Keep justices serving for life
+eventDate: 2026-12-21
+checkedOn: 2026-12-27
+status: developing
+summary: >-
+  Senator Elissa Slotkin, a Michigan Democrat, introduced a bill on December 21, 2026 that
+  would limit Supreme Court justices to 18 years on the Court and retire them at 75.
+  Today they can serve for life. Slotkin says regular turnover would help restore trust in
+  the Court. Senate Republicans say term limits would destroy checks and balances the
+  founders created. The bill has not passed, and legal experts disagree about whether
+  Congress can do this by passing a law.
+background:
+  - heading: How justices serve now
+    text: >-
+      The Supreme Court is the country's highest court, and it now has nine justices. The
+      president nominates each one and the Senate decides whether to confirm them. The
+      Constitution says federal judges hold their jobs "during good Behaviour." This is
+      widely read to mean for life, unless a justice retires or Congress removes them
+      through impeachment.
+  - heading: What the bill would do
+    text: >-
+      The Reform the Court Act would set a limit of 18 years or age 75, whichever comes
+      first. A new justice would be nominated every two years. Justices already serving
+      would leave one at a time as replacements are confirmed, starting with the longest
+      serving. That is Clarence Thomas, followed by Chief Justice John Roberts and Samuel
+      Alito.
+  - heading: What each side says
+    text: >-
+      Slotkin says the change would stop any party from gaming the system and give every
+      president regular appointments. Senate Republicans say the Court is not an extension
+      of the Democratic Party. Some Democrats would rather add more justices, which this
+      bill does not do.
+  - heading: The legal question
+    text: >-
+      Some experts, including some who support term limits, say only a constitutional
+      amendment could create them. That is a much harder step than passing a law. Others
+      say Congress has the power to do it by law.
+  - heading: What happens next
+    text: >-
+      The current Congress ends on January 3, 2027, and bills it has not passed expire.
+      This one would have to be introduced again. Democrats will then control both the
+      House and the Senate, but President Trump could veto a bill.
+sources:
+  - name: "Senator Slotkin: announcement of the bill"
+    url: https://www.slotkin.senate.gov/2026/12/21/slotkin-introduces-legislation-to-reform-supreme-court-adding-term-limits-and-age-limits/
+    kind: official
+  - name: "National Archives: the Constitution (see Article III)"
+    url: https://www.archives.gov/founding-docs/constitution-transcript
+    kind: official
+  - name: "U.S. Senate: what happens to bills when a new Congress begins"
+    url: https://www.senate.gov/general/common/generic/NewCongress_faq.htm
+    kind: official
+  - name: "Yahoo News: report on the proposal and the legal questions"
+    url: https://www.yahoo.com/news/politics/article/a-new-proposal-for-supreme-court-term-limits-puts-conservative-justices-in-the-spotlight-and-raises-major-legal-questions-193810300.html
+    kind: news
+  - name: "Fox News: report on the bill"
+    url: https://www.foxnews.com/politics/dem-senator-unveils-supreme-court-overhaul-could-force-3-conservative-justices-off-bench
+    kind: news
+groups:
+  - heading: Judges should face limits
+    replies:
+      - quote: jefferson-judges-four-or-six
+        link: >-
+          How long should someone hold great power without being checked? Jefferson
+          wanted judges to serve fixed terms. His terms were much shorter than 18 years
+          and could be renewed, which is a different design from today's bill.
+      - quote: jefferson-judges-independent
+        link: >-
+          Can judges be too independent? Jefferson thought a court that almost nobody
+          could remove had gone too far. Supporters of limits also argue that lifetime
+          seats put justices out of reach.
+      - quote: roosevelt-new-and-younger-blood
+        link: >-
+          Should chance decide when the Court changes? Roosevelt wanted a steady rule
+          based on age instead. His answer added justices rather than retiring them,
+          and it failed in Congress.
+  - heading: Judges need lasting seats
+    replies:
+      - quote: hamilton-temporary-commission
+        link: >-
+          Would judges rule differently if their jobs ran out? Hamilton thought they
+          might try to please others. A single 18-year term could not be renewed, which
+          answers part of his worry but not all of it.
+      - quote: hamilton-superannuated-bench
+        link: >-
+          Should there be a retirement age for judges? Hamilton said no. He thought good
+          judgment usually lasts, and that a fixed age would push out people who could
+          still serve.
+      - quote: adams-estates-for-life
+        link: >-
+          What protects a judge from pressure? Adams answered with a job held for life
+          during good behavior, and removal only for wrongdoing. Opponents of term
+          limits still make that case.
+updates: []
