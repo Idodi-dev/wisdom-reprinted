@@ -14,13 +14,14 @@ test('a story shows where readers stand, and a member\'s vote moves it', async (
   await page.goto(story);
   const { area, side, tally } = stand(page);
   await expect(tally).toHaveText('9 votes');
-  await expect(side(1)).toHaveText(/One sample argument\s+56%/);
+  await expect(side(1)).toHaveText(/Choose the first\s+56%/);
   await side(2).click();
   await expect(tally).toHaveText('10 votes');
   await expect(side(2)).toHaveText(/40%/);
   await expect(side(2)).toHaveAttribute('aria-pressed', 'true');
   // The reader learns right away whose words are on their side.
-  await expect(area).toContainText('Quotes on your side: Madison and Voice.');
+  await expect(area).toContainText('Quotes on your side: Madison and Voice, under "Another argument".');
+  await expect(area.getByRole('link', { name: 'Another argument' })).toHaveAttribute('href', '/wisdom-reprinted/stories/settled-story/#side-2');
   await side(2).click();
   await expect(tally).toHaveText('9 votes');
   await expect(side(2)).toHaveAttribute('aria-pressed', 'false');
@@ -33,7 +34,14 @@ test('"Say why" goes straight to the comment box, which knows the vote', async (
   await page.goto(story);
   await stand(page).side(1).click();
   await stand(page).area.getByRole('button', { name: 'Say why' }).click();
-  await expect(page.getByRole('textbox', { name: 'You voted "One sample argument". Why?' })).toBeFocused();
+  await expect(page.getByRole('textbox', { name: 'You voted "Choose the first". Why?' })).toBeFocused();
+});
+
+test('the vote choices are not the names over the quotes', async ({ page }) => {
+  await startService(page);
+  await page.goto(story);
+  await expect(stand(page).area.locator('.name')).toHaveText(['Choose the first', 'Choose the second', 'Both have a point']);
+  await expect(page.locator('.groups h3')).toHaveText(['One sample argument', 'Another argument']);
 });
 
 test('a visitor\'s side stays on their device until they join, then counts', async ({ page }) => {
@@ -75,7 +83,7 @@ test('the front page shows every bar, the talk and the best liked comment with o
   await page.goto('');
   const card = page.locator('article', { hasText: 'settled sample' });
   await expect(card.locator('.tally')).toHaveText('4 votes');
-  await expect(card.locator('.ends')).toContainText('One sample argument 75%');
+  await expect(card.locator('.ends')).toContainText('Choose the first 75%');
   await expect(card.getByText('liked by 4 readers')).toBeVisible();
   await expect(card.getByRole('link', { name: 'Printed on the front page.' })).toHaveAttribute('href', '/wisdom-reprinted/stories/settled-story/#comment-7');
   await expect(card.getByRole('link', { name: 'Start the discussion' })).toBeVisible();

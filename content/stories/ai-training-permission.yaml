@@ -1,5 +1,8 @@
 topic: AI
 question: Should AI companies need permission to learn from other people's work?
+vote:
+  - Don't require permission
+  - Require permission
 eventDate: 2026-12-04
 checkedOn: 2026-12-25
 status: developing

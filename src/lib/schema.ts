@@ -49,6 +49,9 @@ export const quoteSchema = z.strictObject({
 export const storySchema = z.strictObject({
   topic: z.enum(TOPICS),
   question: text,
+  /** What readers choose between, in words as even as we can make them. The first goes with the first group of quotes
+   *  below and the second with the second, so swapping them would swap everyone's votes. */
+  vote: z.tuple([text, text]),
   eventDate: text,
   checkedOn: text,
   status: z.enum(['developing', 'settled']),

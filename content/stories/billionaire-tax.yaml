@@ -1,5 +1,8 @@
 topic: Economy
 question: Should the richest pay a special tax?
+vote:
+  - No extra tax on billionaires
+  - Extra tax on billionaires
 eventDate: 2026-11-09
 checkedOn: 2026-12-25
 status: developing

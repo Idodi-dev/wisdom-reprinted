@@ -10,6 +10,7 @@ import { rememberPlace } from './waiting.ts';
 function connect(area: HTMLElement) {
   const story = area.dataset.pulse!;
   const voices: Record<string, string[]> = JSON.parse(area.dataset.voices!);
+  const groups: string[] = JSON.parse(area.dataset.groups!);
   const buttons = [...area.querySelectorAll<HTMLButtonElement>('.options button')];
   const after = area.querySelector<HTMLElement>('.after')!;
   const problem = area.querySelector<HTMLElement>('.problem')!;
@@ -28,7 +29,8 @@ function connect(area: HTMLElement) {
     if (!side) return after.replaceChildren();
     const lines: HTMLElement[] = [];
     const names = voices[side] ?? [];
-    if (names.length) lines.push(make('p', {}, 'Quotes on your side: ', make('strong', {}, listNames(names)), '.'));
+    if (names.length) lines.push(make('p', {}, 'Quotes on your side: ', make('strong', {}, listNames(names)), ', under "',
+      make('a', { href: `${href(`/stories/${story}/`)}#side-${side}` }, groups[side - 1]!), '".'));
     if (kept || !hasSession()) {
       const link = make('a', { href: href('/account/') }, 'Sign in');
       link.addEventListener('click', () => rememberPlace(area.id));

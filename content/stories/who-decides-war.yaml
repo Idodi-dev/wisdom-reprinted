@@ -1,5 +1,8 @@
 topic: World
 question: Who decides when America goes to war?
+vote:
+  - Congress must approve first
+  - Presidents can act first
 eventDate: 2026-12-10
 checkedOn: 2026-12-25
 status: developing
