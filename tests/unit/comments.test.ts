@@ -167,7 +167,8 @@ describe('people who try to get around the rules', () => {
   test('the owner can take down any number of comments', async () => {
     const [one, two] = [await regular(), await regular()];
     for (const writer of [one, two]) for (let i = 0; i < 8; i++) await add(writer, 'clean-up');
-    for (const { id } of await list(null, 'clean-up')) await report(owner, id);
+    // The thread comes in parts, so keep going until nothing is left.
+    for (let left = await list(null, 'clean-up'); left.length; left = await list(null, 'clean-up')) for (const { id } of left) await report(owner, id);
     expect(await list(null, 'clean-up')).toEqual([]);
   });
 

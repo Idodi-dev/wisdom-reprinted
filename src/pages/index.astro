@@ -7,13 +7,13 @@ import { getLibrary, newestFirst } from '../lib/content.ts';
 
 const stories = newestFirst(getLibrary().stories.values());
 ---
-<Base description="Vote on the questions behind today's news, discuss them, and see what influential Americans said about them in their own proven words." tab="All stories">
+<Base description="Vote on today's news, discuss it, and see what famous Americans said about the same questions." topic="All stories">
   <div class="wrap">
     <header>
-      <h1>The news, up for debate</h1>
+      <h1>Latest stories</h1>
       {community
-        ? <p>Vote on the question behind each story, talk it over with other readers, and see what Americans from Franklin to Kennedy had to say, in their own proven words.</p>
-        : <p>Each story starts with today's news. Then influential Americans from the past weigh in, in their own proven words.</p>}
+        ? <p>Vote on today's news, discuss it with other readers, and see what famous Americans said about the same questions.</p>
+        : <p>Read today's news, and see what famous Americans said about the same questions.</p>}
     </header>
     <StoryList stories={stories}>{community && <SideTeaser />}</StoryList>
   </div>

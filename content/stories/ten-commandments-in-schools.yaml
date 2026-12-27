@@ -1,5 +1,8 @@
 topic: Society
 question: Should public schools have to display the Ten Commandments?
+vote:
+  - Require the display
+  - Don't require the display
 eventDate: 2026-12-14
 checkedOn: 2026-12-25
 status: developing
@@ -78,7 +81,7 @@ groups:
           Should children start the school day with a reminder of faith? Eisenhower
           welcomed it. A student can stay silent during the pledge, while a poster
           is always in view.
-  - heading: Keep government out of religion
+  - heading: Keep religion out of government
     replies:
       - quote: jefferson-bible-in-schools
         link: >-

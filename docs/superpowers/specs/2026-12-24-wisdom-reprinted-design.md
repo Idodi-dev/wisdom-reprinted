@@ -55,14 +55,14 @@ Two-sentence summary of what happened.
 [next story]
 ```
 
-Stories are ordered by event date, newest first. Each has one topic, and the tabs filter by it.
+Stories are ordered by event date, newest first. Each has one topic. One menu runs across the top of every page, and the topics open under "All stories". On a phone, the whole menu opens from one button.
 
 ### Story page
 
 1. A colored cover with the topic, date, headline question and a summary of 60 to 120 words, all centered.
 2. **The story:** 150 to 450 words of plain-language background under short headings, written for someone new to the subject. News sources, status and last-checked date follow.
-3. **The past weighs in:** a change of background color, and one or two sentences saying these people faced a similar question and were not talking about this news.
-4. Replies, grouped under two or more headings of up to 5 words, such as "For more control" and "For more limits". The first two groups sit side by side on wide screens, so neither leads.
+3. **Quotes from history:** a change of background color, and one or two sentences saying these people faced a similar question and were not talking about this news.
+4. Replies, grouped under two or more headings of up to 5 words, such as "For more control" and "For more limits". The first two groups sit side by side on wide screens, so neither leads. Readers vote on two separate choices of up to 5 words about the news itself, such as "Require a label" and "Don't require a label". Those mirror each other and never repeat the names over the quotes.
 5. A log of updates and corrections, when there are any.
 
 ### Each reply
@@ -73,7 +73,7 @@ From most to least prominent:
 2. The key sentence, in large type.
 3. **Why it matters today:** the question it shares with this story, in medium type.
 4. **What was happening then:** what the speaker was addressing, including anything that complicates the quote, in small type.
-5. A "See it in context" button, which unfolds the full passage (up to about 300 words) in place with the key sentence highlighted. Every passage starts closed, and opening one leaves the others alone.
+5. A "Read the full passage" button, which unfolds the full passage (up to about 300 words) in place with the key sentence highlighted. Every passage starts closed, and opening one leaves the others alone.
 6. The proof label (**Own words**, or **Quoting another writer** with the name), a link to the full document, and a link to share the quote.
 
 It works by keyboard, and passages open without JavaScript.
@@ -82,12 +82,13 @@ It works by keyboard, and passages open without JavaScript.
 
 - **Document:** the full letter or paper, with the quoted passage highlighted and a link to the archive. It opens in a new tab and keeps a "Back to the story" bar in view, which returns to the same quote. All outside links also open in new tabs. For copyrighted works, "Full document" goes to an authorized copy elsewhere instead.
 - **Person:** short biography, all their quotes and the stories they reply to.
-- **How we choose:** the proof, relevance and neutrality rules below.
-- **Commonly misattributed:** famous quotes that fail the proof rule. **(proposed)**
+- **About:** the proof, relevance and neutrality rules below.
+- **Your matches:** whose quotes are on the side the reader voted for. Each person opens to show the quotes that match and the ones that don't.
+- **Wrongly credited quotes:** famous quotes that fail the proof rule. **(proposed)**
 
 ### Look
 
-A restrained magazine style. Heavy sans-serif type for the present, serif for the past, a cream and light brown palette (warm dark brown in dark mode), and one printing-inspired touch: the site name, years and main past heading look printed twice, slightly out of line. No carousels, pop-ups or scroll effects. It must work well on phones, by keyboard, and in light and dark modes.
+A restrained magazine style. Heavy sans-serif type for the present, serif for the past, a cream and light brown palette (charcoal in dark mode), forest green and wheat for a story's two sides, and one printing-inspired touch: the site name, years and main past heading look printed twice, slightly out of line. No carousels, pop-ups or scroll effects. Titles and buttons use everyday words, are as short as they can be, and say what the reader will find. It must work well on phones, by keyboard, and in light and dark modes.
 
 ## Editorial rules
 
@@ -165,7 +166,7 @@ For protected works, the site shows only a short excerpt (up to about 60 words),
 
 ## Staying current
 
-**(proposed)** A scheduled Claude task looks for significant stories each morning. When one passes the rules, it drafts the story and replies and opens a pull request on GitHub. The automatic checks run, you read it, and merging publishes it. Nothing goes live without you.
+A scheduled Claude task looks for significant stories each morning, following [its own rules](../../morning-task.md). When one passes, it drafts the story and replies and opens a pull request on GitHub. The automatic checks run, you read it, and merging publishes it. Nothing goes live without you.
 
 This runs on your Claude plan, so it uses some of your allowance. It can be paused at any time, and stories can also be added by hand.
 
@@ -217,4 +218,4 @@ If time runs short, cut the misattributed page first, then people pages, then th
 - **Homepage and topic pages:** the newest story leads with its full summary and a quote from each side. The rest show two sentences and one quote. Those cards take turns showing each side. If the record leans one way, the card shows the fuller side.
 - **Story pages:** links under the summary go straight to each side's quotes, and every story ends with three others.
 - **People page:** lists everyone quoted, oldest first.
-- **Portraits:** only images that are free for anyone to use, credited on the person's page. The picture is `public/portraits/<id>.jpg` (400 by 500 pixels, gray), and the credit goes under `portrait` in the person's file. The site prints them all in the same brown.
+- **Portraits:** only images that are free for anyone to use, credited on the person's page. The picture is `public/portraits/<id>.jpg` (400 by 500 pixels, gray), and the credit goes under `portrait` in the person's file. `npm run pictures` makes the lighter copies. The site prints them all in the same brown.

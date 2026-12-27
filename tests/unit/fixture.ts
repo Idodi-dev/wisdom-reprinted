@@ -54,7 +54,7 @@ export function goodLibrary(): Library {
     ]),
     stories: byId([
       {
-        id: 'story', topic: 'World', question: 'Who should decide?', eventDate: '2026-12-01',
+        id: 'story', topic: 'World', question: 'Who should decide?', vote: ['Require a vote', "Don't require a vote"], eventDate: '2026-12-01',
         checkedOn: '2026-12-20', status: 'settled', summary: words(80),
         background: [{ heading: 'What happened', text: words(100) }, { heading: 'What changes', text: words(100) }],
         sources: [{ name: 'The Court', url: 'https://court.example/opinion', kind: 'official' }],

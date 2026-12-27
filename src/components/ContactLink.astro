@@ -1,0 +1,6 @@
+---
+import { community } from '../lib/community/config.ts';
+import { href, ISSUES } from '../lib/site.ts';
+import NewTabLink from './NewTabLink.astro';
+---
+{community ? <a href={href('/contact/')}><slot /></a> : <NewTabLink href={ISSUES}><slot /></NewTabLink>}

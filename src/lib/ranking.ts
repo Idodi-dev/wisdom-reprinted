@@ -10,7 +10,7 @@ export interface Score {
 const ENOUGH = 10;
 
 /**
- * The lower end of the 95% Wilson range: a cautious guess at the true share of "Fits" votes.
+ * The lower end of the 95% Wilson range: a cautious guess at the true share of "Yes" votes.
  * It counts both the share and the number of votes, so 9 of 10 doesn't beat 85 of 100.
  */
 export function fitScore(fits: number, total: number): number {

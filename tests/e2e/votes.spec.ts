@@ -12,18 +12,18 @@ const vote = (page: Page, quote = 'first') => {
   const area = page.locator(`#r-${quote} .fit`);
   return {
     area,
-    fits: area.getByRole('button', { name: 'Fits', exact: true }),
-    doesNot: area.getByRole('button', { name: "Doesn't fit" }),
+    fits: area.getByRole('button', { name: 'Yes', exact: true }),
+    doesNot: area.getByRole('button', { name: 'No', exact: true }),
     score: area.locator('.score'),
   };
 };
 
-test('every quote asks whether it fits, and shows what readers say', async ({ page }) => {
+test('every quote asks whether it is relevant, and shows what readers say', async ({ page }) => {
   await startService(page, { scores: { first: [41, 52], zephyr: [1, 1] } });
   await openQuotes(page);
-  await expect(page.getByText('Does this quote fit the story?')).toHaveCount(4);
-  await expect(vote(page).score).toHaveText('41 of 52 readers say it fits');
-  await expect(vote(page, 'zephyr').score).toHaveText('1 of 1 reader says it fits');
+  await expect(page.getByText('Is this quote relevant?')).toHaveCount(4);
+  await expect(vote(page).score).toHaveText('41 of 52 readers say yes');
+  await expect(vote(page, 'zephyr').score).toHaveText('1 of 1 reader says yes');
   await expect(vote(page, 'overlap').score).toHaveText('No votes yet');
 });
 
@@ -32,14 +32,14 @@ test('a member can vote, change it and take it back, and the quotes stay where t
   await signedIn(page);
   await openQuotes(page);
   const { fits, doesNot, score } = vote(page);
-  await expect(score).toHaveText('2 of 12 readers say it fits');
+  await expect(score).toHaveText('2 of 12 readers say yes');
   const order = await page.locator('.reply').evaluateAll((all) => all.map((reply) => reply.id));
 
   await doesNot.click();
-  await expect(score).toHaveText('2 of 13 readers say it fits');
+  await expect(score).toHaveText('2 of 13 readers say yes');
   await expect(doesNot).toHaveAttribute('aria-pressed', 'true');
   await fits.click();
-  await expect(score).toHaveText('3 of 13 readers say it fits');
+  await expect(score).toHaveText('3 of 13 readers say yes');
   await expect(fits).toHaveAttribute('aria-pressed', 'true');
   await expect(doesNot).toHaveAttribute('aria-pressed', 'false');
   await expect.poll(() => service.mine).toEqual({ first: true });
@@ -48,7 +48,7 @@ test('a member can vote, change it and take it back, and the quotes stay where t
   await page.locator('.fit').first().scrollIntoViewIfNeeded();
   await expect(fits).toHaveAttribute('aria-pressed', 'true');
   await fits.click();
-  await expect(score).toHaveText('2 of 12 readers say it fits');
+  await expect(score).toHaveText('2 of 12 readers say yes');
   await expect(fits).toHaveAttribute('aria-pressed', 'false');
   await expect.poll(() => service.mine).toEqual({});
   expect(await page.locator('.reply').evaluateAll((all) => all.map((reply) => reply.id))).toEqual(order);
@@ -66,7 +66,7 @@ test('quick presses are sent one at a time, and the last one wins', async ({ pag
   await fits.click();
   await doesNot.click();
   await expect.poll(() => service.mine).toEqual({ first: false });
-  await expect(score).toHaveText('0 of 1 reader says it fits');
+  await expect(score).toHaveText('0 of 1 reader says yes');
   await expect(doesNot).toHaveAttribute('aria-pressed', 'true');
   // The first press goes out at once. The rest become one request.
   expect(service.calls.filter((call) => call.name === 'cast_vote').map((call) => call.args.p_fits)).toEqual([true, false]);
@@ -78,7 +78,7 @@ test('a press before the scores arrive is not lost', async ({ page }) => {
   await openQuotes(page);
   await vote(page).fits.click();
   await expect.poll(() => service.mine).toEqual({ first: true });
-  await expect(vote(page).score).toHaveText('5 of 6 readers say it fits');
+  await expect(vote(page).score).toHaveText('5 of 6 readers say yes');
   await expect(vote(page).fits).toHaveAttribute('aria-pressed', 'true');
 });
 
@@ -89,7 +89,7 @@ test('an early press that fails still shows the real score', async ({ page }) =>
   await openQuotes(page);
   await vote(page).fits.click();
   await expect(vote(page).area).toContainText("Your vote wasn't saved.");
-  await expect(vote(page).score).toHaveText('4 of 5 readers say it fits');
+  await expect(vote(page).score).toHaveText('4 of 5 readers say yes');
   expect(service.mine).toEqual({});
 });
 
@@ -106,14 +106,14 @@ test('a vote that could not be saved is not shown as counted', async ({ page }) 
   await signedIn(page);
   await openQuotes(page);
   const { area, fits, score } = vote(page);
-  await expect(score).toHaveText('4 of 5 readers say it fits');
+  await expect(score).toHaveText('4 of 5 readers say yes');
   service.down = true;
   await fits.click();
   await expect(area).toContainText("Your vote wasn't saved.");
   await expect(fits).toHaveAttribute('aria-pressed', 'false');
   service.down = false;
   await fits.click();
-  await expect(score).toHaveText('5 of 6 readers say it fits');
+  await expect(score).toHaveText('5 of 6 readers say yes');
   await expect(area).not.toContainText("wasn't saved");
 });
 
@@ -166,7 +166,7 @@ test.describe('without JavaScript', () => {
   test('no vote area shows', async ({ page }) => {
     await page.goto(story);
     await expect(page.locator('.reply blockquote')).toHaveCount(4);
-    await expect(page.getByText('Does this quote fit the story?').first()).toBeHidden();
+    await expect(page.getByText('Is this quote relevant?').first()).toBeHidden();
   });
 });
 

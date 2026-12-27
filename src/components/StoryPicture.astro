@@ -13,19 +13,24 @@ interface Props {
 }
 const { story, sizes, first = false, described = false } = Astro.props;
 const file = `/pictures/${story.picture ? story.id : 'placeholder'}`;
+const both = (type: string) => `${href(`${file}-small.${type}`)} 800w, ${href(`${file}.${type}`)} 1600w`;
 ---
-<img
-  src={href(`${file}.jpg`)}
-  srcset={`${href(`${file}-small.jpg`)} 800w, ${href(`${file}.jpg`)} 1600w`}
-  sizes={sizes}
-  alt={described ? (story.picture?.alt ?? '') : ''}
-  width="1600"
-  height="900"
-  loading={first ? 'eager' : 'lazy'}
-  fetchpriority={first ? 'high' : 'auto'}
-  decoding="async"
-/>
+<picture>
+  <source type="image/avif" srcset={both('avif')} sizes={sizes} />
+  <img
+    src={href(`${file}.jpg`)}
+    srcset={both('jpg')}
+    sizes={sizes}
+    alt={described ? (story.picture?.alt ?? '') : ''}
+    width="1600"
+    height="900"
+    loading={first ? 'eager' : 'lazy'}
+    fetchpriority={first ? 'high' : 'auto'}
+    decoding="async"
+  />
+</picture>
 
 <style>
+  picture { display: contents; }
   img { display: block; width: 100%; height: auto; }
 </style>

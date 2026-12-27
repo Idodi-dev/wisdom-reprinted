@@ -1,17 +1,89 @@
-import { expect, test } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
 
-test('a topic tab shows only its stories and is marked as current', async ({ page }) => {
+const menu = (page: Page) => page.getByRole('navigation', { name: 'Main' });
+const stories = (page: Page) => menu(page).locator('summary', { hasText: 'All stories' });
+
+test('one menu holds every page, with the topics under All stories', async ({ page }) => {
   await page.goto('');
-  const tabs = page.getByRole('navigation', { name: 'Topics' }).getByRole('link');
-  await expect(tabs).toHaveText(['All stories', 'AI', 'Executive Power']);
-  await expect(tabs.nth(0)).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByRole('banner').getByRole('navigation')).toHaveCount(1);
+  await expect(menu(page).locator('.bar > li:visible')).toHaveText(['All stories', 'People', 'Your matches', 'About', 'Search', 'Sign in', 'Switch to dark mode'], { useInnerText: true });
+  await expect(menu(page).getByRole('link', { name: 'AI' })).toBeHidden();
+  await stories(page).click();
+  await expect(menu(page).locator('.topics a:visible')).toHaveText(['All stories', 'AI', 'Executive Power']);
+  await expect(menu(page).getByRole('link', { name: 'All stories' })).toHaveAttribute('aria-current', 'page');
 
-  await tabs.nth(1).click();
+  await menu(page).getByRole('link', { name: 'AI' }).click();
   await expect(page).toHaveURL(/topics\/ai\/$/);
   await expect(page.locator('h1')).toHaveText('AI');
   await expect(page.locator('main article h2')).toHaveText(['Is this the developing sample?']);
   await expect(page.locator('[aria-current="page"]')).toHaveText(['AI']);
 });
+
+test('the list of topics works by keyboard and gets out of the way', async ({ page }) => {
+  await page.goto('');
+  const topic = menu(page).getByRole('link', { name: 'AI' });
+  await stories(page).focus();
+  await page.keyboard.press('Enter');
+  await expect(topic).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(topic).toBeHidden();
+  await expect(stories(page)).toBeFocused();
+
+  await page.keyboard.press('Enter');
+  for (let i = 0; i < 4; i++) await page.keyboard.press('Tab');
+  await expect(menu(page).getByRole('link', { name: 'People' })).toBeFocused();
+  await expect(topic).toBeHidden();
+
+  await stories(page).click();
+  await page.locator('h1').click();
+  await expect(topic).toBeHidden();
+});
+
+test('the menu is one row on a wide screen, and a button on a phone', async ({ page }) => {
+  for (const width of [656, 768, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('');
+    await expect(page.getByRole('button', { name: 'Menu' })).toBeHidden();
+    const tops = await menu(page).locator('.bar > li').evaluateAll((all) => all.map((item) => Math.round(item.getBoundingClientRect().top)));
+    expect(new Set(tops).size, `one row at ${width}`).toBe(1);
+    // The row sits in the middle, under the site's name.
+    const middle = (all: Element[]) => (all[0]!.getBoundingClientRect().left + all.at(-1)!.getBoundingClientRect().right) / 2;
+    expect(Math.abs((await menu(page).locator('.bar > li').evaluateAll(middle)) - (await page.locator('.wordmark').evaluateAll(middle)))).toBeLessThan(2);
+  }
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('stories/settled-story/');
+  expect((await page.getByRole('main').boundingBox())!.y).toBeLessThan(80);
+  await expect(menu(page).locator('.bar')).toBeHidden();
+  const open = page.getByRole('button', { name: 'Menu' });
+  await open.click();
+  await expect(open).toHaveAttribute('aria-expanded', 'true');
+  for (const name of ['People', 'Your matches', 'About', 'Search', 'Sign in']) await expect(menu(page).getByRole('link', { name })).toBeVisible();
+  await stories(page).click();
+  // The topics push the rest of the menu down instead of covering it.
+  const box = async (name: string) => (await menu(page).getByRole('link', { name }).boundingBox())!;
+  expect((await box('People')).y).toBeGreaterThan((await box('Executive Power')).y);
+  for (const link of await menu(page).getByRole('link').all()) expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(40);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('Escape');
+  await expect(menu(page).locator('.bar')).toBeHidden();
+  await expect(open).toBeFocused();
+});
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`the open menu has no accessibility problems in ${colorScheme} mode`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme });
+    for (const width of [1280, 360]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto('people/');
+      if (width < 500) await page.getByRole('button', { name: 'Menu' }).click();
+      await stories(page).click();
+      const { violations } = await new AxeBuilder({ page }).include('header').analyze();
+      expect(violations.flatMap((v) => v.nodes.map((n) => `${v.id}: ${n.html}`))).toEqual([]);
+    }
+  });
+}
 
 test('a name leads to a page with all that person\'s quotes and their stories', async ({ page }) => {
   await page.goto('stories/settled-story/');
@@ -70,18 +142,21 @@ test.describe('without JavaScript', () => {
   test('the search page points to the topics instead', async ({ page }) => {
     await page.goto('search/');
     await expect(page.getByText('Search needs JavaScript')).toBeVisible();
-    await expect(page.getByRole('navigation', { name: 'Topics' }).getByRole('link', { name: 'AI' })).toBeVisible();
+    await stories(page).click();
+    await expect(menu(page).getByRole('link', { name: 'AI' })).toBeVisible();
+    await page.setViewportSize({ width: 360, height: 740 });
+    await expect(menu(page).getByRole('link', { name: 'People' })).toBeVisible();
   });
 });
 
-test('every page leads to how we choose, the misattributed quotes and a way to report an error', async ({ page }) => {
+test('every page leads to the About page, the wrongly credited quotes and a way to report an error', async ({ page }) => {
   await page.goto('documents/sample-paper/');
-  await page.getByRole('banner').first().getByRole('link', { name: 'How we choose' }).click();
-  await expect(page.locator('h1')).toHaveText('How we choose');
+  await page.getByRole('banner').first().getByRole('link', { name: 'About' }).click();
+  await expect(page.locator('h1')).toHaveText('About this site');
   await expect(page.locator('main')).toContainText('Claude');
-  await expect(page.getByRole('contentinfo').getByRole('link', { name: /^Report an error/ })).toHaveAttribute('href', /github\.com\/.+\/issues$/);
+  await expect(page.getByRole('contentinfo').getByRole('link', { name: /^Report an error/ })).toHaveAttribute('href', '/wisdom-reprinted/contact/');
 
-  await page.getByRole('contentinfo').getByRole('link', { name: 'Misattributed quotes' }).click();
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Wrongly credited quotes' }).click();
   await expect(page.locator('main blockquote')).toHaveText(['“Always check the sample.”']);
   await expect(page.getByText('No evidence found that he said it.')).toBeVisible();
   await expect(page.getByRole('main').getByRole('link', { name: /^Sample Archive/ })).toHaveAttribute('href', 'https://example.com/check');
@@ -91,7 +166,7 @@ test('a mistyped address leads back to the stories', async ({ page }) => {
   expect((await page.goto('no-such-page/'))!.status()).toBe(404);
   await expect(page.locator('h1')).toHaveText('Page not found');
   await page.getByRole('main').getByRole('link', { name: 'See all stories' }).click();
-  await expect(page.locator('h1')).toHaveText('The news, up for debate');
+  await expect(page.locator('h1')).toHaveText('Latest stories');
 });
 
 test('the newest story leads the home page and the rest are shorter', async ({ page }) => {
@@ -113,13 +188,13 @@ test('every card has a link straight to its quotes', async ({ page }) => {
   await expect(links.nth(1)).toHaveAccessibleDescription('Is this the settled sample?');
   await links.nth(1).click();
   await expect(page).toHaveURL(/stories\/settled-story\/#past$/);
-  await expect(page.getByRole('heading', { name: 'The past weighs in' })).toBeInViewport();
+  await expect(page.getByRole('heading', { name: 'Quotes from history' })).toBeInViewport();
 });
 
 test('the people page lists everyone quoted, oldest first', async ({ page }) => {
   await page.goto('');
   await page.getByRole('banner').first().getByRole('link', { name: 'People' }).click();
-  await expect(page.locator('h1')).toHaveText('People');
+  await expect(page.locator('h1')).toHaveText('People we quote');
   await expect(page.locator('main h2')).toHaveText(['James Madison', 'Modern Voice']);
   await expect(page.getByText('3 quotes')).toBeVisible();
   await expect(page.getByText('1 quote', { exact: true })).toBeVisible();
@@ -144,4 +219,15 @@ test('if the search tool fails to load, the page says so instead of showing noth
   await page.route('**/pagefind/**', (route) => route.fulfill({ status: 404, body: '' }));
   await page.reload();
   await expect(page.getByText('Search did not load')).toBeVisible();
+});
+
+test('pictures come in the lighter format, and link previews keep the usual one', async ({ page }) => {
+  await page.goto('stories/developing-story/');
+  const cover = page.locator('.cover img');
+  await expect.poll(() => cover.evaluate((img: HTMLImageElement) => img.currentSrc.endsWith('.avif') && img.naturalWidth > 0)).toBe(true);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /\.jpg$/);
+  await page.goto('people/');
+  const face = page.locator('.portrait img').first();
+  await face.scrollIntoViewIfNeeded();
+  await expect.poll(() => face.evaluate((img: HTMLImageElement) => img.currentSrc.endsWith('.avif') && img.naturalWidth > 0)).toBe(true);
 });

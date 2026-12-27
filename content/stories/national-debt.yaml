@@ -1,5 +1,8 @@
 topic: Economy
 question: How much debt should we leave the next generation?
+vote:
+  - Allow more borrowing
+  - Allow less borrowing
 eventDate: 2026-12-23
 checkedOn: 2026-12-25
 status: developing

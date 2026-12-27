@@ -14,26 +14,34 @@ test('a story shows where readers stand, and a member\'s vote moves it', async (
   await page.goto(story);
   const { area, side, tally } = stand(page);
   await expect(tally).toHaveText('9 votes');
-  await expect(side(1)).toHaveText(/One sample argument\s+56%/);
+  await expect(side(1)).toHaveText(/Choose the first\s+56%/);
   await side(2).click();
   await expect(tally).toHaveText('10 votes');
   await expect(side(2)).toHaveText(/40%/);
   await expect(side(2)).toHaveAttribute('aria-pressed', 'true');
   // The reader learns right away whose words are on their side.
-  await expect(area).toContainText('Quotes on your side: Madison and Voice.');
+  await expect(area).toContainText('Quotes that match your vote: Madison and Voice, under "Another argument".');
+  await expect(area.getByRole('link', { name: 'Another argument' })).toHaveAttribute('href', '/wisdom-reprinted/stories/settled-story/#side-2');
   await side(2).click();
   await expect(tally).toHaveText('9 votes');
   await expect(side(2)).toHaveAttribute('aria-pressed', 'false');
   await expect.poll(() => service.sides).toEqual({});
 });
 
-test('"Say why" goes straight to the comment box, which knows the vote', async ({ page }) => {
+test('"Add a comment" goes straight to the comment box, which knows the vote', async ({ page }) => {
   await startService(page, { name: 'Anna' });
   await signedIn(page);
   await page.goto(story);
   await stand(page).side(1).click();
-  await stand(page).area.getByRole('button', { name: 'Say why' }).click();
-  await expect(page.getByRole('textbox', { name: 'You voted "One sample argument". Why?' })).toBeFocused();
+  await stand(page).area.getByRole('button', { name: 'Add a comment' }).click();
+  await expect(page.getByRole('textbox', { name: 'You voted "Choose the first". Why?' })).toBeFocused();
+});
+
+test('the vote choices are not the names over the quotes', async ({ page }) => {
+  await startService(page);
+  await page.goto(story);
+  await expect(stand(page).area.locator('.name')).toHaveText(['Choose the first', 'Choose the second', 'Both have a point']);
+  await expect(page.locator('.groups h3')).toHaveText(['One sample argument', 'Another argument']);
 });
 
 test('a visitor\'s side stays on their device until they join, then counts', async ({ page }) => {
@@ -75,7 +83,7 @@ test('the front page shows every bar, the talk and the best liked comment with o
   await page.goto('');
   const card = page.locator('article', { hasText: 'settled sample' });
   await expect(card.locator('.tally')).toHaveText('4 votes');
-  await expect(card.locator('.ends')).toContainText('One sample argument 75%');
+  await expect(card.locator('.ends')).toContainText('Choose the first 75%');
   await expect(card.getByText('liked by 4 readers')).toBeVisible();
   await expect(card.getByRole('link', { name: 'Printed on the front page.' })).toHaveAttribute('href', '/wisdom-reprinted/stories/settled-story/#comment-7');
   await expect(card.getByRole('link', { name: 'Start the discussion' })).toBeVisible();
@@ -84,22 +92,64 @@ test('the front page shows every bar, the talk and the best liked comment with o
   expect(service.calls.filter(({ name }) => name === 'story_pulse')).toHaveLength(1);
 });
 
-test('your side needs enough votes before it names anyone', async ({ page }) => {
+test('the matches page needs enough votes before it names anyone', async ({ page }) => {
   await startService(page);
-  await page.goto('your-side/');
+  await page.goto('your-matches/');
   const answer = page.locator('.answer');
-  await expect(answer).toHaveText('Vote on 3 stories below to see whose words back you up.');
+  await expect(answer).toHaveText('Vote on 3 stories below to see your matches.');
   await stand(page, 'settled-story').side(1).click();
-  await expect(answer).toHaveText('Vote on 2 more stories below to see whose words back you up.');
+  await expect(answer).toHaveText('Vote on 2 more stories below to see your matches.');
   await expect(page.locator('.people li:visible')).toHaveCount(0);
   await expect(page.locator('.steps .done')).toHaveCount(1);
+});
+
+test('each match shows which quotes agree with the reader, and which do not', async ({ page }) => {
+  await startService(page);
+  // The samples stop one story short of a match, so this page gets a third one that has no quotes.
+  await page.route('**/your-matches/', async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace('data-stories="[', 'data-stories="[{&quot;id&quot;:&quot;third&quot;,&quot;placed&quot;:[]},');
+    await route.fulfill({ response, body });
+  });
+  await page.addInitScript(() => localStorage.setItem('wisdom-sides', JSON.stringify({ third: 1, 'settled-story': 1 })));
+  await page.goto('your-matches/');
+  await stand(page, 'developing-story').side(1).click();
+  await expect(page.locator('.answer')).toHaveText('After 3 votes, your best match is James Madison.');
+
+  // The best match shows its quotes at once. The rest open when asked.
+  const madison = page.locator('[data-person="james-madison"]');
+  await expect(madison.locator('summary')).toHaveText('4 of 6 quotes match your votes Hide quotes', { useInnerText: true });
+  await expect(madison.locator('.matching li:visible')).toHaveCount(4);
+  await expect(madison.locator('.others li:visible')).toHaveCount(2);
+  const quote = madison.locator('.matching li').first();
+  await expect(quote.getByRole('link')).toHaveAttribute('href', '/wisdom-reprinted/stories/developing-story/#r-first');
+  await expect(quote).toContainText('Is this the developing sample? You voted "Choose the first".');
+
+  const voice = page.locator('[data-person="modern-voice"]');
+  await expect(voice.locator('li:visible')).toHaveCount(0);
+  await expect(voice.locator('.count')).toHaveText('0 of 2 quotes match your votes');
+  await voice.getByText('See quotes').click();
+  await expect(voice.locator('li:visible')).toHaveCount(2);
+  await expect(voice.getByText('Quotes that match')).toBeHidden();
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(violations.flatMap((v) => v.nodes.map((n) => `${v.id}: ${n.html}`))).toEqual([]);
+
+  // On a phone, the quotes use the full width instead of the space beside the portrait.
+  await page.setViewportSize({ width: 360, height: 740 });
+  expect((await quote.boundingBox())!.width).toBeGreaterThan(270);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+
+  // Changing a vote moves the quotes to the other list.
+  await stand(page, 'settled-story').side(2).click();
+  await expect(voice.locator('.count')).toHaveText('1 of 2 quotes match your votes');
+  await expect(voice.locator('.matching li:visible')).toHaveText(/Is this the settled sample\? You voted "Choose the second"\./);
 });
 
 test('a member sees what their comments did and who answered', async ({ page }) => {
   await startService(page, { name: 'Anna', replies: [{ id: 9, story: 'settled-story', name: 'Ben', body: 'I disagree.' }] });
   await signedIn(page);
-  await page.goto('your-side/');
-  const record = page.getByRole('region', { name: 'What your comments did' });
+  await page.goto('your-matches/');
+  const record = page.getByRole('region', { name: 'Your comments' });
   await expect(record.locator('[data-count="likes"]')).toHaveText('12');
   await expect(record.locator('[data-count="minds"]')).toHaveText('2');
   await expect(record.getByRole('link', { name: 'Ben: I disagree.' })).toHaveAttribute('href', '/wisdom-reprinted/stories/settled-story/#comment-9');
@@ -109,7 +159,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
   test(`voting has no accessibility problems in ${colorScheme} mode`, async ({ page }) => {
     await page.emulateMedia({ colorScheme });
     await startService(page, { totals: { 'settled-story': [3, 1, 1], 'developing-story': [1, 4, 2] }, top: { 'settled-story': { id: 7, name: 'Ben', body: 'Good.', likes: 4 } } });
-    for (const [path, id] of [['', 'developing-story'], ['your-side/', 'settled-story']] as const) {
+    for (const [path, id] of [['', 'developing-story'], ['your-matches/', 'settled-story']] as const) {
       await page.goto(path);
       await stand(page, id).side(1).click();
       await expect(stand(page, id).area.locator('.next')).toBeVisible();

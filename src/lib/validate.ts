@@ -112,6 +112,13 @@ function checkStory(story: Story, lib: Library, today: Date, report: Report) {
   for (const { heading } of [...story.background, ...story.groups]) {
     if (wordCount(heading) > MAX_HEADING) report('heading-length', `"${heading}" is over ${MAX_HEADING} words.`);
   }
+  const [first, second] = story.vote.map((choice) => choice.toLowerCase());
+  for (const choice of story.vote) {
+    if (wordCount(choice) > MAX_HEADING) report('vote', `"${choice}" is over ${MAX_HEADING} words.`);
+    if (story.groups.some(({ heading }) => heading.toLowerCase() === choice.toLowerCase())) report('vote', `"${choice}" is also the name over a group of quotes.`);
+  }
+  if (first === second) report('vote', 'Both choices are the same.');
+  if (Math.abs(wordCount(first!) - wordCount(second!)) > 2) report('vote', 'One choice says much more than the other.');
   checkDates(story, today, report);
 }
 

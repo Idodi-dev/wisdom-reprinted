@@ -9,8 +9,8 @@ import { loadSides, movedTo, mySides, watchSides } from './sides.ts';
 import { rememberPlace } from './waiting.ts';
 
 const LIMIT = 1000;
-/** How many comments show before "Show all", and how many replies under each one. */
-const FIRST = 8;
+/** How many threads the service sends at a time, and how many replies show under each comment. */
+const PAGE = 10;
 const REPLIES = 3;
 const DEEPEST = 4;
 
@@ -40,8 +40,11 @@ function connect(area: HTMLElement) {
 
   let comments: Comment[] = [];
   let order: Order = 'top';
-  let everything = false;
+  let pages = 1;
+  let total = 0;
   const opened = new Set<number>();
+  /** Comments whose whole thread is wanted, wherever it ranks. */
+  const whole = new Set<number>();
 
   const draftKey = (replyTo?: number) => `wisdom-draft:${story}:${replyTo ?? ''}`;
   const aboutKey = `wisdom-about:${story}`;
@@ -52,29 +55,52 @@ function connect(area: HTMLElement) {
     location.href = href('/account/');
   }
 
+  const ask = (part: { p_order?: Order; p_skip?: number; p_around?: number }) => call<Comment[]>('story_thread', { p_story: story, ...part });
+
   async function load(): Promise<boolean> {
     try {
-      comments = await call<Comment[]>('story_thread', { p_story: story });
+      const parts = await Promise.all([
+        ...Array.from({ length: pages }, (_, i) => ask({ p_order: order, p_skip: i * PAGE })),
+        ...[...whole].map((id) => ask({ p_around: id })),
+      ]);
+      comments = [...new Map(parts.flat().map((comment) => [comment.id, comment])).values()];
+      total = comments[0]?.threads ?? 0;
     } catch (error) {
       list.replaceChildren();
       foot.replaceChildren(make('p', {}, `${(error as Error).message} `, button('Try again', load, { class: 'plain' })));
       return false;
     }
     draw();
-    for (const link of document.querySelectorAll<HTMLElement>('.discuss')) {
-      const about = comments.filter((comment) => comment.quote === link.dataset.quote && comment.status === 'shown').length;
+    void countQuotes();
+    return true;
+  }
+
+  /** How much each quote is talked about, beside its link to the discussion. */
+  async function countQuotes() {
+    const links = document.querySelectorAll<HTMLElement>('.discuss');
+    if (!links.length) return;
+    const talk = await call<{ quote: string; total: number }[]>('quote_talk', { p_story: story }).catch(() => []);
+    for (const link of links) {
+      const about = talk.find(({ quote }) => quote === link.dataset.quote)?.total;
       link.querySelector('.n')!.textContent = about ? ` (${about})` : '';
     }
-    return true;
+  }
+
+  /** Load the next threads, and move the reader to the first new one. */
+  async function more() {
+    const before = new Set(comments.map(({ id }) => `comment-${id}`));
+    pages++;
+    if (!(await load())) return void pages--;
+    ([...list.children] as HTMLElement[]).find(({ id }) => !before.has(id))?.focus({ preventScroll: true });
   }
 
   function draw() {
     const thread = buildThread(comments, order);
-    const shown = everything ? thread : thread.slice(0, FIRST);
-    list.replaceChildren(...shown.map(item));
+    const left = total - thread.length;
+    list.replaceChildren(...thread.map(item));
     find('.order').hidden = thread.length < 2;
     foot.replaceChildren();
-    if (thread.length > shown.length) foot.append(button(`Show all ${thread.length} threads`, () => { everything = true; draw(); }, { class: 'more' }));
+    if (left > 0) foot.append(button(`Show more (${left} ${left === 1 ? 'thread' : 'threads'} left)`, more, { class: 'more' }));
     if (!thread.length) foot.append(make('p', { class: 'gone' }, 'Nobody has said anything yet. Yours would be the first comment.'));
   }
 
@@ -98,8 +124,16 @@ function connect(area: HTMLElement) {
       line.append(make('ol', {}, ...(all ? comment.replies : comment.replies.slice(0, REPLIES)).map(item)));
       if (!all) line.append(button(`Show ${rest} more replies`, () => { opened.add(comment.id); draw(); }, { class: 'plain more-replies' }));
     }
+    if (comment.parent === null && (comment.below ?? 0) > under(comment)) {
+      line.append(button(`Show the whole thread (${comment.below} replies)`, () => { whole.add(comment.id); openAll(comment.id); return load(); }, { class: 'plain more-replies' }));
+    }
     return line;
   }
+
+  /** How many of a thread's readable replies are already here. */
+  const under = (comment: Branch): number => comment.replies.reduce((sum, reply) => sum + Number(reply.body !== null) + under(reply), 0);
+  /** Show every reply directly under a comment. */
+  const openAll = (id: number) => void opened.add(id);
 
   function tools(comment: Branch) {
     const name = comment.name ?? '';
@@ -181,16 +215,16 @@ function connect(area: HTMLElement) {
     const side = mySides()[story];
     if (comment.credited) row.append(make('span', { class: 'liked-by' }, 'Changed your mind'));
     else if (side && comment.status === 'shown') {
-      const changed = button('Changed my mind', () => {
+      const changed = button('This changed my mind', () => {
         const others = ([1, 2, 3] as Side[]).filter((other) => other !== side).map((other) => button(sides[other - 1]!, () => act(async () => {
           await call('credit_comment', { p_id: comment.id, p_side: other });
           movedTo(story, other);
           void refreshPulse();
           return `Your vote moved to "${sides[other - 1]}", and ${name} gets the credit.`;
         }, back)));
-        const back = swap(make('span', { class: 'ask' }, 'Where do you stand now?'), ...others, button('Cancel', () => { back(); changed.focus(); }));
+        const back = swap(make('span', { class: 'ask' }, 'What do you think now?'), ...others, button('Cancel', () => { back(); changed.focus(); }));
         others[0]!.focus();
-      }, { 'aria-label': `${name}'s comment changed my mind` });
+      }, { 'aria-label': `This changed my mind, ${name}'s comment` });
       row.append(changed);
     }
     if (comment.status === 'shown') {
@@ -207,7 +241,7 @@ function connect(area: HTMLElement) {
   function form(replyTo?: Comment) {
     const key = draftKey(replyTo?.id);
     const id = replyTo ? `reply-${replyTo.id}` : 'new-comment';
-    const label = make('label', { for: id }, replyTo ? `Reply to ${replyTo.name}` : 'What do you think?');
+    const label = make('label', { for: id }, replyTo ? `Reply to ${replyTo.name}` : 'Add a comment');
     const box = make('textarea', { id, maxlength: String(LIMIT), 'aria-describedby': `${id}-hint` });
     const problem = make('p', { class: 'problem', role: 'alert' });
     const send = make('button', { type: 'submit', class: 'main-button' }, replyTo ? 'Post reply' : 'Post comment');
@@ -230,7 +264,7 @@ function connect(area: HTMLElement) {
     };
     const showLabel = () => {
       const side = mySides()[story];
-      if (!replyTo) label.textContent = side ? `You voted "${sides[side - 1]}". Why?` : 'What do you think?';
+      if (!replyTo) label.textContent = side ? `You voted "${sides[side - 1]}". Why?` : 'Add a comment';
     };
     showAbout();
     showLabel();
@@ -259,12 +293,14 @@ function connect(area: HTMLElement) {
           write(aboutKey, '');
           box.value = '';
           showAbout();
-        } else opened.add(replyTo.id);
-        everything = true;
+        } else openAll(replyTo.id);
+        // It may rank far below what is loaded, so find it and ask for its thread too.
+        const latest = await ask(replyTo ? { p_around: replyTo.id } : { p_order: 'new' }).catch(() => []);
+        const mine = latest.filter((comment) => comment.mine).sort((a, b) => b.id - a.id)[0];
+        if (mine) whole.add(mine.id);
         await load();
         void refreshPulse();
-        note.textContent = status === 'waiting' ? "Thanks. We check each member's first comment before others can see it." : 'Your comment is posted.';
-        const mine = comments.filter((comment) => comment.mine).sort((a, b) => b.id - a.id)[0];
+        note.textContent = status === 'waiting' ? 'Thanks. We check this before others can see it.' : 'Your comment is posted.';
         const posted = mine && document.getElementById(`comment-${mine.id}`);
         posted?.scrollIntoView({ block: 'center' });
         posted?.focus({ preventScroll: true });
@@ -298,7 +334,10 @@ function connect(area: HTMLElement) {
     each.addEventListener('click', () => {
       order = each.dataset.order as Order;
       for (const other of orders) other.setAttribute('aria-pressed', String(other === each));
-      draw();
+      // With every thread here, sorting them again is enough.
+      if (comments.filter(({ parent }) => parent === null).length >= total) return draw();
+      pages = 1;
+      void load();
     });
   }
   // What a reader can do with a comment depends on whether they have picked a side.
@@ -310,10 +349,13 @@ function connect(area: HTMLElement) {
   });
 
   /** A link to one comment opens the thread at that comment. */
-  function goToLinked() {
+  async function goToLinked() {
     const id = Number(/^#comment-(\d+)$/.exec(location.hash)?.[1]);
     if (!id) return;
-    everything = true;
+    if (!comments.some((comment) => comment.id === id)) {
+      whole.add(id);
+      if (!(await load())) return;
+    }
     for (let at = comments.find((comment) => comment.id === id); at; at = comments.find((comment) => comment.id === at!.parent)) opened.add(at.parent ?? 0);
     draw();
     const linked = document.getElementById(`comment-${id}`);

@@ -10,7 +10,7 @@ interface Tally {
 type Choice = boolean | null;
 
 const describe = ({ fits, total }: Tally) =>
-  total === 0 ? 'No votes yet' : `${fits} of ${total} ${total === 1 ? 'reader says' : 'readers say'} it fits`;
+  total === 0 ? 'No votes yet' : `${fits} of ${total} ${total === 1 ? 'reader says' : 'readers say'} yes`;
 
 /** Connect one quote's buttons. Returns a function that fills in what the service knows. */
 function connect(area: HTMLElement, announce: (text: string) => void) {

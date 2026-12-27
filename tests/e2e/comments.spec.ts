@@ -27,14 +27,53 @@ test('each story has one open thread, and the best comments rise to the top', as
   await expect(section(page).locator('.thread > li > .body')).toHaveText(['Persuasive.', 'Talked about.', 'Liked.', 'Quiet.']);
 });
 
-test('a long thread starts short', async ({ page }) => {
-  await startService(page, { comments: Array.from({ length: 11 }, (_, i) => comment(i + 1, `Comment ${i + 1}.`)).concat(Array.from({ length: 6 }, (_, i) => comment(20 + i, `Reply ${i}.`, { parent: 11 }))) });
+test('a long discussion loads ten threads at a time', async ({ page }) => {
+  const service = await startService(page, { comments: Array.from({ length: 23 }, (_, i) => comment(i + 1, `Comment ${i + 1}.`)).concat(Array.from({ length: 6 }, (_, i) => comment(40 + i, `Reply ${i}.`, { parent: 23 }))) });
   await open(page);
-  await expect(section(page).locator('.thread > li')).toHaveCount(8);
+  const threads = section(page).locator('.thread > li');
+  await expect(threads).toHaveCount(10);
   await section(page).getByRole('button', { name: 'Show 3 more replies' }).click();
   await expect(section(page).locator('li li')).toHaveCount(6);
-  await section(page).getByRole('button', { name: 'Show all 11 threads' }).click();
+  await section(page).getByRole('button', { name: 'Show more (13 threads left)' }).click();
+  await expect(threads).toHaveCount(20);
+  // The reader carries on from the first new one.
+  await expect(threads.nth(10)).toBeFocused();
+  await section(page).getByRole('button', { name: 'Show more (3 threads left)' }).click();
+  await expect(threads).toHaveCount(23);
+  await expect(section(page).getByRole('button', { name: /Show more \(/ })).toHaveCount(0);
+  // Everything is here now, so sorting doesn't ask again.
+  const before = asked(service, 'story_thread');
+  await section(page).getByRole('button', { name: 'New' }).click();
+  await expect(threads.first()).toContainText('Comment 23.');
+  expect(asked(service, 'story_thread')).toBe(before);
+});
+
+test('a thread with very many replies can be opened in full', async ({ page }) => {
+  await startService(page, { comments: [comment(1, 'Popular.'), ...Array.from({ length: 80 }, (_, i) => comment(i + 2, `Reply ${i}.`, { parent: 1 }))] });
+  await open(page);
+  await section(page).getByRole('button', { name: 'Show the whole thread (80 replies)' }).click();
+  await expect(section(page).locator('li li')).toHaveCount(80);
+});
+
+test('a new comment shows at once, even among many that rank above it', async ({ page }) => {
+  await startService(page, { name: 'Anna', approved: true, comments: Array.from({ length: 30 }, (_, i) => comment(i + 1, `Comment ${i + 1}.`, { likes: 5 })) });
+  await signedIn(page);
+  await open(page);
+  await box(page).fill('Late to this.');
+  await section(page).getByRole('button', { name: 'Post comment' }).click();
+  await expect(item(page, 'Late to this.')).toBeFocused();
   await expect(section(page).locator('.thread > li')).toHaveCount(11);
+});
+
+test('when comments are paused, the words stay in the box', async ({ page }) => {
+  const service = await startService(page, { name: 'Anna', approved: true });
+  service.switches.comments = false;
+  await signedIn(page);
+  await open(page);
+  await box(page).fill('Keep me.');
+  await section(page).getByRole('button', { name: 'Post comment' }).click();
+  await expect(section(page).getByText('Comments are paused right now.')).toBeVisible();
+  await expect(box(page)).toHaveValue('Keep me.');
 });
 
 test('a member can like a comment and take it back, but not like their own', async ({ page }) => {
@@ -57,11 +96,11 @@ test('a comment that changes a mind moves that vote and gets the credit', async 
   await signedIn(page);
   await open(page);
   await expect(page.locator('.stand [data-side="1"]')).toHaveText(/75%/);
-  await item(page, 'Consider this.').getByRole('button', { name: "Ben's comment changed my mind" }).click();
+  await item(page, 'Consider this.').getByRole('button', { name: "This changed my mind, Ben's comment" }).click();
   // The side they are already on isn't offered.
-  await expect(item(page, 'Consider this.').locator('.choices button')).toHaveText(['Another argument', 'Both have a point', 'Cancel']);
-  await item(page, 'Consider this.').getByRole('button', { name: 'Another argument' }).click();
-  await expect(section(page).getByText('Your vote moved to "Another argument", and Ben gets the credit.')).toBeFocused();
+  await expect(item(page, 'Consider this.').locator('.choices button')).toHaveText(['Choose the second', 'Both have a point', 'Cancel']);
+  await item(page, 'Consider this.').getByRole('button', { name: 'Choose the second' }).click();
+  await expect(section(page).getByText('Your vote moved to "Choose the second", and Ben gets the credit.')).toBeFocused();
   await expect(item(page, 'Consider this.')).toContainText("Changed one reader's mind");
   await expect(page.locator('.stand [data-side="2"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.stand [data-side="2"]')).toHaveText(/50%/);
@@ -100,7 +139,7 @@ test('a first comment waits for review, and says so', async ({ page }) => {
   await open(page);
   await box(page).fill('Hamilton said the same.');
   await section(page).getByRole('button', { name: 'Post comment' }).click();
-  await expect(section(page).getByText("We check each member's first comment before others can see it.")).toBeVisible();
+  await expect(section(page).getByText('We check this before others can see it.')).toBeVisible();
   const mine = item(page, 'Hamilton said the same.');
   await expect(mine).toBeFocused();
   await expect(mine).toContainText('Only you can see this until we review it.');
@@ -234,7 +273,7 @@ test('a comment that is gone or hidden keeps its place above its replies', async
 test('a link to one comment opens the thread there, however deep it is', async ({ page }) => {
   const many = Array.from({ length: 12 }, (_, i) => comment(i + 1, `Comment ${i + 1}.`, { likes: 20 - i }));
   const replies = Array.from({ length: 6 }, (_, i) => comment(30 + i, `Reply ${i}.`, { parent: 12 }));
-  await startService(page, { comments: [...many, ...replies] });
+  await startService(page, { comments: [...many.map((each) => (each.id === 12 ? { ...each, likes: 0 } : each)), ...replies.map((each) => ({ ...each })), ...Array.from({ length: 9 }, (_, i) => comment(50 + i, `More ${i}.`, { likes: 30 }))] });
   await page.goto(`${story}#comment-30`);
   await expect(item(page, 'Reply 0.')).toBeFocused();
   await expect(item(page, 'Reply 0.')).toBeInViewport();

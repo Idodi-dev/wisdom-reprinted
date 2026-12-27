@@ -1,6 +1,7 @@
 ---
 import OpinionBar from './OpinionBar.astro';
 import { storyVoices } from '../lib/content.ts';
+import { BOTH } from '../lib/opinion.ts';
 import type { Story } from '../lib/schema.ts';
 import { shortName } from '../lib/site.ts';
 
@@ -11,18 +12,19 @@ interface Props {
 }
 const { story, level = 2 } = Astro.props;
 const Heading = `h${level}` as 'h2' | 'h3';
-const sides = story.groups.slice(0, 2).map((group) => group.heading);
 const voices = Object.fromEntries([1, 2, 3].map((side) => [side, [...new Set(storyVoices(story).filter((voice) => voice.side === side).map(({ person }) => shortName(person.name)))]]));
+/** The name over the quotes that go with each choice. */
+const groups = story.groups.slice(0, 3).map((group) => group.heading);
 const id = `stand-${story.id}`;
 ---
-<section class="stand needs-js" id={id} data-pulse={story.id} data-voices={JSON.stringify(voices)} aria-labelledby={`${id}-title`} data-pagefind-ignore>
-  <Heading id={`${id}-title`}><slot>Where do you stand?</slot></Heading>
+<section class="stand needs-js" id={id} data-pulse={story.id} data-voices={JSON.stringify(voices)} data-groups={JSON.stringify(groups)} aria-labelledby={`${id}-title`} data-pagefind-ignore>
+  <Heading id={`${id}-title`}><slot>What do you think?</slot></Heading>
   <div class="options" role="group" aria-labelledby={`${id}-title`}>
-    {[...sides, 'Both have a point'].map((name, i) => (
+    {[...story.vote, BOTH].map((name, i) => (
       <button type="button" data-side={i + 1} aria-pressed="false"><span class="name">{name}</span> <b data-share={i + 1}></b></button>
     ))}
   </div>
-  <div class="result"><OpinionBar sides={sides} names={false} /></div>
+  <div class="result"><OpinionBar sides={story.vote} names={false} /></div>
   <p class="problem" role="alert"></p>
   <div class="after" role="status"></div>
 </section>

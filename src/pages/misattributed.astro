@@ -6,10 +6,10 @@ import { href } from '../lib/site.ts';
 
 const { misattributed } = getLibrary();
 ---
-<Base title="Misattributed quotes" description="Famous lines credited to the wrong people, and what researchers found." searchable>
+<Base title="Wrongly credited quotes" description="Famous lines credited to the wrong people, and what researchers found." searchable>
   <div class="wrap">
-    <h1>Misattributed quotes</h1>
-    <p class="lead">These lines are often credited to famous Americans, but they fail <a href={href('/about/')}>our proof rule</a>. “No evidence” means that nobody has found the line in the person's writings. It can't prove that they never said it.</p>
+    <h1>Wrongly credited quotes</h1>
+    <p class="lead">These lines are often credited to famous Americans, but they don't pass <a href={href('/about/')}>our checks</a>. “No evidence” means that nobody has found the line in the person's writings. It can't prove that they never said it.</p>
     {misattributed.map((entry) => (
       <article>
         <blockquote>“{entry.quote}”</blockquote>

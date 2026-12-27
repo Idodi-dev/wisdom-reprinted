@@ -46,7 +46,7 @@ const fullDocument =
   {quote.passage && (
     <details class="passage">
       <summary data-pagefind-ignore>
-        <span class="when-closed">See it in context <span class="count">({wordCount(quote.passage)} words)</span></span>
+        <span class="when-closed">Read the full passage <span class="count">({wordCount(quote.passage)} words)</span></span>
         <span class="when-open">Close passage</span>
       </summary>
       <div class="full">{parts.map((part) => part.ids.length ? <mark>{showText(part.text)}</mark> : showText(part.text))}</div>

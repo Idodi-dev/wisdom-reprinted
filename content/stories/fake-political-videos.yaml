@@ -1,5 +1,8 @@
 topic: Free Speech
 question: Should fake political videos have to carry a label?
+vote:
+  - Require a label
+  - Don't require a label
 eventDate: 2026-12-22
 checkedOn: 2026-12-25
 status: developing

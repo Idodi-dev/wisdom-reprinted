@@ -1,0 +1,49 @@
+name: Watch the site
+# If a check fails, GitHub emails the owner. The job's name says what is wrong, and docs/crisis-guide.md says what to do.
+# Nothing here runs by itself until the repository variable SITE_LIVE is set to true, at launch.
+on:
+  schedule:
+    - cron: '23 * * * *'
+    # Once a day, also mention what isn't urgent. The jobs below look for this exact time.
+    - cron: '41 15 * * *'
+  workflow_dispatch:
+    inputs:
+      test_alert:
+        description: Send yourself a test alert
+        type: boolean
+        default: false
+permissions:
+  contents: read
+env:
+  # Both values are public.
+  PUBLIC_COMMUNITY_URL: ${{ vars.PUBLIC_COMMUNITY_URL }}
+  PUBLIC_COMMUNITY_KEY: ${{ vars.PUBLIC_COMMUNITY_KEY }}
+jobs:
+  site:
+    name: The site is up
+    if: vars.SITE_LIVE == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps: &look
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: node scripts/monitor.ts ${{ github.job }} ${{ github.event.schedule != '23 * * * *' && 'daily' || '' }}
+  service:
+    name: Votes and comments work
+    if: vars.SITE_LIVE == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps: *look
+  needs:
+    name: Nothing needs you
+    if: vars.SITE_LIVE == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps: *look
+  test:
+    name: Test alert
+    if: inputs.test_alert
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "::error::This is only a test. If you got an email about it, alerts reach you." && exit 1

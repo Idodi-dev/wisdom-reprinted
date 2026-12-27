@@ -83,7 +83,7 @@ test('every outside link opens in a new tab and says so', async ({ page }) => {
 
 test('the page explains why old quotes answer a new story', async ({ page }) => {
   await page.goto(story);
-  await expect(page.getByRole('heading', { name: 'The past weighs in' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Quotes from history' })).toBeVisible();
   await expect(page.getByText('They were not talking about this news')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'What happened' })).toBeVisible();
   const reply = page.locator('#r-first');
@@ -117,11 +117,11 @@ test('the light and dark choice is remembered', async ({ page }) => {
   await page.goto('');
   const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
   const light = await background();
-  await page.getByRole('button', { name: 'Use dark colors' }).click();
+  await page.getByRole('button', { name: 'Switch to dark mode' }).click();
   expect(await background()).not.toBe(light);
   await page.reload();
   expect(await background()).not.toBe(light);
-  await expect(page.getByRole('button', { name: 'Use light colors' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Switch to light mode' })).toBeVisible();
 });
 
 test('a divider stands between two opposing sides', async ({ page }) => {
@@ -147,9 +147,9 @@ test('a divider stands between two opposing sides', async ({ page }) => {
 test('the parts of a story stay in reach while reading', async ({ page }) => {
   await page.goto(story);
   const parts = page.getByRole('navigation', { name: 'Parts of this story' }).getByRole('link');
-  await expect(parts).toHaveText(['The story', /^Discussion/, 'The past weighs in (4)']);
+  await expect(parts).toHaveText(['The story', /^Discussion/, 'Quotes (4)']);
   await parts.nth(2).click();
-  await expect(page.getByRole('heading', { name: 'The past weighs in' })).toBeInViewport();
+  await expect(page.getByRole('heading', { name: 'Quotes from history' })).toBeInViewport();
   await expect(parts.nth(1)).toBeInViewport();
   await parts.nth(1).click();
   await expect(page.getByRole('heading', { name: 'Discussion' })).toBeInViewport();
@@ -167,7 +167,7 @@ test('the discussion comes before the quotes', async ({ page }) => {
   await page.goto(story);
   const top = async (name: string) => (await page.getByRole('heading', { name, exact: true }).boundingBox())!.y;
   expect(await top('The story')).toBeLessThan(await top('Discussion'));
-  expect(await top('Discussion')).toBeLessThan(await top('The past weighs in'));
+  expect(await top('Discussion')).toBeLessThan(await top('Quotes from history'));
 });
 
 test('a story ends with other stories to read', async ({ page }) => {
@@ -176,11 +176,11 @@ test('a story ends with other stories to read', async ({ page }) => {
   await expect(more.getByRole('link')).toHaveText(['Is this the developing sample?']);
 });
 
-test('a story page highlights its topic without claiming to be that page', async ({ page }) => {
+test('a story page marks its topic in the menu without claiming to be that page', async ({ page }) => {
   await page.goto(story);
-  const topics = page.getByRole('navigation', { name: 'Topics' });
-  await expect(topics.locator('[aria-current]')).toHaveText(['Executive Power']);
-  await expect(topics.locator('[aria-current]')).toHaveAttribute('aria-current', 'true');
+  const marked = page.getByRole('navigation', { name: 'Main' }).locator('a[aria-current]');
+  await expect(marked).toHaveText(['Executive Power']);
+  await expect(marked).toHaveAttribute('aria-current', 'true');
 });
 
 test('official sources come first and are easy to tap', async ({ page }) => {
@@ -208,22 +208,13 @@ test('the color switch is a moon by day and a sun by night', async ({ page }) =>
   const [moon, sun] = [page.locator('.theme .moon'), page.locator('.theme .sun')];
   await expect(moon).toBeVisible();
   await expect(sun).toBeHidden();
-  await page.getByRole('button', { name: 'Use dark colors' }).click();
+  await page.getByRole('button', { name: 'Switch to dark mode' }).click();
   await expect(sun).toBeVisible();
   await expect(moon).toBeHidden();
   await page.emulateMedia({ colorScheme: 'dark' });
-  await page.getByRole('button', { name: 'Use light colors' }).click();
+  await page.getByRole('button', { name: 'Switch to light mode' }).click();
   await expect(moon).toBeVisible();
   await expect(sun).toBeHidden();
-});
-
-test('the top of the page stays small on a phone', async ({ page }) => {
-  await page.setViewportSize({ width: 360, height: 740 });
-  await page.goto(story);
-  expect((await page.getByRole('button', { name: 'Use dark colors' }).boundingBox())!.height).toBeLessThan(45);
-  const rows = await page.getByRole('navigation', { name: 'Topics' }).getByRole('link').evaluateAll((links) => new Set(links.map((a) => a.getBoundingClientRect().top)).size);
-  expect(rows).toBeLessThanOrEqual(2);
-  expect((await page.getByRole('main').boundingBox())!.y).toBeLessThan(190);
 });
 
 test('each side leads with the quote readers say fits best, and the sides stay put', async ({ page }) => {

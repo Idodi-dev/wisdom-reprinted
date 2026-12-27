@@ -39,15 +39,16 @@ async function goBack(): Promise<boolean> {
   return true;
 }
 
-/** Only the owner sees the way to the review page, with how many comments are waiting. */
+/** Only the owner sees the way to the control panel, with how many comments and messages are waiting. */
 async function offerReview() {
   const link = find('.to-review');
   link.hidden = false;
   try {
-    const { length } = await call<unknown[]>('review_queue');
-    link.querySelector('a')!.textContent = length ? `Review comments (${length})` : 'Review comments';
+    const [now] = await call<{ waiting: number; reported: number; messages: number }[]>('overview');
+    const left = now!.waiting + now!.reported + now!.messages;
+    link.querySelector('a')!.textContent = left ? `Control panel (${left} waiting)` : 'Control panel';
   } catch {
-    // The review page says what went wrong.
+    // The control panel says what went wrong.
   }
 }
 

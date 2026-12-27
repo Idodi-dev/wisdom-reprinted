@@ -6,10 +6,11 @@ import { hasSession } from './session.ts';
 import { loadSides, mySides, pickSide, watchSides } from './sides.ts';
 import { rememberPlace } from './waiting.ts';
 
-/** Connect one "Where do you stand?" box. */
+/** Connect one "What do you think?" box. */
 function connect(area: HTMLElement) {
   const story = area.dataset.pulse!;
   const voices: Record<string, string[]> = JSON.parse(area.dataset.voices!);
+  const groups: string[] = JSON.parse(area.dataset.groups!);
   const buttons = [...area.querySelectorAll<HTMLButtonElement>('.options button')];
   const after = area.querySelector<HTMLElement>('.after')!;
   const problem = area.querySelector<HTMLElement>('.problem')!;
@@ -22,13 +23,14 @@ function connect(area: HTMLElement) {
     area.classList.toggle('picked', side !== null);
   };
 
-  /** What a vote gets you right away: who said the same, and what to do next. */
+  /** What a vote gets you right away: whose quotes agree, and what to do next. */
   function explain() {
     const side = mySides()[story];
     if (!side) return after.replaceChildren();
     const lines: HTMLElement[] = [];
     const names = voices[side] ?? [];
-    if (names.length) lines.push(make('p', {}, 'Quotes on your side: ', make('strong', {}, listNames(names)), '.'));
+    if (names.length) lines.push(make('p', {}, 'Quotes that match your vote: ', make('strong', {}, listNames(names)), ', under "',
+      make('a', { href: `${href(`/stories/${story}/`)}#side-${side}` }, groups[side - 1]!), '".'));
     if (kept || !hasSession()) {
       const link = make('a', { href: href('/account/') }, 'Sign in');
       link.addEventListener('click', () => rememberPlace(area.id));
@@ -36,11 +38,11 @@ function connect(area: HTMLElement) {
     }
     const next = make('p', { class: 'next' });
     const box = document.querySelector<HTMLElement>(`.discussion[data-story="${story}"]`);
-    if (box) next.append(button('Say why', () => box.dispatchEvent(new CustomEvent('write')), { class: 'main-button' }));
-    else next.append(make('a', { href: `${href(`/stories/${story}/`)}#discussion`, class: 'main-button' }, 'Say why'));
-    if (!document.querySelector('.your-side')) {
+    if (box) next.append(button('Add a comment', () => box.dispatchEvent(new CustomEvent('write')), { class: 'main-button' }));
+    else next.append(make('a', { href: `${href(`/stories/${story}/`)}#discussion`, class: 'main-button' }, 'Add a comment'));
+    if (!document.querySelector('.matches')) {
       const missing = ENOUGH_VOTES - Object.keys(mySides()).length;
-      next.append(make('a', { href: href('/your-side/') }, missing > 0 ? `Vote on ${missing} more to see who you side with` : 'See who you side with'));
+      next.append(make('a', { href: href('/your-matches/') }, missing > 0 ? `Vote on ${missing} more to see your matches` : 'See your matches'));
     }
     lines.push(next);
     after.replaceChildren(...lines);

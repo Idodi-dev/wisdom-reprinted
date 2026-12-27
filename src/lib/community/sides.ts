@@ -80,7 +80,7 @@ export async function sendSides(): Promise<void> {
       await call('pick_side', { p_story: story, p_side: side });
     } catch (error) {
       // Keep it for next time, unless trying again can't help.
-      if ((error as CommunityError).code === 'unavailable') return;
+      if (['unavailable', 'votes_paused'].includes((error as CommunityError).code)) return;
     }
     keepOnDevice(story, null);
   }

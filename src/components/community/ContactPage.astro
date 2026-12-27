@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import { href, ISSUES } from '../../lib/site.ts';
+import NewTabLink from '../NewTabLink.astro';
+---
+<Base title="Contact us" description="Report a mistake, or ask about your account or a comment.">
+  <div class="wrap contact" data-pagefind-ignore>
+    <h1>Contact us</h1>
+    <p class="lead">Found a mistake? Need something taken down? Tell us here. You don't need an account.</p>
+    <p class="note" role="status" tabindex="-1"></p>
+    <form class="needs-js" novalidate>
+      <div>
+        <label for="message">Your message</label>
+        <p class="quiet" id="message-hint">If it's about something on the site, add a link to the page.</p>
+        <textarea id="message" maxlength="2000" aria-describedby="message-hint"></textarea>
+      </div>
+      <div>
+        <label for="reply">Your email, if you'd like an answer</label>
+        <input id="reply" type="email" autocomplete="email" maxlength="254" />
+      </div>
+      <p class="problem" role="alert"></p>
+      <p><button class="main" type="submit">Send</button></p>
+    </form>
+    <p class="quiet">Only the person who runs this site can read it. <a href={href('/privacy/')}>Read about your privacy</a>. If this form doesn't work, <NewTabLink href={ISSUES}>write on GitHub</NewTabLink>, where anyone can read it.</p>
+  </div>
+</Base>
+
+<script>
+  import { startContact } from '../../lib/community/contact.ts';
+  startContact();
+</script>
+
+<style>
+  .wrap { max-width: 36rem; padding-block: clamp(1.75rem, 4vw, 3rem) 2rem; }
+  h1 { font: 800 clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem)/1.06 var(--sans); letter-spacing: -0.028em; text-align: center; }
+  .lead { margin-top: 1.1rem; font-size: 1.1875rem; text-align: center; }
+  form { display: grid; gap: 1.25rem; margin-block: 1.75rem; }
+  label { font-weight: 700; }
+  textarea, input { display: block; width: 100%; margin-top: 0.5rem; padding: 0.7rem 0.9rem; font: inherit; color: var(--ink); background: var(--field); border: 2px solid var(--quiet); border-radius: 0.5rem; }
+  textarea { min-height: 9rem; resize: vertical; }
+  .main { background: var(--ink); color: var(--paper); border-radius: 0.4rem; padding: 0.6rem 1.3rem; font-weight: 600; }
+  .main:hover { text-decoration: underline; text-underline-offset: 0.18em; }
+  .main:disabled { opacity: 0.6; cursor: default; }
+  .note, .problem { padding: 0.8rem 1.1rem; background: var(--mark); border-radius: 0.5rem; font-weight: 600; }
+  .note { margin-top: 1.5rem; }
+  .note:focus { outline: none; }
+  .note:empty, .problem:empty { display: none; }
+</style>

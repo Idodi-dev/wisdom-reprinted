@@ -1,18 +1,17 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { href, ISSUES } from '../../lib/site.ts';
-import NewTabLink from '../NewTabLink.astro';
+import { href } from '../../lib/site.ts';
 ---
 <Base title="Privacy" description="What Wisdom Reprinted stores about you, who holds it and how to delete it.">
   <div class="wrap">
     <h1>Privacy</h1>
     <p class="lead">You can read everything here without an account. There are no ads and no trackers, and we never sell information about anyone.</p>
 
-    <h2>If you only read</h2>
+    <h2>Without an account</h2>
     <p>Your browser remembers whether you chose light or dark colors, and any side you take on a story. We don't receive either one unless you sign in. Then the sides you took are added to your account.</p>
     <p>Two companies run the site for us: GitHub sends you the pages, and Supabase sends you the vote counts and comments. Like any website, they can see your internet address when they do.</p>
 
-    <h2>If you have an account</h2>
+    <h2>With an account</h2>
     <p>You sign in with Google, so we never see your password. Google sends us your email address, and the name and picture on your Google account. Supabase stores them for us. We use your email address only to recognize you, and we don't use the name or picture.</p>
     <p>We also store:</p>
     <ul>
@@ -22,12 +21,15 @@ import NewTabLink from '../NewTabLink.astro';
     </ul>
     <p>Your browser keeps you signed in until you sign out. It also keeps a comment you haven't posted, or a vote you made before signing in, until you send it or close the tab.</p>
 
-    <h2>What other people see</h2>
+    <h2>When you contact us</h2>
+    <p>Supabase stores what you send through the <a href={href('/contact/')}>contact form</a>, and your email address if you add it. Only the person who runs this site can read it. We use the address to answer you, and delete your message from the site once we've dealt with it.</p>
+
+    <h2>What others can see</h2>
     <p>Everyone can read your comments, with your public name and the date. A well-liked comment can appear on the front page. Readers see how many people voted, liked a comment or changed their mind, never who. Nobody is told who reported a comment.</p>
-    <p>The sides you take can show your political opinions, so think about that before you vote. "Who do you side with?" is worked out in your browser, and we don't store the result.</p>
+    <p>The sides you take can show your political opinions, so think about that before you vote. Your matches are worked out in your browser, and we don't store them.</p>
     <p>Your email address is never shown. The person who runs this site can see what is stored, including who voted for what.</p>
 
-    <h2>Deleting it</h2>
+    <h2>Deleting your data</h2>
     <p>Use "Delete my account" on the <a href={href('/account/')}>Account page</a>. It removes your sign-in, your name, your votes, your likes and everything you wrote in comments right away. Supabase's backups may keep a copy for a short time.</p>
     <p>There are two exceptions. Both use a scrambled code made from your email address. The code doesn't show the address, but someone who had the code could check whether it matches an address they already know.</p>
     <ul>
@@ -39,7 +41,7 @@ import NewTabLink from '../NewTabLink.astro';
     <p>Accounts are for people 13 and older. If we learn that a younger child has one, we delete it.</p>
 
     <h2>Questions</h2>
-    <p>Please <NewTabLink href={ISSUES}>ask on GitHub</NewTabLink>. Anyone can read what is posted there, so leave out private details.</p>
+    <p>Please <a href={href('/contact/')}>write to us</a>. You don't need an account.</p>
     <p class="quiet">Last changed December 26, 2026.</p>
   </div>
 </Base>

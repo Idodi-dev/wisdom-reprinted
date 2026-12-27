@@ -34,8 +34,8 @@ Comments on historical figures were the owner's "if you see fit". They would bec
 ### Under each quote
 
 ```
-Does this quote fit the story?
-[ Fits ]  [ Doesn't fit ]    41 of 52 readers say it fits
+Is this quote relevant?
+[ Yes ]  [ No ]    41 of 52 readers say yes
 Comments (6)
 ```
 
@@ -47,7 +47,7 @@ Comments (6)
 
 - Votes order quotes **within** a side. They never rank one side against the other, move a side, or change a note that the record leans one way.
 - A quote keeps its place in our order until it has 10 votes. Quotes with 10 or more are sorted among the places they hold.
-- Sorting uses the share of "Fits" votes and how many there are, so 9 of 10 (scored 0.60) doesn't beat 85 of 100 (0.77). The formula is the lower end of the Wilson 95% range.
+- Sorting uses the share of "Yes" votes and how many there are, so 9 of 10 (scored 0.60) doesn't beat 85 of 100 (0.77). The formula is the lower end of the Wilson 95% range.
 - The order updates **once a day**, when the site is rebuilt, and homepage cards follow it too. Quotes never move while someone is reading, and the order works without JavaScript. The counts themselves are live. **(my call)**
 - A low score never removes a quote. The daily rebuild lists any quote with 10 or more votes that fewer than 40% say fits, so we can recheck it. **(my call)**
 
@@ -72,7 +72,7 @@ Comments (6)
 - **Review:** only for the owner. Lists waiting and reported comments, with buttons to approve, remove, or remove and block the member.
 - **Comment rules:** short and plain. Argue about the words, not each other.
 - **Privacy:** what is stored, who holds it (Supabase and Google), what is public and how to delete it. Questions go to the project's GitHub issues, so the owner's email stays private.
-- **How we choose** gains a short section on what votes do and don't change.
+- **About** gains a short section on what votes do and don't change.
 
 ## If something goes wrong
 

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { answerFor, bestMatches, matchVoices, shares, type StoryVoices } from '../../src/lib/opinion.ts';
+import { answerFor, bestMatches, matchVoices, shares, type Match, type StoryVoices } from '../../src/lib/opinion.ts';
 import { ago, listNames, shortName } from '../../src/lib/site.ts';
 import { buildThread, type Comment } from '../../src/lib/thread.ts';
 
@@ -14,50 +14,58 @@ describe('percentages', () => {
   });
 });
 
-describe('who a reader sides with', () => {
+describe('whose quotes match a reader', () => {
   const stories: StoryVoices[] = [
-    { id: 'war', placed: [['madison', 1], ['lincoln', 1], ['lincoln', 2], ['fdr', 2]] },
-    { id: 'debt', placed: [['madison', 1], ['jefferson', 2]] },
-    { id: 'speech', placed: [['madison', 2], ['jefferson', 3]] },
+    { id: 'war', placed: [['madison', 1, 'm1'], ['lincoln', 1, 'l1'], ['lincoln', 2, 'l2'], ['fdr', 2, 'f1']] },
+    { id: 'debt', placed: [['madison', 1, 'm2'], ['jefferson', 2, 'j1']] },
+    { id: 'speech', placed: [['madison', 2, 'm1'], ['jefferson', 3, 'j2']] },
   ];
-  test('counts each quote in the stories the reader voted on, and nothing else', () => {
+  const score = ({ person, matching, others }: Match) => [person, matching.length, others.length];
+  test('sorts every quote in the stories the reader voted on, and nothing else', () => {
     expect(matchVoices(stories, { war: 1 })).toEqual([
-      { person: 'madison', agree: 1, total: 1 }, { person: 'lincoln', agree: 1, total: 2 }, { person: 'fdr', agree: 0, total: 1 },
+      { person: 'madison', matching: ['war/m1'], others: [] },
+      { person: 'lincoln', matching: ['war/l1'], others: ['war/l2'] },
+      { person: 'fdr', matching: [], others: ['war/f1'] },
     ]);
     expect(matchVoices(stories, { gone: 1 })).toEqual([]);
   });
+  test('a quote used in two stories is judged in each one', () => {
+    expect(matchVoices(stories, { war: 1, speech: 3 })[0]).toEqual({ person: 'jefferson', matching: ['speech/j2'], others: [] });
+    expect(matchVoices(stories, { war: 1, speech: 3 }).find(({ person }) => person === 'madison')).toEqual({ person: 'madison', matching: ['war/m1'], others: ['speech/m1'] });
+  });
   test('someone quoted on both sides never counts as a full match', () => {
-    const lincoln = (side: 1 | 2) => matchVoices(stories, { war: side }).find(({ person }) => person === 'lincoln');
-    expect(lincoln(1)).toEqual(lincoln(2));
+    const lincoln = (side: 1 | 2) => matchVoices(stories, { war: side }).find(({ person }) => person === 'lincoln')!;
+    expect(score(lincoln(1))).toEqual(score(lincoln(2)));
   });
   test('more agreement beats one lucky quote', () => {
-    const many = Array.from({ length: 6 }, (_, i): StoryVoices => ({ id: `s${i}`, placed: [['steady', i ? 1 : 2]] }));
-    many[1]!.placed.push(['lucky', 1]);
+    const many = Array.from({ length: 6 }, (_, i): StoryVoices => ({ id: `s${i}`, placed: [['steady', i ? 1 : 2, 'q']] }));
+    many[1]!.placed.push(['lucky', 1, 'q']);
     const picks = Object.fromEntries(many.map(({ id }) => [id, 1 as const]));
-    many[0]!.placed.push(['other', 1]);
-    expect(matchVoices(many, picks)[0]).toEqual({ person: 'steady', agree: 5, total: 6 });
+    many[0]!.placed.push(['other', 1, 'q']);
+    expect(score(matchVoices(many, picks)[0]!)).toEqual(['steady', 5, 1]);
   });
   test('the middle counts only where somebody is quoted there', () => {
     expect(matchVoices(stories, { war: 3 })).toEqual([]);
-    expect(matchVoices(stories, { speech: 3 })[0]).toEqual({ person: 'jefferson', agree: 1, total: 1 });
+    expect(score(matchVoices(stories, { speech: 3 })[0]!)).toEqual(['jefferson', 1, 0]);
   });
   test('people who are level share first place, and nobody wins without agreeing', () => {
-    expect(bestMatches([{ person: 'a', agree: 2, total: 3 }, { person: 'b', agree: 2, total: 3 }, { person: 'c', agree: 1, total: 3 }]).map(({ person }) => person)).toEqual(['a', 'b']);
-    expect(bestMatches([{ person: 'a', agree: 0, total: 1 }])).toEqual([]);
+    const match = (person: string, matching: number, others: number): Match => ({ person, matching: Array(matching).fill('q'), others: Array(others).fill('q') });
+    expect(bestMatches([match('a', 2, 1), match('b', 2, 1), match('c', 1, 2)]).map(({ person }) => person)).toEqual(['a', 'b']);
+    expect(bestMatches([match('a', 0, 1)])).toEqual([]);
     expect(bestMatches([])).toEqual([]);
   });
 });
 
-describe('the answer to "who do you side with?"', () => {
+describe('the answer at the top of "Your matches"', () => {
   test('counts down to the first match', () => {
-    expect(answerFor(0, [])).toBe('Vote on 3 stories below to see whose words back you up.');
-    expect(answerFor(2, [])).toBe('Vote on 1 more story below to see whose words back you up.');
+    expect(answerFor(0, [])).toBe('Vote on 3 stories below to see your matches.');
+    expect(answerFor(2, [])).toBe('Vote on 1 more story below to see your matches.');
   });
   test('names everyone who is level, unless that is a crowd', () => {
-    expect(answerFor(3, ['James Madison'])).toBe('After 3 votes, you side most with James Madison.');
-    expect(answerFor(4, ['A', 'B', 'C', 'D'])).toBe('After 4 votes, you side most with A, B, C and D.');
-    expect(answerFor(3, ['A', 'B', 'C', 'D', 'E', 'F'])).toBe('6 people are level so far. Vote on more stories to tell them apart.');
-    expect(answerFor(3, [])).toBe('None of the quotes here are on your side so far. Vote on more stories.');
+    expect(answerFor(3, ['James Madison'])).toBe('After 3 votes, your best match is James Madison.');
+    expect(answerFor(4, ['A', 'B', 'C', 'D'])).toBe('After 4 votes, your best matches are A, B, C and D.');
+    expect(answerFor(3, ['A', 'B', 'C', 'D', 'E', 'F'])).toBe('6 people are tied for your best match. Vote on more stories to narrow it down.');
+    expect(answerFor(3, [])).toBe('No quotes here match your votes yet. Vote on more stories.');
   });
 });
 
