@@ -17,3 +17,5 @@ The "What was happening then" notes come mostly from the quoted documents themse
 | F. Roosevelt, Greer | The destroyer had tracked the submarine for hours before it fired | [USS Greer](https://en.wikipedia.org/wiki/USS_Greer_(DD-145)) |
 | F. Roosevelt, 1937 | The Court had ruled in 1935 that he couldn't fire a trade commissioner over policy | [Humphrey's Executor](https://en.wikipedia.org/wiki/Humphrey%27s_Executor_v._United_States) |
 | F. Roosevelt, 1938 | Spending was cut in 1937 in an effort to balance the budget | [Recession of 1937–1938](https://en.wikipedia.org/wiki/Recession_of_1937%E2%80%931938) |
+| F. Roosevelt, 1937 court plan | The Senate dropped it in July 1937; checked December 27, 2026 | [National Constitution Center](https://constitutioncenter.org/blog/how-fdr-lost-his-brief-war-on-the-supreme-court-2) |
+| Slotkin's bill (Jefferson, 1822) | It would not let justices be reappointed: each serves at most 18 years; checked December 27, 2026 | [Senator Slotkin's announcement](https://www.slotkin.senate.gov/2026/12/21/slotkin-introduces-legislation-to-reform-supreme-court-adding-term-limits-and-age-limits/) |
