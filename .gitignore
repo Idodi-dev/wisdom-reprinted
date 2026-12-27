@@ -3,6 +3,7 @@ dist/
 .scores.json
 .test-dist/
 .demo-*
+.drafts/
 .astro/
 test-results/
 playwright-report/

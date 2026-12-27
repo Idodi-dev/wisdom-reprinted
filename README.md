@@ -18,6 +18,7 @@ Needs Node 24.
 - `npm run test:e2e` runs the browser tests.
 - `npm run check:external` lists outside links to open by hand.
 - `npm run preview` shows the built site.
+- `npm run draft -- <story id>` makes one file that shows a story as the site would, to read before it goes live.
 - `npm run demo` runs the whole site on this computer, with votes and comments that work. It starts empty, and nothing is saved when it stops.
 
 Search needs a build first. After that it works in `npm run dev` too, with results as of the last build.
