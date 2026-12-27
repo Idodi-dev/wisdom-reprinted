@@ -16,6 +16,8 @@
     "demo": "node scripts/demo.ts",
     "scores": "node --env-file-if-exists=.env scripts/fetch-scores.ts",
     "check": "node scripts/check-content.ts",
+    "daily": "node --env-file-if-exists=.env scripts/daily.ts",
+    "pictures": "node scripts/pictures.ts",
     "check:external": "node scripts/check-external.ts"
   },
   "dependencies": {
@@ -32,6 +34,7 @@
     "@playwright/test": "^1.66.1",
     "@types/node": "^24.19.5",
     "pagefind": "^1.6.0",
+    "sharp": "^0.35.6",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
   }
