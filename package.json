@@ -16,6 +16,7 @@
     "demo": "node scripts/demo.ts",
     "scores": "node --env-file-if-exists=.env scripts/fetch-scores.ts",
     "check": "node scripts/check-content.ts",
+    "draft": "node scripts/draft-page.ts",
     "daily": "node --env-file-if-exists=.env scripts/daily.ts",
     "pictures": "node scripts/pictures.ts",
     "check:external": "node scripts/check-external.ts"
