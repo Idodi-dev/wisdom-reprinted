@@ -79,7 +79,7 @@ test('every page leads to how we choose, the misattributed quotes and a way to r
   await page.getByRole('banner').first().getByRole('link', { name: 'How we choose' }).click();
   await expect(page.locator('h1')).toHaveText('How we choose');
   await expect(page.locator('main')).toContainText('Claude');
-  await expect(page.getByRole('contentinfo').getByRole('link', { name: /^Report an error/ })).toHaveAttribute('href', /github\.com\/.+\/issues$/);
+  await expect(page.getByRole('contentinfo').getByRole('link', { name: /^Report an error/ })).toHaveAttribute('href', '/wisdom-reprinted/contact/');
 
   await page.getByRole('contentinfo').getByRole('link', { name: 'Misattributed quotes' }).click();
   await expect(page.locator('main blockquote')).toHaveText(['“Always check the sample.”']);
@@ -144,4 +144,15 @@ test('if the search tool fails to load, the page says so instead of showing noth
   await page.route('**/pagefind/**', (route) => route.fulfill({ status: 404, body: '' }));
   await page.reload();
   await expect(page.getByText('Search did not load')).toBeVisible();
+});
+
+test('pictures come in the lighter format, and link previews keep the usual one', async ({ page }) => {
+  await page.goto('stories/developing-story/');
+  const cover = page.locator('.cover img');
+  await expect.poll(() => cover.evaluate((img: HTMLImageElement) => img.currentSrc.endsWith('.avif') && img.naturalWidth > 0)).toBe(true);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /\.jpg$/);
+  await page.goto('people/');
+  const face = page.locator('.portrait img').first();
+  await face.scrollIntoViewIfNeeded();
+  await expect.poll(() => face.evaluate((img: HTMLImageElement) => img.currentSrc.endsWith('.avif') && img.naturalWidth > 0)).toBe(true);
 });

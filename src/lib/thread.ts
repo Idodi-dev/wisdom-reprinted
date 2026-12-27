@@ -12,6 +12,9 @@ export interface Comment {
   liked: boolean;
   minds: number;
   credited: boolean;
+  /** How many threads the story has, and how many readable comments this thread has under its first one. */
+  threads?: number;
+  below?: number;
 }
 export interface Branch extends Comment {
   replies: Branch[];
@@ -22,7 +25,7 @@ export type Order = 'top' | 'new';
 const talk = (branch: Branch): number => branch.replies.reduce((total, reply) => total + Number(reply.body !== null) + talk(reply), 0);
 
 /** How far up a comment goes: each like and each reply counts once, and changing somebody's mind counts three times. */
-export const weight = (branch: Branch): number => branch.likes + talk(branch) + 3 * branch.minds;
+export const weight = (branch: Branch): number => branch.likes + (branch.parent === null ? branch.below ?? talk(branch) : talk(branch)) + 3 * branch.minds;
 
 /** Put replies under what they answer. The newest comment goes first when two are level, so it gets a chance to be read. */
 export function buildThread(comments: Comment[], order: Order): Branch[] {

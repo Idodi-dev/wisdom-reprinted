@@ -211,5 +211,5 @@ test('no browser can reach the new tables or helpers directly', async () => {
     for (const person of [null, anna]) await expect(db.as(person, `select * from private.${name}`)).rejects.toThrow(/permission denied/);
   }
   const open = await db.admin(`select proname from pg_proc p where pronamespace = 'public'::regnamespace and has_function_privilege('anon', p.oid, 'execute') order by proname`);
-  expect(open.map(({ proname }) => proname)).toEqual(['quote_scores', 'story_pulse', 'story_thread']);
+  expect(open.map(({ proname }) => proname)).toEqual(['quote_scores', 'quote_talk', 'send_message', 'site_needs', 'story_pulse', 'story_thread']);
 });

@@ -2,11 +2,11 @@
 import '@fontsource-variable/public-sans';
 import '@fontsource-variable/source-serif-4/opsz.css';
 import '../styles/global.css';
-import NewTabLink from '../components/NewTabLink.astro';
+import ContactLink from '../components/ContactLink.astro';
 import TopicTabs from '../components/TopicTabs.astro';
 import { community } from '../lib/community/config.ts';
 import type { Topic } from '../lib/schema.ts';
-import { href, ISSUES } from '../lib/site.ts';
+import { href } from '../lib/site.ts';
 
 interface Props {
   title?: string;
@@ -75,7 +75,7 @@ const fullTitle = title ? `${title} | Wisdom Reprinted` : 'Wisdom Reprinted';
           <a href={href('/about/')}>How we choose</a>
           <a href={href('/misattributed/')}>Misattributed quotes</a>
           {community && <a href={href('/privacy/')}>Privacy</a>}
-          <NewTabLink href={ISSUES}>Report an error</NewTabLink>
+          <ContactLink>Report an error</ContactLink>
         </p>
       </div>
     </footer>

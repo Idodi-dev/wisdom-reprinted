@@ -152,9 +152,10 @@ describe('what the browser can reach', () => {
       from pg_proc where pronamespace = 'public'::regnamespace order by proname`);
     const open = (name: string, visitors = false) => ({ name, visitors, signed_in: true, as_owner: true, settings: '{"search_path=\\"\\""}' });
     expect(actions).toEqual([
-      open('add_comment'), open('cast_vote'), open('credit_comment'), open('delete_my_account'), open('join_site'), open('like_comment'),
-      open('my_account'), open('my_record'), open('my_replies'), open('my_sides'), open('my_votes'), open('pick_side'), open('quote_scores', true),
-      open('remove_my_comment'), open('report_comment'), open('review_comment'), open('review_queue'), open('story_pulse', true), open('story_thread', true),
+      open('add_comment'), open('cast_vote'), open('clear_message'), open('credit_comment'), open('delete_my_account'), open('join_site'), open('like_comment'),
+      open('my_account'), open('my_record'), open('my_replies'), open('my_sides'), open('my_votes'), open('overview'), open('pick_side'), open('quote_scores', true), open('quote_talk', true),
+      open('read_messages'), open('remove_my_comment'), open('report_comment'), open('review_comment'), open('review_comments'), open('review_queue'), open('send_message', true),
+      open('set_switch'), open('site_needs', true), open('story_pulse', true), open('story_thread', true),
     ]);
   });
 });

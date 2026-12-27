@@ -16,20 +16,21 @@ const SUPABASE = `
   alter default privileges in schema public grant execute on functions to anon, authenticated;
 `;
 
-/** An empty database with every migration applied, in order. Making one is slow, so it's made once and copied. */
-async function prepare() {
+/** An empty database with its migrations applied, in order. Making one is slow, so it's made once and copied. */
+async function prepare(before: string) {
   const db = new PGlite();
   await db.exec(SUPABASE);
-  for (const file of readdirSync(MIGRATIONS).sort()) await db.exec(readFileSync(`${MIGRATIONS}/${file}`, 'utf8'));
+  for (const file of readdirSync(MIGRATIONS).sort().filter((name) => name < before)) await db.exec(readFileSync(`${MIGRATIONS}/${file}`, 'utf8'));
   const copy = await db.dumpDataDir('none');
   await db.close();
   return copy;
 }
-let prepared: ReturnType<typeof prepare> | undefined;
+const prepared = new Map<string, ReturnType<typeof prepare>>();
 
-/** A fresh database of its own, with nobody in it yet. */
-export async function openDatabase() {
-  const db = new PGlite({ loadDataDir: await (prepared ??= prepare()) });
+/** A fresh database of its own, with nobody in it yet. Give a number such as '0004' to stop before that migration. */
+export async function openDatabase(before = '9999') {
+  if (!prepared.has(before)) prepared.set(before, prepare(before));
+  const db = new PGlite({ loadDataDir: await prepared.get(before)! });
   await db.waitReady;
 
   let people = 0;
@@ -52,6 +53,8 @@ export async function openDatabase() {
       await this.as(id, 'select join_site($1, true)', [name]);
       return id;
     },
+    /** Apply one more migration, by its number. */
+    migrate: async (number: string) => void (await db.exec(readFileSync(`${MIGRATIONS}/${readdirSync(MIGRATIONS).find((name) => name.startsWith(number))}`, 'utf8'))),
     close: () => db.close(),
   };
 }

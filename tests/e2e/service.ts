@@ -47,6 +47,9 @@ export interface Service {
   queue: { id: number; story: string; quote: string | null; name: string; body: string; reason: 'new' | 'reported' | 'blocked' }[];
   /** Milliseconds to wait before each answer. */
   delay: number;
+  /** The owner's switches, and the messages people sent. */
+  switches: { comments: boolean; votes: boolean; joining: boolean; hold: boolean };
+  messages: { id: number; body: string; reply_to: string | null }[];
   /** Every action asked for, in order. */
   calls: { name: string; args: any; signedIn: boolean }[];
 }
@@ -60,7 +63,7 @@ const session = (expired = false) => ({
 
 /** Answer everything the site would ask of the real service. */
 export async function startService(page: Page, start: Partial<Service> = {}): Promise<Service> {
-  const service: Service = { scores: {}, mine: {}, totals: {}, sides: {}, top: {}, replies: [], taken: [], comments: [], approved: false, cleared: [], canReview: false, queue: [], down: false, delay: 0, calls: [], ...start };
+  const service: Service = { scores: {}, mine: {}, totals: {}, sides: {}, top: {}, replies: [], taken: [], comments: [], approved: false, cleared: [], canReview: false, queue: [], down: false, delay: 0, switches: { comments: true, votes: true, joining: true, hold: false }, messages: [], calls: [], ...start };
 
   const score = (quote: string) => {
     const [fits, total] = service.scores[quote] ?? [0, 0];
@@ -78,6 +81,7 @@ export async function startService(page: Page, start: Partial<Service> = {}): Pr
     my_votes: () => Object.entries(service.mine).map(([quote, fits]) => ({ quote, fits })),
     my_account: () => (service.name ? [{ name: service.name, can_review: service.canReview, blocked: false }] : []),
     join_site: ({ p_name }) => {
+      if (!service.switches.joining) throw new Error('joining_paused');
       if (service.taken.includes(p_name)) throw new Error('name_taken');
       service.name = p_name;
     },
@@ -94,13 +98,41 @@ export async function startService(page: Page, start: Partial<Service> = {}): Pr
     my_sides: () => Object.entries(service.sides).map(([story, side]) => ({ story, side })),
     pick_side: ({ p_story, p_side }) => {
       if (!service.name) throw new Error('not_member');
+      if (!service.switches.votes) throw new Error('votes_paused');
       if (p_side === null) delete service.sides[p_story];
       else service.sides[p_story] = p_side;
       return [totals(p_story)];
     },
-    story_thread: () => {
-      const depth = (item: Comment): number => (item.parent === null ? 0 : 1 + depth(service.comments.find(({ id }) => id === item.parent) ?? { ...item, parent: null }));
-      return service.comments.map((item) => ({ likes: 0, liked: false, minds: 0, credited: false, ...item, depth: depth(item), posted: '2026-12-20T15:00:00Z' }));
+    // Ten threads at a time, or the whole of one, as the real service does it.
+    story_thread: ({ p_order = 'top', p_skip = 0, p_around = null }) => {
+      const above = (item: Comment) => service.comments.find(({ id }) => id === item.parent);
+      const root = (item: Comment): Comment => (above(item) ? root(above(item)!) : item);
+      const depth = (item: Comment): number => (above(item) ? 1 + depth(above(item)!) : 0);
+      const talks = service.comments.filter((item) => !above(item)).map((top) => {
+        const under = service.comments.filter((item) => item !== top && root(item) === top);
+        return { top, under, pull: p_order === 'new' ? 0 : (top.likes ?? 0) + 3 * (top.minds ?? 0) + under.length };
+      }).sort((a, b) => b.pull - a.pull || b.top.id - a.top.id);
+      const asked = p_around === null ? talks.slice(p_skip, p_skip + 10) : talks.filter(({ top, under }) => [top, ...under].some(({ id }) => id === p_around));
+      return asked.flatMap(({ top, under }) => [top, ...under.slice(0, p_around === null ? 60 : 900)].map((item) => (
+        { likes: 0, liked: false, minds: 0, credited: false, ...item, depth: depth(item), posted: '2026-12-20T15:00:00Z', threads: talks.length, below: under.length })));
+    },
+    quote_talk: () => [...new Set(service.comments.map(({ quote }) => quote))].filter(Boolean).map((quote) => ({ quote, total: service.comments.filter((item) => item.quote === quote && item.status === 'shown').length })),
+    send_message: ({ p_body, p_reply_to }) => {
+      if (p_reply_to && !p_reply_to.includes('@')) throw new Error('bad_email');
+      service.messages.push({ id: service.messages.length + 1, body: p_body, reply_to: p_reply_to });
+    },
+    overview: () => {
+      if (!service.canReview) throw new Error('not_reviewer');
+      const waiting = service.queue.filter(({ reason }) => reason === 'new').length;
+      return [{ ...service.switches, waiting, reported: service.queue.length - waiting, messages: service.messages.length, members: 1200, new_members: 14, new_comments: 9, space: 31 }];
+    },
+    set_switch: ({ p_name, p_on }) => { service.switches[p_name as keyof Service['switches']] = p_on; },
+    read_messages: () => service.messages.map((item) => ({ ...item, sent: '2026-12-20T15:00:00Z' })),
+    clear_message: ({ p_id }) => { service.messages = service.messages.filter(({ id }) => id !== p_id); },
+    review_comments: ({ p_ids }) => {
+      const before = service.queue.length;
+      service.queue = service.queue.filter(({ id }) => !p_ids.includes(id));
+      return before - service.queue.length;
     },
     like_comment: ({ p_id, p_like }) => {
       if (!service.name) throw new Error('not_member');
@@ -117,6 +149,7 @@ export async function startService(page: Page, start: Partial<Service> = {}): Pr
     my_replies: () => service.replies.map((item) => ({ ...item, posted: '2026-12-20T15:00:00Z' })),
     add_comment: ({ p_quote, p_parent, p_body }) => {
       if (!service.name) throw new Error('not_member');
+      if (!service.switches.comments) throw new Error('comments_paused');
       const status = service.approved ? 'shown' : 'waiting';
       service.comments.push({ id: 100 + service.comments.length, quote: p_quote, parent: p_parent, name: service.name, body: p_body, status, mine: true });
       return status;
@@ -161,7 +194,7 @@ export async function startService(page: Page, start: Partial<Service> = {}): Pr
     const signedIn = request.headers()['authorization'] === 'Bearer test-token';
     service.calls.push({ name, args, signedIn });
     if (service.failing?.includes(name)) return reply(503, { message: 'busy' });
-    if (!signedIn && !['quote_scores', 'story_pulse', 'story_thread'].includes(name)) return reply(401, { code: '42501', message: `permission denied for function ${name}` });
+    if (!signedIn && !['quote_scores', 'story_pulse', 'story_thread', 'quote_talk', 'send_message'].includes(name)) return reply(401, { code: '42501', message: `permission denied for function ${name}` });
     try {
       return await reply(200, actions[name]!(args) ?? null);
     } catch (error) {

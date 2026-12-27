@@ -58,4 +58,8 @@ In Supabase, find the **Project URL** and the **publishable key**, which starts 
    ```
 
    It should show one row, with your name. If it shows none, check the spelling.
-5. Reload the Account page. It now has a link to **Review comments**.
+5. Reload the Account page. It now has a link to your **Control panel**.
+
+## 8. Add the switches and the contact form
+
+In **SQL Editor**, paste everything in [0004_running_the_site.sql](../supabase/migrations/0004_running_the_site.sql) and press **Run**. Do it once, after 0003. It adds the switches and messages in your control panel, the contact form, and what the alerts look at. It also keeps the site quick when it gets busy. Votes and comments that are already there stay as they are.

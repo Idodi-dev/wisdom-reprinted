@@ -1,8 +1,8 @@
 ---
-import NewTabLink from '../components/NewTabLink.astro';
+import ContactLink from '../components/ContactLink.astro';
 import Base from '../layouts/Base.astro';
 import { community } from '../lib/community/config.ts';
-import { href, ISSUES } from '../lib/site.ts';
+import { href } from '../lib/site.ts';
 ---
 <Base title="How we choose" description="The rules behind the stories, quotes and speakers on Wisdom Reprinted.">
   <div class="wrap">
@@ -31,6 +31,7 @@ import { href, ISSUES } from '../lib/site.ts';
       <>
         <h2>Where readers stand</h2>
         <p>The bar on each story counts readers of this site who chose to vote. It isn't a scientific poll, and it doesn't change which quotes we pick.</p>
+        <p>The two choices use matching words, so neither one sounds like the right answer. They are separate from the names over the quotes, which describe what those speakers argued.</p>
         <p>"Who do you side with?" compares your votes with the side each person's quotes are on here. If someone is quoted on both sides, only the quotes on your side count for you. It shows whose words back you up, not what they would think of today's news.</p>
         <h2>What quote votes do</h2>
         <p>Members can say whether a quote fits its story. Once a quote has 10 votes, its score can move it up or down on its own side. We update the order once a day.</p>
@@ -54,7 +55,7 @@ import { href, ISSUES } from '../lib/site.ts';
     <p>Claude, an AI made by Anthropic, helps find sources and draft the stories and notes. A person approves each story before it is published. Quotes are never written by AI. They are matched against the original text.</p>
 
     <h2>Found a mistake?</h2>
-    <p>Please <NewTabLink href={ISSUES}>report it on GitHub</NewTabLink>, with a link to the page and a source if you have one. You will need a free GitHub account. Corrections to the news are listed on the story's page.</p>
+    <p>Please <ContactLink>tell us</ContactLink>, with a link to the page and a source if you have one. Corrections to the news are listed on the story's page.</p>
   </div>
 </Base>
 

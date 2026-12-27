@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { href, ISSUES } from '../../lib/site.ts';
-import NewTabLink from '../NewTabLink.astro';
+import { href } from '../../lib/site.ts';
 ---
 <Base title="Privacy" description="What Wisdom Reprinted stores about you, who holds it and how to delete it.">
   <div class="wrap">
@@ -22,6 +21,9 @@ import NewTabLink from '../NewTabLink.astro';
     </ul>
     <p>Your browser keeps you signed in until you sign out. It also keeps a comment you haven't posted, or a vote you made before signing in, until you send it or close the tab.</p>
 
+    <h2>If you write to us</h2>
+    <p>Supabase stores what you send through the <a href={href('/contact/')}>contact form</a>, and your email address if you add it. Only the person who runs this site can read it. We use the address to answer you, and delete your message from the site once we've dealt with it.</p>
+
     <h2>What other people see</h2>
     <p>Everyone can read your comments, with your public name and the date. A well-liked comment can appear on the front page. Readers see how many people voted, liked a comment or changed their mind, never who. Nobody is told who reported a comment.</p>
     <p>The sides you take can show your political opinions, so think about that before you vote. "Who do you side with?" is worked out in your browser, and we don't store the result.</p>
@@ -39,7 +41,7 @@ import NewTabLink from '../NewTabLink.astro';
     <p>Accounts are for people 13 and older. If we learn that a younger child has one, we delete it.</p>
 
     <h2>Questions</h2>
-    <p>Please <NewTabLink href={ISSUES}>ask on GitHub</NewTabLink>. Anyone can read what is posted there, so leave out private details.</p>
+    <p>Please <a href={href('/contact/')}>write to us</a>. You don't need an account.</p>
     <p class="quiet">Last changed December 26, 2026.</p>
   </div>
 </Base>

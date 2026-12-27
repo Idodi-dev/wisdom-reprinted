@@ -62,7 +62,7 @@ Stories are ordered by event date, newest first. Each has one topic, and the tab
 1. A colored cover with the topic, date, headline question and a summary of 60 to 120 words, all centered.
 2. **The story:** 150 to 450 words of plain-language background under short headings, written for someone new to the subject. News sources, status and last-checked date follow.
 3. **The past weighs in:** a change of background color, and one or two sentences saying these people faced a similar question and were not talking about this news.
-4. Replies, grouped under two or more headings of up to 5 words, such as "For more control" and "For more limits". The first two groups sit side by side on wide screens, so neither leads.
+4. Replies, grouped under two or more headings of up to 5 words, such as "For more control" and "For more limits". The first two groups sit side by side on wide screens, so neither leads. Readers vote on two separate choices of up to 5 words about the news itself, such as "Require a label" and "Don't require a label". Those mirror each other and never repeat the names over the quotes.
 5. A log of updates and corrections, when there are any.
 
 ### Each reply
@@ -165,7 +165,7 @@ For protected works, the site shows only a short excerpt (up to about 60 words),
 
 ## Staying current
 
-**(proposed)** A scheduled Claude task looks for significant stories each morning. When one passes the rules, it drafts the story and replies and opens a pull request on GitHub. The automatic checks run, you read it, and merging publishes it. Nothing goes live without you.
+A scheduled Claude task looks for significant stories each morning, following [its own rules](../../morning-task.md). When one passes, it drafts the story and replies and opens a pull request on GitHub. The automatic checks run, you read it, and merging publishes it. Nothing goes live without you.
 
 This runs on your Claude plan, so it uses some of your allowance. It can be paused at any time, and stories can also be added by hand.
 
@@ -217,4 +217,4 @@ If time runs short, cut the misattributed page first, then people pages, then th
 - **Homepage and topic pages:** the newest story leads with its full summary and a quote from each side. The rest show two sentences and one quote. Those cards take turns showing each side. If the record leans one way, the card shows the fuller side.
 - **Story pages:** links under the summary go straight to each side's quotes, and every story ends with three others.
 - **People page:** lists everyone quoted, oldest first.
-- **Portraits:** only images that are free for anyone to use, credited on the person's page. The picture is `public/portraits/<id>.jpg` (400 by 500 pixels, gray), and the credit goes under `portrait` in the person's file. The site prints them all in the same brown.
+- **Portraits:** only images that are free for anyone to use, credited on the person's page. The picture is `public/portraits/<id>.jpg` (400 by 500 pixels, gray), and the credit goes under `portrait` in the person's file. `npm run pictures` makes the lighter copies. The site prints them all in the same brown.
