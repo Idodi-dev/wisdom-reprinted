@@ -4,7 +4,7 @@ Current news stories, answered with proven quotes from influential Americans.
 
 Each story is framed as a lasting question. Quotes from the past reply to it, each with its original context and a link to the full document. They pull in different directions when the historical record is divided. When it leans one way, the page says so.
 
-*In progress: not launched yet.*
+**Read it here: [idodi-dev.github.io/wisdom-reprinted](https://idodi-dev.github.io/wisdom-reprinted/)**
 
 ## Run it
 
@@ -32,7 +32,7 @@ Votes, accounts and comments appear only when the community service is connected
 
 ## Running the live site
 
-- [Running the site](docs/running-the-site.md): the daily routine, the alerts and what to switch on at launch.
+- [Running the site](docs/running-the-site.md): the daily routine, the alerts, and how to turn publishing on or off.
 - [When something goes wrong](docs/crisis-guide.md): what to do, in order.
 - [The morning task](docs/morning-task.md): the rules for drafting new stories. It never publishes.
 
