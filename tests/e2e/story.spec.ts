@@ -107,7 +107,7 @@ test('a copyrighted quote has no passage and links to an authorized copy', async
 
 test('the home page lists stories, newest first', async ({ page }) => {
   await page.goto('');
-  await expect(page.locator('main h2')).toHaveText(['Is this the developing sample?', 'Is this the settled sample?']);
+  await expect(page.locator('main article h2')).toHaveText(['Is this the developing sample?', 'Is this the settled sample?']);
   await page.getByRole('link', { name: 'Is this the settled sample?' }).click();
   await expect(page.locator('h1')).toHaveText('Is this the settled sample?');
 });
@@ -144,12 +144,30 @@ test('a divider stands between two opposing sides', async ({ page }) => {
   expect(line!.width).toBeCloseTo(left!.width, 0);
 });
 
-test('the top of a story links to each side, with how many quotes it has', async ({ page }) => {
+test('the parts of a story stay in reach while reading', async ({ page }) => {
   await page.goto(story);
-  const jump = page.getByRole('navigation', { name: 'Quotes in this story' }).getByRole('link');
-  await expect(jump).toHaveText(['One sample argument (2)', 'Another argument (2)']);
-  await jump.nth(1).click();
-  await expect(page.getByRole('heading', { name: 'Another argument' })).toBeInViewport();
+  const parts = page.getByRole('navigation', { name: 'Parts of this story' }).getByRole('link');
+  await expect(parts).toHaveText(['The story', /^Discussion/, 'The past weighs in (4)']);
+  await parts.nth(2).click();
+  await expect(page.getByRole('heading', { name: 'The past weighs in' })).toBeInViewport();
+  await expect(parts.nth(1)).toBeInViewport();
+  await parts.nth(1).click();
+  await expect(page.getByRole('heading', { name: 'Discussion' })).toBeInViewport();
+});
+
+test('the timeline leads from each year to its quote', async ({ page }) => {
+  await page.goto(story);
+  const years = page.getByRole('navigation', { name: 'Quotes by year' }).getByRole('link');
+  await expect(years).toHaveCount(5);
+  await years.first().click();
+  await expect(page.locator('.reply:target')).toBeInViewport();
+});
+
+test('the discussion comes before the quotes', async ({ page }) => {
+  await page.goto(story);
+  const top = async (name: string) => (await page.getByRole('heading', { name, exact: true }).boundingBox())!.y;
+  expect(await top('The story')).toBeLessThan(await top('Discussion'));
+  expect(await top('Discussion')).toBeLessThan(await top('The past weighs in'));
 });
 
 test('a story ends with other stories to read', async ({ page }) => {
@@ -181,7 +199,22 @@ test('only borrowed words get a label', async ({ page }) => {
 test('the summary under a headline is not centered', async ({ page }) => {
   await page.goto(story);
   await expect(page.locator('.cover h1')).toHaveCSS('text-align', 'center');
-  await expect(page.locator('.cover .lead')).toHaveCSS('text-align', 'left');
+  await expect(page.locator('.lead')).toHaveCSS('text-align', 'start');
+});
+
+test('the color switch is a moon by day and a sun by night', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('');
+  const [moon, sun] = [page.locator('.theme .moon'), page.locator('.theme .sun')];
+  await expect(moon).toBeVisible();
+  await expect(sun).toBeHidden();
+  await page.getByRole('button', { name: 'Use dark colors' }).click();
+  await expect(sun).toBeVisible();
+  await expect(moon).toBeHidden();
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.getByRole('button', { name: 'Use light colors' }).click();
+  await expect(moon).toBeVisible();
+  await expect(sun).toBeHidden();
 });
 
 test('the top of the page stays small on a phone', async ({ page }) => {

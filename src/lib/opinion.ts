@@ -1,3 +1,5 @@
+import { listNames } from './site.ts';
+
 /** 1 and 2 are a story's two sides. 3 is "both have a point". */
 export type Side = 1 | 2 | 3;
 export interface Totals {
@@ -58,4 +60,13 @@ export function matchVoices(stories: StoryVoices[], picks: Record<string, Side>)
 export function bestMatches(matches: Match[]): Match[] {
   const [first] = matches;
   return first?.agree ? matches.filter(({ agree, total }) => agree === first.agree && total === first.total) : [];
+}
+
+/** The sentence at the top of "Who do you side with?". */
+export function answerFor(votes: number, names: string[]): string {
+  const missing = ENOUGH_VOTES - votes;
+  if (missing > 0) return `Vote on ${missing}${votes ? ' more' : ''} ${missing === 1 ? 'story' : 'stories'} below to see whose words back you up.`;
+  if (!names.length) return 'None of the quotes here are on your side so far. Vote on more stories.';
+  if (names.length > 5) return `${names.length} people are level so far. Vote on more stories to tell them apart.`;
+  return `After ${votes} votes, you side most with ${listNames(names)}.`;
 }

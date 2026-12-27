@@ -37,7 +37,7 @@ export function brokenLinks(distDir: string, base: string): { page: string; link
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const broken = brokenLinks('dist', '/wisdom-reprinted');
+  const broken = brokenLinks(process.argv[2] ?? 'dist', '/wisdom-reprinted');
   for (const { page, link } of broken) console.log(`BROKEN ${link} on ${page}`);
   console.log(`Links inside the site checked: ${broken.length} broken.`);
   process.exitCode = broken.length > 0 ? 1 : 0;

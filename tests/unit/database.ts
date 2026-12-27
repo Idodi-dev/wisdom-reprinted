@@ -16,11 +16,21 @@ const SUPABASE = `
   alter default privileges in schema public grant execute on functions to anon, authenticated;
 `;
 
-/** A fresh database with every migration applied, in order. */
-export async function openDatabase() {
+/** An empty database with every migration applied, in order. Making one is slow, so it's made once and copied. */
+async function prepare() {
   const db = new PGlite();
   await db.exec(SUPABASE);
   for (const file of readdirSync(MIGRATIONS).sort()) await db.exec(readFileSync(`${MIGRATIONS}/${file}`, 'utf8'));
+  const copy = await db.dumpDataDir('none');
+  await db.close();
+  return copy;
+}
+let prepared: ReturnType<typeof prepare> | undefined;
+
+/** A fresh database of its own, with nobody in it yet. */
+export async function openDatabase() {
+  const db = new PGlite({ loadDataDir: await (prepared ??= prepare()) });
+  await db.waitReady;
 
   let people = 0;
   return {

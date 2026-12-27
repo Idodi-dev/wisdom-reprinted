@@ -46,15 +46,16 @@ In Supabase, find the **Project URL** and the **publishable key**, which starts 
 - On this computer: put them in a file named `.env`, as `PUBLIC_COMMUNITY_URL=` and `PUBLIC_COMMUNITY_KEY=`.
 - For the public site: add both as GitHub repository **variables** with the same names.
 
-## 7. Turn on comments
+## 7. Turn on the discussion
 
 1. In Supabase, open **SQL Editor**, paste everything in [0002_comments.sql](../supabase/migrations/0002_comments.sql) and press **Run**. Do this once, after step 2.
-2. Sign in on the site and choose your public name.
-3. Make that account the reviewer. Put your own public name between the quotes and press **Run**:
+2. Open a new query, paste everything in [0003_discussion.sql](../supabase/migrations/0003_discussion.sql) and press **Run**. This one adds taking sides, likes and replies to replies. Do it once, after 0002. Without it, stories say votes can't be shown.
+3. Sign in on the site and choose your public name.
+4. Make that account the reviewer. Put your own public name between the quotes and press **Run**:
 
    ```sql
    update private.members set can_review = true where lower(name) = lower('Your Public Name') returning name;
    ```
 
    It should show one row, with your name. If it shows none, check the spelling.
-4. Reload the Account page. It now has a link to **Review comments**.
+5. Reload the Account page. It now has a link to **Review comments**.

@@ -10,7 +10,8 @@ export default defineConfig({
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
     // Built from sample content, so editing real stories never breaks these tests.
-    command: `npx astro build --outDir .test-dist && npx pagefind --site .test-dist && npx astro preview --outDir .test-dist --port ${port}`,
+    // --ignore-lock lets the tests run beside a preview that is already open.
+    command: `npx astro build --outDir .test-dist && npx pagefind --site .test-dist && npx astro preview --outDir .test-dist --port ${port} --ignore-lock`,
     env: {
       CONTENT_DIR: 'tests/e2e/content',
       SCORES_FILE: 'tests/e2e/content/scores.json',

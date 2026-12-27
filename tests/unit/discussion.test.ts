@@ -201,7 +201,15 @@ test('a member sees who answered them, but not their own replies', async () => {
 
 test('no browser can reach the new tables or helpers directly', async () => {
   const anna = await db.member();
-  for (const table of ['sides', 'likes', 'credits']) await expect(db.as(anna, `select * from private.${table}`)).rejects.toThrow(/permission denied/);
+  // Every private table has two locks: nobody but the owner is allowed in, and row security is on.
+  const tables = await db.admin(`select relname as name, relrowsecurity as locked,
+    has_table_privilege('anon', oid, 'select, insert, update, delete') as visitors, has_table_privilege('authenticated', oid, 'select, insert, update, delete') as members
+    from pg_class where relnamespace = 'private'::regnamespace and relkind = 'r'`);
+  expect(tables.map(({ name }) => name)).toEqual(expect.arrayContaining(['sides', 'likes', 'credits', 'comments', 'members', 'votes']));
+  for (const { name, ...locks } of tables) {
+    expect(locks, name).toEqual({ locked: true, visitors: false, members: false });
+    for (const person of [null, anna]) await expect(db.as(person, `select * from private.${name}`)).rejects.toThrow(/permission denied/);
+  }
   const open = await db.admin(`select proname from pg_proc p where pronamespace = 'public'::regnamespace and has_function_privilege('anon', p.oid, 'execute') order by proname`);
   expect(open.map(({ proname }) => proname)).toEqual(['quote_scores', 'story_pulse', 'story_thread']);
 });

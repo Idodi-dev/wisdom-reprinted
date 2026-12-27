@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { bestMatches, matchVoices, shares, type StoryVoices } from '../../src/lib/opinion.ts';
+import { answerFor, bestMatches, matchVoices, shares, type StoryVoices } from '../../src/lib/opinion.ts';
 import { ago, listNames, shortName } from '../../src/lib/site.ts';
 import { buildThread, type Comment } from '../../src/lib/thread.ts';
 
@@ -45,6 +45,19 @@ describe('who a reader sides with', () => {
     expect(bestMatches([{ person: 'a', agree: 2, total: 3 }, { person: 'b', agree: 2, total: 3 }, { person: 'c', agree: 1, total: 3 }]).map(({ person }) => person)).toEqual(['a', 'b']);
     expect(bestMatches([{ person: 'a', agree: 0, total: 1 }])).toEqual([]);
     expect(bestMatches([])).toEqual([]);
+  });
+});
+
+describe('the answer to "who do you side with?"', () => {
+  test('counts down to the first match', () => {
+    expect(answerFor(0, [])).toBe('Vote on 3 stories below to see whose words back you up.');
+    expect(answerFor(2, [])).toBe('Vote on 1 more story below to see whose words back you up.');
+  });
+  test('names everyone who is level, unless that is a crowd', () => {
+    expect(answerFor(3, ['James Madison'])).toBe('After 3 votes, you side most with James Madison.');
+    expect(answerFor(4, ['A', 'B', 'C', 'D'])).toBe('After 4 votes, you side most with A, B, C and D.');
+    expect(answerFor(3, ['A', 'B', 'C', 'D', 'E', 'F'])).toBe('6 people are level so far. Vote on more stories to tell them apart.');
+    expect(answerFor(3, [])).toBe('None of the quotes here are on your side so far. Vote on more stories.');
   });
 });
 

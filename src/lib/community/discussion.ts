@@ -131,10 +131,11 @@ function connect(area: HTMLElement) {
       agree.focus();
     };
     if (comment.status === 'shown' && !comment.mine) {
-      const like = make('button', { type: 'button', class: 'like', 'aria-pressed': String(comment.liked), 'aria-label': `Like ${name}'s comment` });
+      const like = make('button', { type: 'button', class: 'like', 'aria-pressed': String(comment.liked) });
       const show = () => {
         like.setAttribute('aria-pressed', String(comment.liked));
         like.textContent = `${comment.liked ? 'Liked' : 'Like'}${comment.likes ? ` (${comment.likes})` : ''}`;
+        like.setAttribute('aria-label', `${like.textContent}, ${name}'s comment`);
         const saved = comments.find(({ id }) => id === comment.id)!;
         Object.assign(saved, { likes: comment.likes, liked: comment.liked });
       };
@@ -331,11 +332,12 @@ export function startDiscussion() {
   const linked = () => { if (/^#comment-\d+$/.test(location.hash)) void begin().then(goToLinked); };
   addEventListener('hashchange', linked);
   linked();
-  // Otherwise, load the thread when the reader gets near it.
+  // Otherwise, load the thread when the reader gets near it, or near a quote that says how much it's discussed.
   const near = new IntersectionObserver((entries) => {
     if (!entries.some((entry) => entry.isIntersecting)) return;
     near.disconnect();
     void begin();
   }, { rootMargin: '1200px' });
   near.observe(area);
+  for (const link of document.querySelectorAll('.discuss')) near.observe(link);
 }

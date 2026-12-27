@@ -1,5 +1,6 @@
 ---
 import Portrait from './Portrait.astro';
+import { community } from '../lib/community/config.ts';
 import { storyVoices } from '../lib/content.ts';
 import type { Story } from '../lib/schema.ts';
 import { shortName } from '../lib/site.ts';
@@ -21,7 +22,7 @@ const voices = storyVoices(story);
         </a>
       </li>
     ))}
-    <li class="now"><span class="face"></span><b>{story.eventDate.slice(0, 4)}</b><span class="who">You</span></li>
+    {community && <li class="now needs-js"><a href="#discussion"><span class="face"></span><b>{story.eventDate.slice(0, 4)}</b><span class="who">You</span></a></li>}
   </ol>
 </nav>
 

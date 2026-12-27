@@ -22,6 +22,12 @@ Needs Node 24.
 
 Search needs a build first. After that it works in `npm run dev` too, with results as of the last build.
 
+## Pictures
+
+Each story can have a photo in `public/pictures/`: `<story id>.jpg` (1600 by 900) and `<story id>-small.jpg` (800 by 450). Describe and credit it under `picture:` in the story's file. Use only pictures that are free for anyone to use. A story without one gets a drawing of a newspaper.
+
+## Votes and discussion
+
 Votes, accounts and comments appear only when the community service is connected: see [the setup guide](docs/community-setup.md).
 
 The [design](docs/superpowers/specs/2026-12-24-wisdom-reprinted-design.md) explains the editorial rules.

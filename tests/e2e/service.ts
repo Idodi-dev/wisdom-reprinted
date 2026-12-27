@@ -8,10 +8,15 @@ export interface Comment {
   body: string | null;
   status: 'shown' | 'waiting' | 'hidden' | 'removed';
   mine: boolean;
+  likes?: number;
+  liked?: boolean;
+  minds?: number;
+  credited?: boolean;
 }
-/** A comment by another reader, already showing under the first quote. */
+type Side = 1 | 2 | 3;
+/** A comment about the story by another reader, already showing. */
 export const comment = (id: number, body: string, extra: Partial<Comment> = {}): Comment =>
-  ({ id, quote: 'first', parent: null, name: 'Ben', body, status: 'shown', mine: false, ...extra });
+  ({ id, quote: null, parent: null, name: 'Ben', body, status: 'shown', mine: false, ...extra });
 
 /** What the stand-in service remembers. Tests can read it and change it at any time. */
 export interface Service {
@@ -19,6 +24,13 @@ export interface Service {
   scores: Record<string, [number, number]>;
   /** The signed-in person's votes. */
   mine: Record<string, boolean>;
+  /** Other readers' sides: story id to [side 1, side 2, both]. */
+  totals: Record<string, [number, number, number]>;
+  /** The signed-in person's sides. */
+  sides: Record<string, Side>;
+  /** The best liked comment on each story, for the front page. */
+  top: Record<string, { id: number; name: string; body: string; likes: number }>;
+  replies: { id: number; story: string; name: string; body: string }[];
   /** The signed-in person's public name, once they have joined. */
   name?: string;
   taken: string[];
@@ -48,13 +60,19 @@ const session = (expired = false) => ({
 
 /** Answer everything the site would ask of the real service. */
 export async function startService(page: Page, start: Partial<Service> = {}): Promise<Service> {
-  const service: Service = { scores: {}, mine: {}, taken: [], comments: [], approved: false, cleared: [], canReview: false, queue: [], down: false, delay: 0, calls: [], ...start };
+  const service: Service = { scores: {}, mine: {}, totals: {}, sides: {}, top: {}, replies: [], taken: [], comments: [], approved: false, cleared: [], canReview: false, queue: [], down: false, delay: 0, calls: [], ...start };
 
   const score = (quote: string) => {
     const [fits, total] = service.scores[quote] ?? [0, 0];
     const mine = service.mine[quote];
     return { fits: fits + Number(mine === true), total: total + Number(mine !== undefined) };
   };
+  const totals = (story: string) => {
+    const [side1, side2, both] = service.totals[story] ?? [0, 0, 0];
+    const mine = service.sides[story];
+    return { side1: side1 + Number(mine === 1), side2: side2 + Number(mine === 2), both: both + Number(mine === 3) };
+  };
+  const others = (id: number) => service.comments.find((item) => item.id === id && !item.mine)!;
   const actions: Record<string, (args: any) => unknown> = {
     quote_scores: () => [...new Set([...Object.keys(service.scores), ...Object.keys(service.mine)])].map((quote) => ({ story: 'any', quote, ...score(quote) })),
     my_votes: () => Object.entries(service.mine).map(([quote, fits]) => ({ quote, fits })),
@@ -69,10 +87,34 @@ export async function startService(page: Page, start: Partial<Service> = {}): Pr
       else service.mine[p_quote] = p_fits;
       return [score(p_quote)];
     },
-    comment_counts: () => [...new Set(service.comments.map((item) => item.quote))].map((quote) => ({ quote, total: service.comments.filter((item) => item.quote === quote && item.status === 'shown').length })),
-    list_comments: ({ p_quote = null }) => service.comments.filter((item) => item.quote === p_quote)
-      .sort((a, b) => (a.parent ?? a.id) - (b.parent ?? b.id) || a.id - b.id)
-      .map(({ quote, ...item }) => ({ ...item, posted: '2026-12-20T15:00:00Z' })),
+    story_pulse: () => [...new Set(['settled-story', 'developing-story', ...Object.keys(service.totals)])].map((story) => ({
+      story, ...totals(story), comments: story === 'settled-story' ? service.comments.filter((item) => item.status === 'shown').length : 0,
+      top_id: service.top[story]?.id ?? null, top_name: service.top[story]?.name ?? null, top_body: service.top[story]?.body ?? null, top_likes: service.top[story]?.likes ?? null,
+    })),
+    my_sides: () => Object.entries(service.sides).map(([story, side]) => ({ story, side })),
+    pick_side: ({ p_story, p_side }) => {
+      if (!service.name) throw new Error('not_member');
+      if (p_side === null) delete service.sides[p_story];
+      else service.sides[p_story] = p_side;
+      return [totals(p_story)];
+    },
+    story_thread: () => {
+      const depth = (item: Comment): number => (item.parent === null ? 0 : 1 + depth(service.comments.find(({ id }) => id === item.parent) ?? { ...item, parent: null }));
+      return service.comments.map((item) => ({ likes: 0, liked: false, minds: 0, credited: false, ...item, depth: depth(item), posted: '2026-12-20T15:00:00Z' }));
+    },
+    like_comment: ({ p_id, p_like }) => {
+      if (!service.name) throw new Error('not_member');
+      const item = others(p_id);
+      item.likes = (item.likes ?? 0) + (p_like ? 1 : -1);
+      item.liked = p_like;
+      return item.likes;
+    },
+    credit_comment: ({ p_id, p_side }) => {
+      Object.assign(others(p_id), { minds: (others(p_id).minds ?? 0) + 1, credited: true });
+      service.sides['settled-story'] = p_side;
+    },
+    my_record: () => [{ comments: service.comments.filter((item) => item.mine).length, likes: 12, minds: 2 }],
+    my_replies: () => service.replies.map((item) => ({ ...item, posted: '2026-12-20T15:00:00Z' })),
     add_comment: ({ p_quote, p_parent, p_body }) => {
       if (!service.name) throw new Error('not_member');
       const status = service.approved ? 'shown' : 'waiting';
@@ -93,7 +135,7 @@ export async function startService(page: Page, start: Partial<Service> = {}): Pr
       const { name } = service.queue.find((item) => item.id === p_id)!;
       service.queue = service.queue.filter((item) => item.id !== p_id && !(p_decision === 'block' && item.name === name));
     },
-    delete_my_account: () => { delete service.name; service.mine = {}; },
+    delete_my_account: () => { delete service.name; service.mine = {}; service.sides = {}; },
   };
 
   await page.route('http://community.test/**', async (route) => {
@@ -119,7 +161,7 @@ export async function startService(page: Page, start: Partial<Service> = {}): Pr
     const signedIn = request.headers()['authorization'] === 'Bearer test-token';
     service.calls.push({ name, args, signedIn });
     if (service.failing?.includes(name)) return reply(503, { message: 'busy' });
-    if (!signedIn && !['quote_scores', 'comment_counts', 'list_comments'].includes(name)) return reply(401, { code: '42501', message: `permission denied for function ${name}` });
+    if (!signedIn && !['quote_scores', 'story_pulse', 'story_thread'].includes(name)) return reply(401, { code: '42501', message: `permission denied for function ${name}` });
     try {
       return await reply(200, actions[name]!(args) ?? null);
     } catch (error) {

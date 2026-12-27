@@ -1,5 +1,5 @@
-import { bestMatches, ENOUGH_VOTES, matchVoices, type StoryVoices } from '../opinion.ts';
-import { ago, href, listNames } from '../site.ts';
+import { answerFor, bestMatches, ENOUGH_VOTES, matchVoices, type StoryVoices } from '../opinion.ts';
+import { ago, href } from '../site.ts';
 import { call } from './api.ts';
 import { make } from './dom.ts';
 import { hasSession } from './session.ts';
@@ -39,12 +39,7 @@ export function startYourSide() {
     fine.hidden = !ready;
     steps.hidden = ready;
     [...steps.children].forEach((step, i) => step.classList.toggle('done', i < votes));
-    const names = best.map(({ person }) => rows.get(person)!.dataset.name!);
-    const missing = ENOUGH_VOTES - votes;
-    if (!ready) answer.textContent = `Vote on ${missing}${votes ? ' more' : ''} ${missing === 1 ? 'story' : 'stories'} below to see whose words back you up.`;
-    else if (!best.length) answer.textContent = 'None of the quotes here are on your side so far. Vote on more stories.';
-    else if (best.length > 3) answer.textContent = `${best.length} people are level so far. Vote on more stories to tell them apart.`;
-    else answer.textContent = `After ${votes} votes, you side most with ${listNames(names)}.`;
+    answer.textContent = answerFor(votes, best.map(({ person }) => rows.get(person)!.dataset.name!));
   }
 
   async function showRecord() {
