@@ -1,10 +1,13 @@
 name: Publish the site
-# Run by hand only until launch is approved.
+# Until the repository variable SITE_LIVE is set to true, at launch, this only runs by hand.
 on:
   workflow_dispatch:
-  # Turn this on at launch, so each day's votes update the order of the quotes.
-  # schedule:
-  #   - cron: '17 9 * * *'
+  # Every approved change goes live.
+  push:
+    branches: [main]
+  # Each day's votes update the order of the quotes.
+  schedule:
+    - cron: '17 9 * * *'
 permissions:
   contents: read
   pages: write
@@ -14,6 +17,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
+    if: vars.SITE_LIVE == 'true' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     # Both values are public. Without them, the site is built with no votes, accounts or comments.
     env:
