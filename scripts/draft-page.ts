@@ -25,7 +25,7 @@ export function draftPage(site: string, id: string, pullRequest?: string): strin
     // The basic Latin letters are enough. Anything rarer uses the reader's own font.
     .replace(/@font-face\s*\{[^}]*\}/g, (font) => (/-latin-(?!ext)/.test(font) ? font : ''))
     .replace(/url\((\/[^)]+)\)/g, (_, path) => `url(${inside(path)})`);
-  const note = `<aside class="draft" aria-label="About this draft"><strong>Draft.</strong> This story isn't on the site yet. Votes and comments don't work here.${
+  const note = `<aside class="draft" aria-label="About this draft"><strong>Draft.</strong> This version isn't on the site yet. Votes and comments don't work here.${
     pullRequest ? ` <a href="${pullRequest}">Publish or reject it on GitHub</a>` : ''}</aside>`;
 
   return readFileSync(join(site, 'stories', id, 'index.html'), 'utf8')

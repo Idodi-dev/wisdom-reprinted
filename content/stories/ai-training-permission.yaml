@@ -40,17 +40,35 @@ background:
       of the three judges dissented. OpenAI had argued that removing the details did not
       cause the harm, because the articles had already been copied. The majority was not
       persuaded.
+  - heading: A related ruling in September
+    text: >-
+      A different appeals court ruled on September 29, 2026 against ROSS Intelligence, a
+      company that closed in 2021. ROSS made an AI search tool for lawyers. It was trained
+      on short case summaries from Westlaw, a paid service that ROSS competed with. ROSS
+      argued that it used only a tiny share of the summaries, and that losing would hold
+      back AI. The court said the copying was not fair use, the rule that sometimes allows
+      copying without permission. It found that ROSS was building a substitute for Westlaw.
+  - heading: Chatbots are still undecided
+    text: >-
+      The September court noted that ROSS's tool could only find existing text, not write
+      anything new. No appeals court has decided whether programs like ChatGPT can learn
+      from people's work without permission. In 2025, two lower-court judges sided with
+      Anthropic and Meta on that point, in cases about books. One of them also ruled that
+      building a library of pirated books was not fair use. The other warned that such
+      copying would be illegal in many cases, but said these authors had not shown enough
+      evidence.
   - heading: What happens next
     text: >-
-      The case returns to the lower court, where the publishers can file a revised
-      complaint. Whether training AI on someone's work is fair without permission is a
-      larger question, and this ruling does not answer it.
+      The OpenAI case returns to the lower court, where the publishers can file a revised
+      complaint. In the other case, the appeals court refused on December 2 to reconsider.
+      ROSS has said it will ask the Supreme Court to review the ruling.
   - heading: Our own connection
     text: >-
       This site is put together with help from Claude, an AI made by Anthropic.
-      Anthropic is an AI company, so it has a stake in how this question is answered.
+      Anthropic is an AI company and was sued in one of the 2025 cases above, so it has a
+      stake in how this question is answered.
 sources:
-  - name: "U.S. Court of Appeals for the Second Circuit: the opinion (PDF)"
+  - name: "U.S. Court of Appeals for the Second Circuit: the December opinion (PDF)"
     url: https://storage.courtlistener.com/recap/gov.uscourts.ca2.6b011934-1168-4010-84ce-00a670e37b63/gov.uscourts.ca2.6b011934-1168-4010-84ce-00a670e37b63.61.1.pdf
     kind: official
   - name: "National Law Review: report on the ruling"
@@ -58,6 +76,15 @@ sources:
     kind: news
   - name: "Tech Times: report on the ruling"
     url: https://www.techtimes.com/articles/332291/20261207/appeals-court-revives-raw-story-openai-lawsuit-byline-stripping-text-extraction-may-copying.htm
+    kind: news
+  - name: "U.S. Court of Appeals for the Third Circuit: the September opinion (PDF)"
+    url: https://www2.ca3.uscourts.gov/opinarch/252153p.pdf
+    kind: official
+  - name: "LawSites: report on the September ruling"
+    url: https://www.lawnext.com/2026/10/no-more-than-an-ordinary-copyright-case-3rd-circuit-unseals-its-opinion-in-thomson-reuters-case-against-ross.html
+    kind: news
+  - name: "IPWatchdog: AI and copyright rulings through December 2026"
+    url: https://ipwatchdog.com/2026/12/23/ai-and-copyright-in-2026-what-we-learned-and-whats-ahead/
     kind: news
 groups:
   - heading: Let ideas spread
@@ -98,4 +125,6 @@ groups:
           worried about exclusive rights and still thought they might be worth
           keeping for writing and inventions. That is the balance people are arguing
           over now.
-updates: []
+updates:
+  - on: 2026-12-27
+    text: Added the September ruling against ROSS Intelligence, which we had left out, and what courts have said about chatbots.

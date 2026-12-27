@@ -37,7 +37,7 @@ test('everything the page needs is inside it', () => {
 test('the page says it is a draft and leads to the pull request', () => {
   const page = draftPage(site(), 'a-story', 'https://github.com/someone/project/pull/7');
   expect(page).toContain('<title>Draft: A question?</title>');
-  expect(page).toContain("This story isn't on the site yet.");
+  expect(page).toContain("This version isn't on the site yet.");
   expect(page).toContain('href="https://github.com/someone/project/pull/7"');
 });
 
