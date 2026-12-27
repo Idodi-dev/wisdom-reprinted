@@ -5,9 +5,9 @@ import { href } from '../lib/site.ts';
 ---
 <aside class="teaser needs-js" aria-labelledby="teaser">
   <div>
-    <h2 id="teaser">Who do you side with?</h2>
-    <p>Vote on three stories, and see which famous Americans' own words back you up.</p>
-    <p><a class="main-button" href={href('/your-side/')}>Find your match</a></p>
+    <h2 id="teaser">See who you match with</h2>
+    <p>Vote on three stories to see which famous Americans' quotes match your views.</p>
+    <p><a class="main-button" href={href('/your-matches/')}>Find your matches</a></p>
   </div>
   <div class="faces" aria-hidden="true">{speakers().map(({ person }) => <Portrait person={person} width="100%" />)}</div>
 </aside>

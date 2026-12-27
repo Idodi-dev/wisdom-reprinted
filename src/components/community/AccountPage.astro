@@ -14,7 +14,7 @@ import { href } from '../../lib/site.ts';
     <section data-state="out" hidden>
       <h2 tabindex="-1">Sign in to vote and comment</h2>
       <p class="waiting" hidden>Your vote will be counted once you sign in.</p>
-      <p>Members take a side on each story, discuss it, and say which quotes fit. Anything you voted on before signing in is counted once you join. Reading never needs an account.</p>
+      <p>Members can vote on stories, join the discussion and rate the quotes. Anything you voted on before signing in is counted once you join. Reading never needs an account.</p>
       <p><button class="main google" type="button">Continue with Google</button></p>
       <p class="quiet">We never see your password, and your email address is never shown. <a href={href('/privacy/')}>Read about your privacy</a>.</p>
     </section>
@@ -36,7 +36,7 @@ import { href } from '../../lib/site.ts';
 
     <section data-state="member" hidden>
       <h2 tabindex="-1">Signed in as <span class="name"></span></h2>
-      <p>You can vote and comment on any story. <a href={href('/your-side/')}>See who you side with</a>, and what your comments did.</p>
+      <p>You can vote and comment on any story. <a href={href('/your-matches/')}>See your matches</a> and how your comments are doing.</p>
       <p class="to-review" hidden><a href={href('/review/')}>Control panel</a></p>
       <p><button class="main leave" type="button">Sign out</button></p>
       <div class="danger">

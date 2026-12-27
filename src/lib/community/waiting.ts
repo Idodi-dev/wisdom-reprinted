@@ -39,9 +39,9 @@ export function whatWaits(): { vote?: PendingVote; target?: URL } {
   } catch {}
   const place = returnTo ?? vote?.returnTo;
   if (!place || !URL.canParse(place, location.origin)) return {};
-  // Only ever return to a story, or to the reader's own votes.
+  // Only ever return to a story, or to the reader's own matches.
   const target = new URL(place, location.origin);
-  if (target.origin !== location.origin || !(target.pathname.startsWith(href('/stories/')) || target.pathname === href('/your-side/'))) return {};
+  if (target.origin !== location.origin || !(target.pathname.startsWith(href('/stories/')) || target.pathname === href('/your-matches/'))) return {};
   return { vote, target };
 }
 

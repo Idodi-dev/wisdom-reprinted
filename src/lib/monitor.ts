@@ -101,7 +101,7 @@ export function summarize({ problems, pulses, scores, stories, now }: { problems
     ...(problems.length ? problems.map((problem) => `Needs you: ${problem}`) : ['Nothing needs you.']),
     `${count(sum(pulses.map(votes)), 'story vote')} and ${count(sum(pulses.map(({ comments }) => comments)), 'comment')} so far.`,
     ...(top ? [`Most talked about: ${stories.find(({ id }) => id === top.story)?.question ?? top.story} (${count(votes(top), 'vote')}, ${count(top.comments, 'comment')})`] : []),
-    ...needsRecheck(scores).map(({ story, quote, fits, total }) => `Check this quote again: ${quote} in ${story}. Only ${fits} of ${total} readers say it fits.`),
+    ...needsRecheck(scores).map(({ story, quote, fits, total }) => `Check this quote again: ${quote} in ${story}. Only ${fits} of ${total} readers say it's relevant.`),
     '',
     'Stories still developing, the longest unchecked first:',
     ...moving.map((story) => `- ${story.id}, last checked ${count(age(story), 'day')} ago`),

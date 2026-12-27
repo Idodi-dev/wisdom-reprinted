@@ -16,5 +16,5 @@ try {
 writeFileSync('.scores.json', JSON.stringify(scores, null, 2));
 console.log(`${scores.length} quotes have reader scores.`);
 for (const { story, quote, fits, total } of needsRecheck(scores)) {
-  console.log(`Check again: ${quote} in ${story}. Only ${fits} of ${total} readers say it fits.`);
+  console.log(`Check again: ${quote} in ${story}. Only ${fits} of ${total} readers say it's relevant.`);
 }

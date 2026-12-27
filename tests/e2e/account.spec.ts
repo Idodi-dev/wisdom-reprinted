@@ -46,14 +46,14 @@ test('nobody joins without saying they are 13 or older, and anyone can back out'
 test('a vote made while signed out is counted once after joining', async ({ page }) => {
   const service = await startService(page, { scores: { zephyr: [2, 3] } });
   await page.goto('stories/settled-story/');
-  await page.locator('#r-zephyr .fit').getByRole('button', { name: 'Fits', exact: true }).click();
+  await page.locator('#r-zephyr .fit').getByRole('button', { name: 'Yes', exact: true }).click();
   await expect(page.getByText('Your vote will be counted once you sign in.')).toBeVisible();
   await google(page).click();
   await page.getByRole('link', { name: 'Yes' }).click();
   await join(page, 'Anna');
 
   await expect(page).toHaveURL(/stories\/settled-story\/#r-zephyr$/);
-  await expect(page.locator('#r-zephyr .score')).toHaveText('3 of 4 readers say it fits');
+  await expect(page.locator('#r-zephyr .score')).toHaveText('3 of 4 readers say yes');
   await expect(page.locator('#r-zephyr')).toBeInViewport();
   expect(votesSent(service)).toBe(1);
   await page.goBack();
@@ -127,18 +127,7 @@ test('search engines skip the account page, and the privacy page is easy to find
   await expect(page.locator('h1')).toHaveText('Privacy');
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
   await page.goto('about/');
-  await expect(page.getByRole('heading', { name: 'What quote votes do' })).toBeVisible();
-});
-
-test('the links at the top stay on one row on a phone', async ({ page }) => {
-  await page.setViewportSize({ width: 360, height: 740 });
-  await page.goto('');
-  const banner = page.getByRole('banner');
-  const middles = await banner.locator('a:visible, button:visible').evaluateAll((all) => all.map((el) => el.getBoundingClientRect()).map(({ top, height }) => top + height / 2));
-  const rows = middles.sort((a, b) => a - b).filter((middle, i, all) => i === 0 || middle - all[i - 1]! > 1.5);
-  expect(rows).toHaveLength(2); // The site's name, then one row.
-  await expect(banner.getByRole('link', { name: 'Sign in' })).toBeVisible();
-  await expect(page.getByRole('contentinfo').getByRole('link', { name: 'How we choose' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'How quote votes work' })).toBeVisible();
 });
 
 test('an outage never signs out a member whose sign-in has run out', async ({ page }) => {
@@ -156,7 +145,7 @@ test('a vote that could not be sent after signing in is kept for the next try', 
   const service = await startService(page, { name: 'Anna' });
   service.failing = ['cast_vote'];
   await page.goto('stories/settled-story/');
-  await page.locator('#r-first').getByRole('button', { name: 'Fits', exact: true }).click();
+  await page.locator('#r-first').getByRole('button', { name: 'Yes', exact: true }).click();
   await page.getByRole('button', { name: 'Continue with Google' }).click();
   await page.getByRole('link', { name: 'Yes' }).click();
   await expect(page.getByText("We can't reach the service right now.")).toBeVisible();

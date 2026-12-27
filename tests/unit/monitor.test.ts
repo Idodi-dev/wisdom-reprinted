@@ -73,7 +73,7 @@ test('the daily summary says what happened and what to look at', () => {
   expect(text).toContain('Needs you: Something has waited for you for more than a day.');
   expect(text).toContain('11 story votes and 3 comments so far.');
   expect(text).toContain('Most talked about: Question a? (10 votes, 3 comments)');
-  expect(text).toContain('Check this quote again: weak in a. Only 2 of 12 readers say it fits.');
+  expect(text).toContain("Check this quote again: weak in a. Only 2 of 12 readers say it's relevant.");
   expect(text).not.toContain('good');
   // Only stories that are still moving are checked again, the oldest first.
   expect(text.indexOf('a, last checked 6 days ago')).toBeLessThan(text.indexOf('c, last checked 1 day ago'));

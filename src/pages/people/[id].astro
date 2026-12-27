@@ -54,7 +54,7 @@ const entries = [...quotes.values()]
           <h2>{doc.title}, {doc.date}</h2>
           <blockquote>“{showKey(quote.key)}”</blockquote>
           <div class="used">
-            <h3>Read it in the story</h3>
+            <h3>{usedIn.length === 1 ? 'Story using this quote' : 'Stories using this quote'}</h3>
             <ul>{usedIn.map((story) => <li><a href={href(`/stories/${story.id}/#r-${quote.id}`)}>{story.question}</a></li>)}</ul>
           </div>
         </div>

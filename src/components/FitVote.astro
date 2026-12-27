@@ -6,10 +6,10 @@ interface Props {
 const { storyId, quoteId } = Astro.props;
 ---
 <div class="fit" data-story={storyId} data-quote={quoteId} data-pagefind-ignore>
-  <p class="ask" id={`fit-${quoteId}`}>Does this quote fit the story?</p>
+  <p class="ask" id={`fit-${quoteId}`}>Is this quote relevant?</p>
   <div class="answers" role="group" aria-labelledby={`fit-${quoteId}`}>
-    <button type="button" data-fits="true" aria-pressed="false">Fits</button>
-    <button type="button" data-fits="false" aria-pressed="false">Doesn't fit</button>
+    <button type="button" data-fits="true" aria-pressed="false">Yes</button>
+    <button type="button" data-fits="false" aria-pressed="false">No</button>
     <p class="score quiet"></p>
   </div>
   <p class="problem" hidden></p>

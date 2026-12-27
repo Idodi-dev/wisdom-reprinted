@@ -12,7 +12,7 @@ export function getStaticPaths() {
 const { topic } = Astro.props as { topic: Topic };
 const stories = newestFirst(getLibrary().stories.values()).filter((story) => story.topic === topic);
 ---
-<Base title={topic} description={`News stories about ${topic}, answered with proven quotes from influential Americans.`} tab={topic}>
+<Base title={topic} description={`News stories about ${topic}, answered with proven quotes from influential Americans.`} topic={topic}>
   <div class="wrap">
     <h1>{topic}</h1>
     <StoryList stories={stories} />

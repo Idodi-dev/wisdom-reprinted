@@ -215,16 +215,16 @@ function connect(area: HTMLElement) {
     const side = mySides()[story];
     if (comment.credited) row.append(make('span', { class: 'liked-by' }, 'Changed your mind'));
     else if (side && comment.status === 'shown') {
-      const changed = button('Changed my mind', () => {
+      const changed = button('This changed my mind', () => {
         const others = ([1, 2, 3] as Side[]).filter((other) => other !== side).map((other) => button(sides[other - 1]!, () => act(async () => {
           await call('credit_comment', { p_id: comment.id, p_side: other });
           movedTo(story, other);
           void refreshPulse();
           return `Your vote moved to "${sides[other - 1]}", and ${name} gets the credit.`;
         }, back)));
-        const back = swap(make('span', { class: 'ask' }, 'Where do you stand now?'), ...others, button('Cancel', () => { back(); changed.focus(); }));
+        const back = swap(make('span', { class: 'ask' }, 'What do you think now?'), ...others, button('Cancel', () => { back(); changed.focus(); }));
         others[0]!.focus();
-      }, { 'aria-label': `${name}'s comment changed my mind` });
+      }, { 'aria-label': `This changed my mind, ${name}'s comment` });
       row.append(changed);
     }
     if (comment.status === 'shown') {
@@ -241,7 +241,7 @@ function connect(area: HTMLElement) {
   function form(replyTo?: Comment) {
     const key = draftKey(replyTo?.id);
     const id = replyTo ? `reply-${replyTo.id}` : 'new-comment';
-    const label = make('label', { for: id }, replyTo ? `Reply to ${replyTo.name}` : 'What do you think?');
+    const label = make('label', { for: id }, replyTo ? `Reply to ${replyTo.name}` : 'Add a comment');
     const box = make('textarea', { id, maxlength: String(LIMIT), 'aria-describedby': `${id}-hint` });
     const problem = make('p', { class: 'problem', role: 'alert' });
     const send = make('button', { type: 'submit', class: 'main-button' }, replyTo ? 'Post reply' : 'Post comment');
@@ -264,7 +264,7 @@ function connect(area: HTMLElement) {
     };
     const showLabel = () => {
       const side = mySides()[story];
-      if (!replyTo) label.textContent = side ? `You voted "${sides[side - 1]}". Why?` : 'What do you think?';
+      if (!replyTo) label.textContent = side ? `You voted "${sides[side - 1]}". Why?` : 'Add a comment';
     };
     showAbout();
     showLabel();

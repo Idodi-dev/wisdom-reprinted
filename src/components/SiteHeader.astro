@@ -1,0 +1,154 @@
+---
+import { community } from '../lib/community/config.ts';
+import { getLibrary } from '../lib/content.ts';
+import type { Topic } from '../lib/schema.ts';
+import { activeTopics, href } from '../lib/site.ts';
+
+interface Props {
+  /** The topic this page belongs to. On a story, that is the story's topic. */
+  topic?: Topic | 'All stories';
+}
+const { topic } = Astro.props;
+const topics = [
+  { name: 'All stories', path: '/' },
+  ...activeTopics([...getLibrary().stories.values()]).map(({ name, slug }) => ({ name, path: `/topics/${slug}/` })),
+];
+const links = [
+  { name: 'People', path: '/people/' },
+  ...(community ? [{ name: 'Your matches', path: '/your-matches/' }] : []),
+  { name: 'About', path: '/about/' },
+  { name: 'Search', path: '/search/' },
+];
+const here = Astro.url.pathname;
+/** "page" on the page itself, and "true" on a page that belongs to it. */
+const current = (path: string, belongs: boolean) => (here === href(path) ? 'page' : belongs ? 'true' : undefined);
+---
+<header class="site-header">
+  <div class="top wrap">
+    <a class="wordmark" href={href('/')}>Wisdom Reprinted</a>
+    <button class="menu-button needs-js" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+  <nav aria-label="Main">
+    <ul class="bar wrap" id="menu">
+      <li>
+        <details class="topics">
+          <summary aria-current={topic && 'true'}>All stories<svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1.5 1.5 4.5 4.5 4.5-4.5" /></svg></summary>
+          <ul>{topics.map(({ name, path }) => <li><a href={href(path)} aria-current={current(path, name === topic)}>{name}</a></li>)}</ul>
+        </details>
+      </li>
+      {links.map(({ name, path }) => <li><a href={href(path)} aria-current={current(path, here.startsWith(href(path)))}>{name}</a></li>)}
+      {community && <li class="needs-js"><a href={href('/account/')} aria-current={current('/account/', false)}><span class="when-out">Sign in</span><span class="when-in">Account</span></a></li>}
+      <li class="needs-js">
+        <button class="theme" type="button" title="Switch to dark mode">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z" /></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M18.5 5.5l-1.4 1.4M6.9 17.1l-1.4 1.4" /></svg>
+          <span class="mode">Switch to dark mode</span>
+        </button>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.site-header')!;
+  const [topics, summary] = [header.querySelector('details')!, header.querySelector('summary')!];
+  const [menu, nav] = [header.querySelector<HTMLButtonElement>('.menu-button')!, header.querySelector('nav')!];
+
+  const isOpen = () => menu.getAttribute('aria-expanded') === 'true';
+  const openMenu = (open: boolean) => {
+    menu.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('open', open);
+    if (!open) topics.open = false;
+  };
+  menu.addEventListener('click', () => openMenu(!isOpen()));
+  // The list of topics closes when the reader goes on to something else.
+  document.addEventListener('click', (event) => { if (!topics.contains(event.target as Node)) topics.open = false; });
+  topics.addEventListener('focusout', ({ relatedTarget }) => { if (relatedTarget && !topics.contains(relatedTarget as Node)) topics.open = false; });
+  header.addEventListener('keydown', ({ key }) => {
+    if (key !== 'Escape') return;
+    if (topics.open) {
+      topics.open = false;
+      summary.focus();
+    } else if (isOpen()) {
+      openMenu(false);
+      menu.focus();
+    }
+  });
+  // Coming back with the Back button shows the page as it was left, so leave it closed.
+  addEventListener('pagehide', () => openMenu(false));
+
+  const root = document.documentElement;
+  const theme = header.querySelector<HTMLButtonElement>('.theme')!;
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : system.matches);
+  const label = () => {
+    theme.title = `Switch to ${isDark() ? 'light' : 'dark'} mode`;
+    theme.querySelector('.mode')!.textContent = theme.title;
+  };
+  theme.addEventListener('click', () => {
+    root.dataset.theme = isDark() ? 'light' : 'dark';
+    try {
+      localStorage.setItem('theme', root.dataset.theme);
+    } catch {}
+    label();
+  });
+  system.addEventListener('change', label);
+  label();
+</script>
+
+<style>
+  .top { display: flex; align-items: center; justify-content: center; gap: 1rem; padding-block: 1.15rem 0.7rem; }
+  /* Type printed twice, slightly out of line, like a second pass through the press. */
+  .wordmark { font: 800 clamp(1.4375rem, 1.15rem + 1.3vw, 2rem)/1.1 var(--sans); letter-spacing: -0.035em; color: var(--ink); text-decoration: none; text-shadow: 0.07em 0.06em 0 var(--mark); }
+  .wordmark:hover { color: var(--accent); }
+  .menu-button { display: none; }
+
+  /* Like the tabs on a set of index cards: the open one joins the color below it. */
+  nav { border-bottom: 3px solid var(--cover); }
+  ul { padding: 0; list-style: none; }
+  .bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem; }
+  .bar a, summary, .theme { display: flex; align-items: center; min-height: 2.5rem; padding: 0.45rem 0.95rem; border-radius: 0.5rem 0.5rem 0 0; color: var(--ink); font-size: 0.9375rem; line-height: 1.6; font-weight: 550; text-decoration: none; }
+  .bar a:hover, summary:hover, .theme:hover { background: var(--wash); }
+  .bar [aria-current], [open] > summary { background: var(--cover); color: var(--on-cover); }
+  .bar [aria-current] { font-weight: 700; }
+  .bar :focus-visible { outline-offset: -3px; }
+  .bar [aria-current]:focus-visible, [open] :focus-visible { outline-color: var(--on-cover); }
+
+  .topics { position: relative; }
+  summary { gap: 0.5rem; cursor: pointer; list-style: none; user-select: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary svg { width: 0.75rem; height: 0.5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  [open] > summary svg { transform: rotate(180deg); }
+  .topics ul { position: absolute; z-index: 3; top: 100%; left: 0; min-width: 13rem; padding: 0.4rem; background: var(--cover); border-radius: 0 0 0.6rem 0.6rem; box-shadow: 0 0.75rem 1.5rem rgb(18 20 23 / 0.25); }
+  .topics ul a { border-radius: 0.35rem; color: var(--on-cover); }
+  .topics ul a:hover { background: rgb(255 255 255 / 0.12); }
+  .topics ul [aria-current] { background: rgb(255 255 255 / 0.16); }
+
+  .theme { gap: 0.6rem; color: var(--quiet); }
+  .theme:hover { color: var(--ink); }
+  .theme svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .mode { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* The picture is what a press brings: the moon by day, the sun by night. */
+  .theme .sun, :global(:root[data-theme='dark']) .theme .moon { display: none; }
+  :global(:root[data-theme='dark']) .theme .sun { display: block; }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .theme .sun { display: block; }
+    :global(:root:not([data-theme='light'])) .theme .moon { display: none; }
+  }
+  :global(html:not([data-member])) .when-in, :global(html[data-member]) .when-out { display: none; }
+
+  @media (max-width: 48rem) { .bar a, summary, .theme { padding-inline: 0.6rem; } .bar { gap: 0; } }
+  /* On a phone the whole menu waits behind one button. Without JavaScript it stays open and wraps. */
+  @media (max-width: 40rem) {
+    :global(html[data-js]) .top { justify-content: space-between; padding-block: 0.65rem; }
+    :global(html[data-js]) .menu-button { display: block; min-height: 2.75rem; padding: 0.4rem 1rem; border: 1px solid var(--quiet); border-radius: 0.5rem; font-weight: 650; font-size: 0.9375rem; }
+    :global(html[data-js]) .menu-button[aria-expanded='true'] { background: var(--cover); border-color: var(--cover); color: var(--on-cover); }
+    :global(html[data-js]) .bar { display: block; padding-bottom: 0.75rem; }
+    :global(html[data-js]) nav:not(.open) .bar { display: none; }
+    :global(html[data-js]) .bar a, :global(html[data-js]) summary, :global(html[data-js]) .theme { width: 100%; min-height: 2.9rem; padding-inline: 0.75rem; border-radius: 0.4rem; font-size: 1.0625rem; }
+    :global(html[data-js]) summary { justify-content: space-between; }
+    :global(html[data-js]) .theme { color: var(--ink); }
+    :global(html[data-js]) .topics ul { position: static; margin: 0.25rem 0 0.4rem; border-radius: 0.5rem; box-shadow: none; }
+    :global(html[data-js]) .mode { position: static; width: auto; height: auto; clip-path: none; }
+  }
+</style>

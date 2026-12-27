@@ -96,7 +96,7 @@ test('a comment that changes a mind moves that vote and gets the credit', async 
   await signedIn(page);
   await open(page);
   await expect(page.locator('.stand [data-side="1"]')).toHaveText(/75%/);
-  await item(page, 'Consider this.').getByRole('button', { name: "Ben's comment changed my mind" }).click();
+  await item(page, 'Consider this.').getByRole('button', { name: "This changed my mind, Ben's comment" }).click();
   // The side they are already on isn't offered.
   await expect(item(page, 'Consider this.').locator('.choices button')).toHaveText(['Choose the second', 'Both have a point', 'Cancel']);
   await item(page, 'Consider this.').getByRole('button', { name: 'Choose the second' }).click();

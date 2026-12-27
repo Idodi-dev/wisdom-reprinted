@@ -1,5 +1,6 @@
 ---
 import { storyVoices } from '../lib/content.ts';
+import { BOTH } from '../lib/opinion.ts';
 import type { Story } from '../lib/schema.ts';
 
 interface Props {
@@ -7,7 +8,7 @@ interface Props {
 }
 const { story } = Astro.props;
 const speakers = Object.fromEntries(storyVoices(story).map(({ quote, person }) => [quote.id, person.name]));
-const sides = [...story.vote, 'Both have a point'];
+const sides = [...story.vote, BOTH];
 ---
 <section class="discussion" id="discussion" data-story={story.id} data-speakers={JSON.stringify(speakers)} data-sides={JSON.stringify(sides)} aria-labelledby="talk" data-pagefind-ignore>
   <h2 id="talk">Discussion</h2>

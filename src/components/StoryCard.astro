@@ -40,7 +40,7 @@ const titled = { 'aria-describedby': `story-${story.id}` };
     <div class="readers">
       {lead ? <Stand story={story} level={3} /> : <div class="bar needs-js" data-pulse={story.id}><OpinionBar sides={story.vote} /></div>}
       <div class="top-comment" data-top={story.id} hidden>
-        <h3>Readers' favorite comment</h3>
+        <h3>Top comment</h3>
         <a href={href(path)}><span class="words"></span></a>
         <p class="by quiet"></p>
       </div>

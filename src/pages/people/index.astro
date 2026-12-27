@@ -4,10 +4,10 @@ import Base from '../../layouts/Base.astro';
 import { speakers } from '../../lib/content.ts';
 import { href } from '../../lib/site.ts';
 ---
-<Base title="People" description="Everyone quoted on Wisdom Reprinted, from the oldest to the most recent.">
+<Base title="People we quote" description="Everyone quoted on Wisdom Reprinted, from the oldest to the most recent.">
   <div class="wrap">
-    <h1>People</h1>
-    <p class="intro">Everyone quoted on this site, oldest first. See <a href={href('/about/#who')}>who gets quoted</a> for the rules.</p>
+    <h1>People we quote</h1>
+    <p class="intro">Everyone quoted on this site, oldest first. <a href={href('/about/#who')}>See how we choose them</a>.</p>
     <ul>
       {speakers().map(({ person, quotes }) => (
         <li>

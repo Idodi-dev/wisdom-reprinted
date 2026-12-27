@@ -15,7 +15,7 @@ const paths = [
   'account/',
   'privacy/',
   'comment-rules/',
-  'your-side/',
+  'your-matches/',
 ];
 
 for (const path of paths) {
