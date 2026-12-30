@@ -1,0 +1,90 @@
+topic: Free Speech
+question: Should anyone pay to hear a president first?
+vote:
+  - Stop selling early access
+  - Allow selling early access
+eventDate: 2026-12-29
+checkedOn: 2026-12-30
+status: developing
+summary: >-
+  On December 29, 2026, a federal judge in New York ruled that a paid service giving
+  subscribers faster access to President Trump's Truth Social posts likely violates the
+  Constitution. Trump Media, which runs Truth Social, charges up to $100,000 a month.
+  The president is the sole beneficiary of a trust that owns about 41% of the company. The
+  judge has not yet ordered it to stop. The White House says it will appeal, and the
+  company calls the case wrong.
+background:
+  - heading: What is being sold
+    text: >-
+      Truth Social is a social media website. President Trump uses it as his main way to
+      speak to the public online, including to announce government decisions. In July 2026,
+      Trump Media announced Truth API, an automatic feed that sends posts from 10 leading
+      accounts, including the president's, straight to subscribers' computers. Anyone can
+      still read the posts for free, but subscribers get them sooner.
+  - heading: How much sooner
+    text: >-
+      That is disputed. The company says the head start is at most about 50 milliseconds,
+      a twentieth of a second. The groups that sued point to a report that the
+      typical gap was about 17 seconds. They say that matters to news outlets and to
+      computers that trade stocks automatically.
+  - heading: What the judge found
+    text: >-
+      Judge J. Paul Oetken ruled that the White House and the company act together here, so
+      the Constitution applies. He found that the two press groups that sued, The Intercept and the Freedom
+      of the Press Foundation, are likely to win their claims that the service denies them
+      equal access to government information. He saw no government interest in the
+      arrangement.
+  - heading: The other side
+    text: >-
+      The government and the company say this is a private business product. The company
+      says the posts are already public when subscribers get them, that many businesses sell
+      faster data feeds, and that it built this one partly to stop people copying its posts
+      without permission.
+  - heading: What happens next
+    text: >-
+      The service is still running. Both sides must file arguments by January 15, 2027,
+      about what an order should cover. The judge said it would be limited to government
+      announcements and would not stop the president from posting.
+sources:
+  - name: "U.S. District Court, Southern District of New York: the opinion (PDF, copy posted by Citizens for Responsibility and Ethics in Washington)"
+    url: https://www.citizensforethics.org/wp-content/uploads/2026/12/103-Opinion-and-Order-re-Def-MTD.pdf
+    kind: official
+  - name: "Trump Media's argument to the court (PDF, CourtListener)"
+    url: https://storage.courtlistener.com/recap/gov.uscourts.nysd.670362/gov.uscourts.nysd.670362.61.1.pdf
+    kind: official
+  - name: "CBS News: report on the ruling"
+    url: https://www.cbsnews.com/news/trump-truth-social-wall-street-ruling/
+    kind: news
+  - name: "Law Commentary: what the judge decided"
+    url: https://www.lawcommentary.com/articles/trump-truth-social-paid-access-unconstitutional
+    kind: news
+groups:
+  - heading: News belongs to everyone
+    replies:
+      - quote: jefferson-base-scramble
+        link: >-
+          What happens when some people hear government news before others? Jefferson
+          described buyers racing to profit from people who had not heard yet. His story is
+          about word leaking from Congress, not about a service sold openly to anyone who
+          pays.
+      - quote: madison-moneyed-few
+        link: >-
+          Who gains when following the government closely takes money and skill? This writer
+          warned that the few who could do it would profit at everyone else's expense. Faster
+          news for those who can pay raises a similar worry.
+      - quote: adams-conduct-of-rulers
+        link: >-
+          Does the public have an equal claim to know what its leaders say and do? Adams
+          called that knowledge a right of the people. The company answers that everyone can
+          still read the posts for free.
+      - quote: franklin-place-of-profit
+        link: >-
+          Should high office also be a way to make money? Franklin feared what that would
+          attract. Here the company that charges for early access is partly owned by a trust
+          that benefits the president.
+oneSidedNote: >-
+  The founders' record we found points one way: news of government, and public office,
+  should not become a source of private gain. The nearest case for the other side is
+  Alexander Hamilton's 1790 refusal to cut what speculators were owed. It defended buyers'
+  contracts, not selling government news, so we left it out.
+updates: []
