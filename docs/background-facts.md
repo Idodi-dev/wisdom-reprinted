@@ -20,3 +20,5 @@ The "What was happening then" notes come mostly from the quoted documents themse
 | F. Roosevelt, 1937 court plan | The Senate dropped it in July 1937; checked December 27, 2026 | [National Constitution Center](https://constitutioncenter.org/blog/how-fdr-lost-his-brief-war-on-the-supreme-court-2) |
 | Slotkin's bill (Jefferson, 1822) | It would not let justices be reappointed: each serves at most 18 years; checked December 27, 2026 | [Senator Slotkin's announcement](https://www.slotkin.senate.gov/2026/12/21/slotkin-introduces-legislation-to-reform-supreme-court-adding-term-limits-and-age-limits/) |
 | Franklin, the poor | Printed in the London Chronicle in 1766; checked December 29, 2026 | [Project Gutenberg, note before the essay](https://www.gutenberg.org/ebooks/40236) |
+| Franklin, salaries | The Convention postponed his idea without debate; checked December 30, 2026 | [Notes of the Convention, June 2](https://avalon.law.yale.edu/18th_century/debates_602.asp) |
+| Franklin, salaries | The Constitution pays the president; checked December 30, 2026 | [National Archives: the Constitution](https://www.archives.gov/founding-docs/constitution-transcript) |
