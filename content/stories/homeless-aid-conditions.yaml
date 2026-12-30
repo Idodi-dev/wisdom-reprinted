@@ -1,0 +1,104 @@
+topic: Society
+question: Should help for homeless people come with conditions?
+vote:
+  - Put treatment and work first
+  - Put permanent housing first
+eventDate: 2026-12-28
+checkedOn: 2026-12-29
+status: developing
+summary: >-
+  On December 28, 2026, the Trump administration asked the Supreme Court to let it change
+  how about $4 billion in homelessness grants is awarded. It wants more money for
+  temporary housing and services, and more weight on treatment and self-reliance. A judge
+  blocked key parts of the plan in November. The states, cities and nonprofit groups that
+  sued say it would pull support from permanent homes where people now live. The Supreme
+  Court has not yet decided.
+picture:
+  alt: "A long, curved office building with rows of square windows under a blue sky"
+  caption: "The headquarters of the Department of Housing and Urban Development in Washington, photographed in 2012."
+  credit: "Carol M. Highsmith, Library of Congress, public domain"
+  sourceName: Library of Congress
+  sourceUrl: "https://www.loc.gov/item/2013634100/"
+background:
+  - heading: The grants at stake
+    text: >-
+      The Department of Housing and Urban Development, known as HUD, runs the federal
+      government's largest program against homelessness. It is called the Continuum of
+      Care. Local governments and nonprofit groups compete for its grants, which pay for
+      housing and services.
+  - heading: Two approaches
+    text: >-
+      Since 2013, HUD has stressed an approach called Housing First. People get permanent,
+      subsidized housing without conditions attached.
+      In 2025, President Trump ordered an end to support for that approach. HUD calls its
+      replacement Treatment First.
+  - heading: What HUD wants
+    text: >-
+      HUD set aside $1.3 billion, about a third of the money, for temporary housing and
+      services such as job training and health care. It also wanted to favor programs that
+      require treatment or promote self-reliance. HUD says homelessness kept rising while
+      permanent housing grew, and that the old approach failed.
+  - heading: What the challengers say
+    text: >-
+      The groups say the new rules would undermine existing programs and could displace at
+      least 97,000 people. They say HUD ignored evidence that Housing First is effective.
+      In November, a federal judge ruled that some of the rules
+      broke the law and that others were not properly explained.
+  - heading: What happens next
+    text: >-
+      An appeals court refused on December 21 to pause the judge's order. The challengers
+      must answer the Supreme Court request by January 4, 2027. The appeals court will
+      hear arguments on February 11. Meanwhile, Congress has ordered that earlier grants
+      ending in early 2027 be renewed if new awards are not made by January 1.
+sources:
+  - name: "Supreme Court: the administration's request (PDF)"
+    url: https://www.supremecourt.gov/DocketPDF/26/26A921/438679/20261228093250603_HUD_v_NAEH_SCT_stay_file.pdf
+    kind: official
+  - name: "Supreme Court: the judge's November ruling, attached to the request (PDF)"
+    url: https://www.supremecourt.gov/DocketPDF/26/26A921/438679/20261228093321163_HUD_v_NAEH_stay_Appendix_file.pdf
+    kind: official
+  - name: "White House: the July 2025 executive order"
+    url: https://www.whitehouse.gov/presidential-actions/2025/07/ending-crime-and-disorder-on-americas-streets/
+    kind: official
+  - name: "SCOTUSblog: report on the request"
+    url: https://www.scotusblog.com/2026/12/trump-administration-asks-supreme-court-to-intervene-in-homelessness-funding-dispute/
+    kind: news
+  - name: "Courthouse News: report with both sides' statements"
+    url: https://www.courthousenews.com/trump-administration-pulls-supreme-court-into-funding-fight-over-homelessness-solutions
+    kind: news
+  - name: "Rhode Island Current: report on the November ruling"
+    url: https://rhodeislandcurrent.com/2026/11/23/ri-federal-judge-says-hud-overstepped-authority-in-latest-homelessness-funding-changes/
+    kind: news
+groups:
+  - heading: Help people stand alone
+    replies:
+      - quote: franklin-leading-out-of-poverty
+        link: >-
+          Can help that asks nothing keep people stuck? Franklin thought so, and supporters
+          of conditions raise a similar worry. He was writing about tax-funded aid to the
+          poor in England, in far harsher terms than most would use today.
+      - quote: roosevelt-relief-narcotic
+        link: >-
+          Is it enough to keep people fed and housed? Roosevelt said people also need
+          self-respect and work. His answer was government jobs for those able to work,
+          not treatment requirements.
+  - heading: Everyone needs a foothold
+    replies:
+      - quote: jefferson-little-portion-of-land
+        link: >-
+          Should everyone have a place of their own? Jefferson wanted as few as possible to
+          go without some land. He was thinking of land to work and live on, and he tied it
+          closely to having work.
+      - quote: roosevelt-necessitous-men
+        link: >-
+          Can people rebuild their lives without security first? Roosevelt said freedom
+          depends on it, and listed a decent home. He listed a job too, and did not say
+          which should come first.
+  - heading: Weigh both sides
+    replies:
+      - quote: lincoln-what-government-is-for
+        link: >-
+          When should government step in? Lincoln said it should do what people
+          cannot do, or cannot do so well, for themselves, and leave the rest alone. Today's two sides disagree about
+          what that means for someone without a home.
+updates: []

@@ -19,3 +19,4 @@ The "What was happening then" notes come mostly from the quoted documents themse
 | F. Roosevelt, 1938 | Spending was cut in 1937 in an effort to balance the budget | [Recession of 1937–1938](https://en.wikipedia.org/wiki/Recession_of_1937%E2%80%931938) |
 | F. Roosevelt, 1937 court plan | The Senate dropped it in July 1937; checked December 27, 2026 | [National Constitution Center](https://constitutioncenter.org/blog/how-fdr-lost-his-brief-war-on-the-supreme-court-2) |
 | Slotkin's bill (Jefferson, 1822) | It would not let justices be reappointed: each serves at most 18 years; checked December 27, 2026 | [Senator Slotkin's announcement](https://www.slotkin.senate.gov/2026/12/21/slotkin-introduces-legislation-to-reform-supreme-court-adding-term-limits-and-age-limits/) |
+| Franklin, the poor | Printed in the London Chronicle in 1766; checked December 29, 2026 | [Project Gutenberg, note before the essay](https://www.gutenberg.org/ebooks/40236) |
