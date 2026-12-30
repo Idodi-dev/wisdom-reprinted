@@ -3,16 +3,16 @@ question: Who decides when America goes to war?
 vote:
   - Congress must approve first
   - Presidents can act first
-eventDate: 2026-12-10
-checkedOn: 2026-12-25
+eventDate: 2026-12-28
+checkedOn: 2026-12-28
 status: developing
 summary: >-
-  The House voted 213-208 on December 10, 2026 to tell President Trump to pull U.S. forces
-  out of the war with Iran unless Congress approves it. Four Republicans voted yes with the
-  Democrats. The war began on February 28 with American and Israeli strikes that Congress
-  had not voted on. Both chambers passed a similar measure in June, but the White House said
-  it had no legal force. The new one would still need the Senate, which rejected another in
-  November.
+  On December 28, 2026, U.S. fighter jets struck a shipyard and military site in Havana,
+  Cuba, without a vote by Congress. President Trump says Cuba's drones and missiles were
+  the target and that Congress was told beforehand. Lawmakers disagree about whether he
+  needed their approval. They are already divided over the war with Iran: on December 10,
+  the House voted 213-208 to tell the president to pull U.S. forces out unless Congress
+  approves it.
 picture:
   alt: "A Navy jet takes off from the deck of an aircraft carrier at sea"
   caption: "A Navy jet leaves the aircraft carrier Abraham Lincoln on March 7, 2026, during the war with Iran."
@@ -20,6 +20,22 @@ picture:
   sourceName: Wikimedia Commons
   sourceUrl: "https://commons.wikimedia.org/wiki/File:Nimitz-class_aircraft_carrier_USS_Abraham_Lincoln_(CVN_72)_supports_Operation_Epic_Fury_(9556362).jpg"
 background:
+  - heading: The strike on Cuba
+    text: >-
+      Before dawn on December 28, F-35 jets hit sites at the port of Havana. Secretary of
+      State Marco Rubio said the target was a drone program that threatens national
+      security. Drones are aircraft with no pilot on board. Cuba denies having offensive
+      weapons to attack the United States, calls the strike unjustified and reports one
+      person hurt. The Associated Press reported that U.S. officials offered little
+      evidence of the threat.
+  - heading: The argument over Cuba
+    text: >-
+      Some Democrats call the strike illegal, and Senator Chuck Schumer, their Senate
+      leader, says Congress was not consulted. Senator Mike Lee, a Republican, asked why
+      Congress was not asked to approve it. Representative Carlos Giménez, a Florida
+      Republican, strongly supports it. In April, the Senate voted 51-47 to set aside a
+      proposal to bar military action against Cuba without approval from Congress.
+      Republicans said no fighting was under way.
   - heading: What the Constitution says
     text: >-
       The Constitution splits this power in two. Congress has the power to declare war,
@@ -35,13 +51,13 @@ background:
       the kind of measure the House just passed, which does not go to the president to
       sign. Administrations of both parties have argued that this part of the law is
       unconstitutional.
-  - heading: What each side says
+  - heading: Each side on Iran
     text: >-
       The White House says the president used his authority as commander in chief to
       protect Americans in the region. Opponents of the House measure say Iran is an
       urgent threat. Supporters say the Constitution leaves the choice to go to war to
       Congress, and that members should have to vote on it.
-  - heading: How the war has gone
+  - heading: The war with Iran
     text: >-
       On May 1, as the 60 days ran out, Trump told Congress that a ceasefire had ended
       the hostilities. In June, the House and Senate both passed a measure telling him to
@@ -52,6 +68,18 @@ background:
       forward on its yearly defense bill. Most Democrats voted no because it did not limit
       further strikes. Democrats take control of both chambers in January.
 sources:
+  - name: "NBC News: live report on the strike on Cuba"
+    url: https://www.nbcnews.com/world/cuba/live-blog/live-updates-us-launches-precision-strike-cuba-trump-rcna616709
+    kind: news
+  - name: "CBS News: live report on the strike on Cuba"
+    url: https://www.cbsnews.com/live-updates/cuba-trump-us-military-strikes-havana/
+    kind: news
+  - name: "ABC News and AP: the strike and Cuba's response"
+    url: https://abcnews.com/US/wireStory/trump-us-launched-strikes-cubas-drone-missile-program-139204916
+    kind: news
+  - name: "Al Jazeera: the April Senate vote on Cuba"
+    url: https://www.aljazeera.com/news/2026/4/29/us-senate-blocks-bid-to-stop-trump-using-military-against-cuba
+    kind: news
   - name: "Congressional Record: the House debate and vote, December 10"
     url: https://www.govinfo.gov/content/pkg/CREC-2026-12-10/html/CREC-2026-12-10-pt1-PgH6842-2.htm
     kind: official
@@ -123,4 +151,6 @@ oneSidedNote: >-
   disagreed, but all three said that starting a war is a choice for Congress. The strongest
   case we found for a president acting first comes from Franklin D. Roosevelt in 1941.
   Lincoln appears on both sides.
-updates: []
+updates:
+  - on: 2026-12-28
+    text: Added the U.S. strike on Cuba and the argument over whether Congress had to approve it.
