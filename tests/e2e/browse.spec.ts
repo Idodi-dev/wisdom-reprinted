@@ -177,6 +177,15 @@ test('search leaves out the hidden out-of-date notice', async ({ page }) => {
   await expect(page.getByText('Nothing on that yet.')).toBeVisible();
 });
 
+test('search shows words from the story, not the dates around its headline', async ({ page }) => {
+  await page.goto('search/');
+  await page.getByRole('searchbox').fill('settled');
+  const found = page.locator('.result:has(h2 a[href*="/stories/settled-story/"])');
+  await expect(found).toContainText('sample');
+  await expect(found).not.toContainText('Checked');
+  await expect(found).not.toContainText(/2026\. Is this/);
+});
+
 test('a search is still there when the reader comes back to it', async ({ page }) => {
   await page.goto('search/');
   await page.getByRole('searchbox').fill('zephyr');

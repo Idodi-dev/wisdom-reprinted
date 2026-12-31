@@ -1,19 +1,19 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getLibrary, newestFirst, speakers, storyVoices } from '../../lib/content.ts';
-import { BOTH } from '../../lib/opinion.ts';
+import { askOrder, BOTH } from '../../lib/opinion.ts';
 import { href, showKey } from '../../lib/site.ts';
 import Portrait from '../Portrait.astro';
 import Stand from '../Stand.astro';
 import StoryPicture from '../StoryPicture.astro';
 
-const stories = newestFirst(getLibrary().stories.values());
+const stories = askOrder(newestFirst(getLibrary().stories.values()));
 const data = stories.map((story) => ({
   id: story.id,
   vote: [...story.vote, BOTH],
   placed: storyVoices(story).map(({ person, side, quote }) => [person.id, side, quote.id]),
 }));
-/** Every place one person is quoted, newest story first. */
+/** Every place one person is quoted. */
 const quotesBy = (id: string) => stories.flatMap((story) => storyVoices(story).filter(({ person }) => person.id === id).map(({ quote }) => ({ story, quote })));
 ---
 <Base title="Your matches" description="Vote on today's stories and see which famous Americans' quotes match your views." noindex>
@@ -185,8 +185,8 @@ const quotesBy = (id: string) => stories.flatMap((story) => storyVoices(story).f
   .show-all { margin-top: 0.75rem; }
   .how, .record { margin-top: clamp(2.25rem, 5vw, 3.25rem); }
   .how p { max-width: 42rem; margin-top: 0.6rem; }
-  dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0 0; }
-  dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 1rem 1.1rem; background: var(--wash); border-radius: 0.6rem; }
+  dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); gap: 0.6rem; margin: 1rem 0 0; }
+  dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 1rem clamp(0.75rem, 3vw, 1.1rem); background: var(--wash); border-radius: 0.6rem; }
   dd { margin: 0; font-size: var(--size-h2); line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; }
   dt { font-size: var(--size-small); line-height: 1.3; color: var(--quiet); }
   .answers h3 { margin-top: 1.5rem; font-size: var(--size-large); font-weight: 750; }

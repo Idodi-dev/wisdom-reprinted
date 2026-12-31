@@ -5,8 +5,10 @@ interface Props {
 }
 const { href, class: className } = Astro.props;
 ---
-<a href={href} class={className} target="_blank" rel="noopener"><slot /><svg aria-hidden="true" viewBox="0 0 12 12" width="0.62em" height="0.62em"><path d="M3 1h8v8M11 1 1 11" fill="none" stroke="currentColor" stroke-width="1.8" /></svg><span class="vh"> (opens in a new tab)</span></a>
+<a href={href} class={className} target="_blank" rel="noopener"><slot /><span class="arrow" aria-hidden="true">&#8288;<svg viewBox="0 0 12 12" width="0.62em" height="0.62em"><path d="M3 1h8v8M11 1 1 11" fill="none" stroke="currentColor" stroke-width="1.8" /></svg></span><span class="vh"> (opens in a new tab)</span></a>
 
 <style>
+  /* With the invisible character before it, this keeps the arrow on the last word's line. */
+  .arrow { white-space: nowrap; }
   svg { margin-left: 0.3em; }
 </style>

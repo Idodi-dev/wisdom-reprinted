@@ -54,6 +54,10 @@ export interface Match {
   matching: string[];
   others: string[];
 }
+/** The order "Your matches" asks in. If only one side has quotes, a vote for the other matches nobody, so those stories come last. */
+export function askOrder<T extends { groups: unknown[] }>(stories: T[]): T[] {
+  return [...stories.filter(({ groups }) => groups.length > 1), ...stories.filter(({ groups }) => groups.length < 2)];
+}
 /** Fewer votes than this say too little to name anyone. */
 export const ENOUGH_VOTES = 3;
 

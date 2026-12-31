@@ -197,6 +197,12 @@ test('Your matches asks about one story at a time, and the faces that match ligh
   await expect(page.getByText('Story 2 of 2')).toBeVisible();
 });
 
+test('if the service is down, the box says that votes can\'t be shown', async ({ page }) => {
+  await startService(page, { down: true });
+  await page.goto('stories/settled-story/');
+  await expect(page.locator('#stand-settled-story .invite')).toHaveText("We can't show votes right now.");
+});
+
 test('a story can be skipped and comes around again', async ({ page }) => {
   await startService(page);
   await openMatches(page);

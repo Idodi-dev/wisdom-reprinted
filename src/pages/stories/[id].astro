@@ -59,7 +59,7 @@ const some = (number: number, thing: string) => `${number} ${thing}${number === 
   <section class="news hang wrap" aria-labelledby="news">
     <h2 id="news">The story</h2>
     <div>
-      {latest && <p class="changed"><When date={latest.on} verb="Updated" />. {latest.text}</p>}
+      {latest && <p class="changed" data-pagefind-ignore><When date={latest.on} verb="Updated" />. {latest.text}</p>}
       <p class="stale" data-status={story.status} data-checked-on={story.checkedOn} hidden data-pagefind-ignore>
         This story is still developing and may be out of date. Check the news sources below for the latest.
       </p>

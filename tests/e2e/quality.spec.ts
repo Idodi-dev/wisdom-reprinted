@@ -20,6 +20,23 @@ const paths = [
   'your-matches/',
 ];
 
+/** What doesn't fit on a narrow screen: the page itself, or words cut in two because their box is too small. */
+const doesNotFit = (page: Page) => page.evaluate(() => {
+  const found = document.documentElement.scrollWidth > innerWidth ? ['the page scrolls sideways'] : [];
+  const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, (node) => (node.parentElement!.checkVisibility() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP));
+  while (texts.nextNode()) {
+    for (const { index, 0: word } of texts.currentNode.textContent!.matchAll(/[\p{L}'’]{2,}/gu)) {
+      const range = document.createRange();
+      range.setStart(texts.currentNode, index);
+      range.setEnd(texts.currentNode, index + word.length);
+      if (new Set([...range.getClientRects()].map(({ top }) => top)).size > 1) found.push(`"${word}" is cut in two`);
+    }
+  }
+  return found;
+});
+/** A common small phone, and the narrowest one still in use. */
+const NARROW = [360, 320];
+
 for (const path of paths) {
   for (const colorScheme of ['light', 'dark'] as const) {
     test(`no accessibility problems in ${colorScheme} mode: /${path}`, async ({ page }) => {
@@ -30,10 +47,12 @@ for (const path of paths) {
     });
   }
 
-  test(`fits a phone without sideways scrolling: /${path}`, async ({ page }) => {
-    await page.setViewportSize({ width: 360, height: 740 });
+  test(`fits a phone: /${path}`, async ({ page }) => {
     expect((await page.goto(path))!.status()).toBe(200);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    for (const width of NARROW) {
+      await page.setViewportSize({ width, height: 740 });
+      expect.soft(await doesNotFit(page), `${width} px`).toEqual([]);
+    }
   });
 }
 
@@ -70,7 +89,7 @@ for (const path of [...paths, 'contact/', 'no-such-page/']) {
   });
 }
 
-test('what members and the owner use is easy to press on a phone', async ({ page }) => {
+test('what members and the owner use fits a phone and is easy to press', async ({ page }) => {
   await startService(page, {
     name: 'Anna', canReview: true, approved: true, sides: { 'settled-story': 1, 'developing-story': 2 },
     comments: [comment(1, 'A thought.'), comment(2, 'An answer.', { parent: 1 }), comment(3, 'My own.', { mine: true, name: 'Anna' })],
@@ -83,7 +102,34 @@ test('what members and the owner use is easy to press on a phone', async ({ page
     await page.goto(path);
     if (path.startsWith('stories')) await page.locator('#discussion').scrollIntoViewIfNeeded();
     await expect(page.getByText(ready).first()).toBeVisible();
+    await page.setViewportSize({ width: 390, height: 844 });
     expect.soft(await hardToPress(page), path).toEqual([]);
+    for (const width of NARROW) {
+      await page.setViewportSize({ width, height: 740 });
+      expect.soft(await doesNotFit(page), `${path} at ${width} px`).toEqual([]);
+    }
+  }
+});
+
+test('the arrow after an outside link never stands alone on a line', async ({ page }) => {
+  for (const path of ['misattributed/', 'stories/settled-story/']) {
+    await page.goto(path);
+    const alone = await page.evaluate(() => {
+      const links = [...document.querySelectorAll<HTMLElement>('main a[target="_blank"]')].filter((link) => link.checkVisibility() && link.querySelector('svg'));
+      const found = new Set<string>();
+      // Many widths, because where a line breaks depends on it. No line on the site is narrower than the first.
+      for (let width = 160; width <= 400; width += 4) {
+        for (const link of links) {
+          link.style.cssText = `display: block; width: ${width}px`;
+          const words = document.createRange();
+          words.selectNodeContents([...link.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent!.trim())!);
+          const [last, arrow] = [[...words.getClientRects()].at(-1)!, link.querySelector('svg')!.getBoundingClientRect()];
+          if (arrow.top > last.bottom) found.add(`${link.textContent} at ${width} px`);
+        }
+      }
+      return [links.length > 0, ...found];
+    });
+    expect(alone).toEqual([true]);
   }
 });
 

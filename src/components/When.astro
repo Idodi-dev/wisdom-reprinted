@@ -12,7 +12,7 @@ interface Props {
 const { date, updated, verb } = Astro.props;
 const full = formatDate(date);
 ---
-<time class="when" datetime={date} title={full} data-updated={updated} data-verb={verb}>{verb ? `${verb} ${full}` : full}</time>
+<time class="when" data-pagefind-ignore datetime={date} title={full} data-updated={updated} data-verb={verb}>{verb ? `${verb} ${full}` : full}</time>
 
 <script>
   import { freshness, when } from '../lib/site.ts';

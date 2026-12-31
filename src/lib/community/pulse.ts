@@ -45,7 +45,7 @@ export async function refreshPulse(): Promise<void> {
   try {
     pulses = await call<Pulse[]>('story_pulse', stories.size === 1 ? { p_story: [...stories][0] } : {});
   } catch {
-    for (const bar of bars) invite(bar, "We can't show votes right now");
+    for (const bar of bars) invite(bar, "We can't show votes right now.");
     return;
   }
   const of = (story: string | undefined) => pulses.find((pulse) => pulse.story === story);

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { agrees, answerFor, answersTo, bestMatches, matchVoices, shares, type Match, type StoryVoices } from '../../src/lib/opinion.ts';
+import { agrees, answerFor, answersTo, askOrder, bestMatches, matchVoices, shares, type Match, type StoryVoices } from '../../src/lib/opinion.ts';
 import { ago, listNames, shortName } from '../../src/lib/site.ts';
 import { buildThread, type Comment } from '../../src/lib/thread.ts';
 
@@ -12,6 +12,11 @@ describe('percentages', () => {
       expect(shares({ side1: a, side2: b, both: c }).reduce((x, y) => x + y)).toBe(100);
     }
   });
+});
+
+test('stories with quotes on both sides are asked about first, so a vote either way lights up a face', () => {
+  const story = (id: string, sides: number) => ({ id, groups: Array.from({ length: sides }, () => ({})) });
+  expect(askOrder([story('one-sided', 1), story('new', 2), story('old', 3)]).map(({ id }) => id)).toEqual(['new', 'old', 'one-sided']);
 });
 
 describe('the quotes that answer a vote', () => {
