@@ -1,5 +1,8 @@
 topic: Free Speech
 question: Should fake political videos have to carry a label?
+card: >-
+  A federal judge upheld most of a Vermont law that requires a label on some fake
+  political videos before elections.
 vote:
   - Require a label
   - Don't require a label
@@ -72,6 +75,11 @@ groups:
           raises that question in a new form.
   - heading: Let people judge
     replies:
+      - quote: franklin-truth-and-error
+        link: >-
+          If people hear every side, will the truth win? Franklin was confident it
+          would. Today's question is whether that still works when a fake looks
+          exactly like the real thing.
       - quote: madison-noxious-branches
         link: >-
           Could a rule against bad speech also hold back good speech? Madison
@@ -82,11 +90,6 @@ groups:
           Voters need to know how their leaders behave. That can be a reason to
           protect harsh speech about politicians. It can also be a reason to worry
           when a video shows something they never did.
-      - quote: franklin-truth-and-error
-        link: >-
-          If people hear every side, will the truth win? Franklin was confident it
-          would. Today's question is whether that still works when a fake looks
-          exactly like the real thing.
   - heading: Some of both
     replies:
       - quote: jefferson-press-confined-to-truth

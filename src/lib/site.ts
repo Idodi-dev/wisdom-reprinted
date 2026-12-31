@@ -1,4 +1,5 @@
-import { TOPICS, type Story, type Topic } from './schema.ts';
+import type { Story } from './schema.ts';
+import { TOPICS, type Topic } from './topics.ts';
 
 /** Where readers report errors. */
 export const ISSUES = 'https://github.com/Idodi-dev/wisdom-reprinted/issues';
@@ -18,6 +19,22 @@ export function isStale(status: string, checkedOn: string, now: Date): boolean {
 /** '2026-06-29' becomes 'June 29, 2026'. */
 export function formatDate(date: string): string {
   return new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(date));
+}
+
+/** A date the way people say it: 'yesterday', or the full date once it's more than a week ago. */
+export function when(date: string, now: Date): string {
+  const days = (Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.parse(date)) / DAY;
+  if (days <= 0) return 'today';
+  if (days === 1) return 'yesterday';
+  return days <= 7 ? `${days} days ago` : formatDate(date);
+}
+
+/** How new a story is: its latest update for a week, and otherwise the day it happened. */
+export function freshness(eventDate: string, updatedOn: string | undefined, now: Date): string {
+  const updated = updatedOn && updatedOn > eventDate ? when(updatedOn, now) : '';
+  if (updated && updated !== formatDate(updatedOn!)) return `Updated ${updated}`;
+  const happened = when(eventDate, now);
+  return happened[0]!.toUpperCase() + happened.slice(1);
 }
 
 /** Plain-text marks from the archives, shown as proper typography. The words never change. */
@@ -41,6 +58,16 @@ export function activeTopics(stories: Story[]): { name: Topic; slug: string }[] 
 /** The first few sentences of a summary. A single letter and a period, as in "U.S.", does not end one. */
 export function firstSentences(text: string, count: number): string {
   return text.split(/(?<=[.?!])(?<!\b[A-Z]\.)\s+/).slice(0, count).join(' ');
+}
+
+/** How many stories a page shows as cards before it turns to a plain list. */
+const CARDS = 7;
+
+/** Lay out stories that are sorted newest first. The newest one with a picture leads. */
+export function arrange(stories: Story[]): { lead: Story; cards: Story[]; older: Story[] } {
+  const newest = stories.slice(0, CARDS);
+  const lead = newest.find((story) => story.picture) ?? newest[0]!;
+  return { lead, cards: newest.filter((story) => story !== lead), older: stories.slice(CARDS) };
 }
 
 /** What to read next: the same topic first, then the newest. */

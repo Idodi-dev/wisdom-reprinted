@@ -1,5 +1,6 @@
 import { findPassage, wordCount } from './match.ts';
 import type { Library, Person, Quote, Story } from './schema.ts';
+import { firstSentences } from './site.ts';
 
 export interface Problem {
   level: 'error' | 'warning';
@@ -16,7 +17,10 @@ const MAX_PASSAGE = 330;
 const MAX_COPYRIGHTED = 60;
 const MAX_NOTE = 60;
 const MAX_HEADING = 5;
+const MAX_CARD = 25;
+const MAX_FIRST_QUOTE = 40;
 const DAY = 24 * 60 * 60 * 1000;
+const MONTH_AND_DAY = /\b(January|February|March|April|May|June|July|August|September|October|November|December) \d/;
 
 /** Check the editorial rules. Any error stops the site from being published. */
 export function validate(lib: Library, today: Date): Problem[] {
@@ -105,6 +109,14 @@ function checkStory(story: Story, lib: Library, today: Date, report: Report) {
   }
 
   if (!story.question.endsWith('?')) report('question', 'The headline must be a question.');
+  if (wordCount(story.card) > MAX_CARD) report('card', `The front page sentence is over ${MAX_CARD} words.`);
+  else if (!/[.?!]$/.test(story.card) || firstSentences(story.card, 1) !== story.card) report('card', 'The front page needs one full sentence.');
+  else if (MONTH_AND_DAY.test(story.card)) report('card', 'Leave the date out of the front page sentence. It already stands beside it.');
+  for (const { heading, replies: [first] } of story.groups) {
+    if (wordCount(lib.quotes.get(first!.quote)?.key ?? '') > MAX_FIRST_QUOTE) {
+      report('first-quote', `The first quote under "${heading}" is over ${MAX_FIRST_QUOTE} words. It's shown whole on the front page, so put a shorter one first.`);
+    }
+  }
   const length = wordCount(story.summary);
   if (length < 60 || length > 120) report('summary-length', `The summary is ${length} words; it must be 60 to 120.`);
   const background = story.background.reduce((total, part) => total + wordCount(part.text), 0);

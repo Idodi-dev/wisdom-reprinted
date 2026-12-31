@@ -1,8 +1,5 @@
 import { z } from 'astro/zod';
-
-/** In the order they appear on the site. */
-export const TOPICS = ['AI', 'Executive Power', 'Free Speech', 'Economy', 'World', 'Society'] as const;
-export type Topic = (typeof TOPICS)[number];
+import { TOPICS } from './topics.ts';
 
 const text = z.string().trim().min(1);
 
@@ -49,6 +46,8 @@ export const quoteSchema = z.strictObject({
 export const storySchema = z.strictObject({
   topic: z.enum(TOPICS),
   question: text,
+  /** The news in one sentence, for the front page. The date stands beside it, so it isn't repeated here. */
+  card: text,
   /** What readers choose between, in words as even as we can make them. The first goes with the first group of quotes
    *  below and the second with the second, so swapping them would swap everyone's votes. */
   vote: z.tuple([text, text]),
@@ -62,6 +61,7 @@ export const storySchema = z.strictObject({
   /** Plain-language background, for readers who are new to the subject. */
   background: z.array(z.strictObject({ heading: text, text })).min(1),
   sources: z.array(z.strictObject({ name: text, url: z.url(), kind: z.enum(['official', 'news']) })).min(1),
+  /** The first quote of each group is also the one shown on the front page and after a vote. */
   groups: z
     .array(z.strictObject({ heading: text, replies: z.array(z.strictObject({ quote: text, link: text })).min(1) }))
     .min(1),

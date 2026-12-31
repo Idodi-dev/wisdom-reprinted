@@ -57,6 +57,11 @@ describe('errors', () => {
       story(l).oneSidedNote = 'We found no opposing voice.';
     }],
     ['question', 'headline is not a question', (l) => (story(l).question = 'They should decide.')],
+    ['card', 'card sentence is over 25 words', (l) => (story(l).card = `${words(26)}.`)],
+    ['card', 'card has two sentences', (l) => (story(l).card = 'A court ruled. The case goes on.')],
+    ['card', 'card is not a full sentence', (l) => (story(l).card = 'A court ruling')],
+    ['card', 'card repeats the date beside it', (l) => (story(l).card = 'A court ruled on December 1 that it decides.')],
+    ['first-quote', 'the first quote of a side is too long to show whole', (l) => (quote(l, 'three').key = `the second key line. ${words(37)}`)],
     ['summary-length', 'summary is under 60 words', (l) => (story(l).summary = words(59))],
     ['summary-length', 'summary is over 120 words', (l) => (story(l).summary = words(121))],
     ['background-length', 'background is under 150 words', (l) => (story(l).background = [{ heading: 'H', text: words(149) }])],
@@ -98,6 +103,11 @@ describe('exact edges are allowed', () => {
   test.each<[string, (l: Library) => void]>([
     ['known 60, positive 36', (l) => Object.assign(voice(l).poll!, { known: 60, positive: 36 })],
     ['died exactly 50 years ago', (l) => (voice(l).died = 1976)],
+    ['25-word card', (l) => (story(l).card = `The U.S. ${words(23)}.`)],
+    ['40-word first quote, and a longer second one', (l) => {
+      quote(l, 'three').key = `the second key line. ${words(36)}`;
+      quote(l, 'two').key = `the second key line. ${words(60)}`;
+    }],
     ['60-word summary', (l) => (story(l).summary = words(60))],
     ['120-word summary', (l) => (story(l).summary = words(120))],
     ['150-word background', (l) => (story(l).background = [{ heading: 'H', text: words(150) }])],
