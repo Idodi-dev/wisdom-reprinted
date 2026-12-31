@@ -7,15 +7,16 @@ vote:
   - Congress must approve first
   - Presidents can act first
 eventDate: 2026-12-28
-checkedOn: 2026-12-28
+checkedOn: 2026-12-31
 status: developing
 summary: >-
   On December 28, 2026, U.S. fighter jets struck a shipyard and military site in Havana,
   Cuba, without a vote by Congress. President Trump says Cuba's drones and missiles were
-  the target and that Congress was told beforehand. Lawmakers disagree about whether he
-  needed their approval. They are already divided over the war with Iran: on December 10,
-  the House voted 213-208 to tell the president to pull U.S. forces out unless Congress
-  approves it.
+  the target. The White House has since sent Congress written notice, and Cuba has
+  broken off diplomatic relations. Lawmakers disagree about whether he needed their
+  approval. They are already divided over the war with Iran: on December 10, the House
+  voted 213-208 to tell the president to pull U.S. forces out unless Congress approves
+  it.
 picture:
   alt: "A Navy jet takes off from the deck of an aircraft carrier at sea"
   caption: "A Navy jet leaves the aircraft carrier Abraham Lincoln on March 7, 2026, during the war with Iran."
@@ -25,27 +26,26 @@ picture:
 background:
   - heading: The strike on Cuba
     text: >-
-      Before dawn on December 28, F-35 jets hit sites at the port of Havana. Secretary of
-      State Marco Rubio said the target was a drone program that threatens national
-      security. Drones are aircraft with no pilot on board. Cuba denies having offensive
-      weapons to attack the United States, calls the strike unjustified and reports one
-      person hurt. The Associated Press reported that U.S. officials offered little
-      evidence of the threat.
+      Before dawn on December 28, F-35 jets hit Havana's port. Secretary of State Marco
+      Rubio said the target was a drone program that threatens national security. Drones are
+      aircraft with no pilot on board. Cuba denies having offensive weapons to attack the
+      United States, calls the strike unjustified and reports one person hurt. It has cut
+      diplomatic ties and ordered American diplomats to leave. The Associated Press reported
+      that U.S. officials offered little evidence of the threat.
   - heading: The argument over Cuba
     text: >-
-      Some Democrats call the strike illegal, and Senator Chuck Schumer, their Senate
-      leader, says Congress was not consulted. Senator Mike Lee, a Republican, asked why
-      Congress was not asked to approve it. Representative Carlos Giménez, a Florida
-      Republican, strongly supports it. In April, the Senate voted 51-47 to set aside a
-      proposal to bar military action against Cuba without approval from Congress.
-      Republicans said no fighting was under way.
+      Most Democrats call the strike illegal and say Congress was not consulted. Most
+      Republicans back the president, though some, including Senator Mike Lee, have
+      questioned why Congress was not asked. The White House's written notice says the
+      president acted under his own constitutional authority as commander in chief. House
+      Democrats plan a vote to limit further action in January. In April, the Senate voted
+      51-47 to set aside a similar proposal.
   - heading: What the Constitution says
     text: >-
-      The Constitution splits this power in two. Congress has the power to declare war,
-      and it controls the money. The president is commander in chief of the armed
-      forces. It does not spell out everything a president may do before Congress acts.
-      Presidents of both parties have sent forces into combat without a declaration of
-      war.
+      The Constitution splits this power in two. Congress has the power to declare war, and
+      it controls the money. The president is commander in chief of the armed forces. It
+      does not spell out everything a president may do before Congress acts. Presidents of
+      both parties have sent forces into combat without declaring war.
   - heading: The 1973 law
     text: >-
       After Vietnam, Congress passed the War Powers Resolution. It says a president who
@@ -71,6 +71,15 @@ background:
       forward on its yearly defense bill. Most Democrats voted no because it did not limit
       further strikes. Democrats take control of both chambers in January.
 sources:
+  - name: "ABC News: the written notice to Congress on Cuba"
+    url: https://abcnews.com/Politics/white-house-sends-war-powers-notification-cuba-congress/story?id=139264663
+    kind: news
+  - name: "Roll Call: Democrats plan a vote on Cuba"
+    url: https://rollcall.com/2026/12/30/cuba-strike-adds-to-crowded-agenda-for-new-congress
+    kind: news
+  - name: "Al Jazeera: Cuba cuts diplomatic ties"
+    url: https://www.aljazeera.com/news/2026/12/28/cuba-warns-it-will-respond-forcefully-to-any-further-us-attacks
+    kind: news
   - name: "NBC News: live report on the strike on Cuba"
     url: https://www.nbcnews.com/world/cuba/live-blog/live-updates-us-launches-precision-strike-cuba-trump-rcna616709
     kind: news
@@ -155,5 +164,7 @@ oneSidedNote: >-
   case we found for a president acting first comes from Franklin D. Roosevelt in 1941.
   Lincoln appears on both sides.
 updates:
+  - on: 2026-12-31
+    text: Added that Cuba broke off diplomatic relations, the White House sent Congress written notice of the strike, and House Democrats plan a vote.
   - on: 2026-12-28
     text: Added the U.S. strike on Cuba and the argument over whether Congress had to approve it.
