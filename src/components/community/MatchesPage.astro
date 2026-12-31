@@ -22,50 +22,73 @@ const quotesBy = (id: string) => stories.flatMap((story) => storyVoices(story).f
       <h1>Your matches</h1>
       <p class="no-js">This page needs JavaScript.</p>
       <p class="answer needs-js" role="status"></p>
-      <div class="steps needs-js" aria-hidden="true"><span></span><span></span><span></span></div>
-      <p class="fine quiet needs-js" hidden>A quote matches when it is on the side you voted for. Nobody can say how these people would vote today.</p>
     </header>
 
-    <ol class="people needs-js" aria-label="People whose quotes match your votes">
+    <ul class="faces needs-js" aria-label="Everyone quoted here">
       {speakers().map(({ person }) => (
-        <li data-person={person.id} data-name={person.name} hidden>
-          <Portrait person={person} width="100%" />
-          <div>
-            <h2 class="name"><a href={href(`/people/${person.id}/`)}>{person.name}</a></h2>
-            <div class="meter" aria-hidden="true"><span></span></div>
-            <details>
-              <summary><span class="count"></span> <span class="see"><span class="when-closed">See quotes</span><span class="when-open">Hide quotes</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1.5 1.5 4.5 4.5 4.5-4.5" /></svg></span></summary>
-              <div class="matching">
-                <h3>Quotes that match</h3>
-                <ul>
-                  {quotesBy(person.id).map(({ story, quote }) => (
-                    <li data-quote={`${story.id}/${quote.id}`}>
-                      <blockquote>“{showKey(quote.key)}”</blockquote>
-                      <p class="quiet"><a href={href(`/stories/${story.id}/#r-${quote.id}`)}>{story.question}</a> <span class="voted"></span></p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div class="others" hidden>
-                <h3>Quotes that don't match</h3>
-                <ul></ul>
-              </div>
-            </details>
-          </div>
-        </li>
+        <li data-person={person.id}><Portrait person={person} width="100%" /><span class="vh">{person.name}<span class="state"></span></span></li>
       ))}
-    </ol>
-    <p class="needs-js"><button class="show-all" type="button" hidden>Show everyone</button></p>
+    </ul>
 
-    <section class="questions needs-js" aria-labelledby="questions">
-      <h2 id="questions">Vote on stories</h2>
-      {stories.map((story) => (
-        <div class="question">
-          <a href={href(`/stories/${story.id}/`)} tabindex="-1" aria-hidden="true"><StoryPicture story={story} sizes="(min-width: 48rem) 16rem, 100vw" /></a>
-          <Stand story={story} level={3}><a href={href(`/stories/${story.id}/`)}>{story.question}</a></Stand>
-        </div>
-      ))}
-    </section>
+    <div class="where needs-js">
+      <p class="place quiet"></p>
+      <button class="pass plain" type="button" hidden>Skip this one</button>
+      <button class="see plain" type="button" hidden>See your matches</button>
+      <button class="keep main-button" type="button" hidden>Keep voting</button>
+    </div>
+
+    {stories.map((story) => (
+      <div class="question needs-js" data-story={story.id} hidden>
+        <a href={href(`/stories/${story.id}/`)} tabindex="-1" aria-hidden="true"><StoryPicture story={story} sizes="(min-width: 48rem) 15rem, 100vw" /></a>
+        <Stand story={story}><a href={href(`/stories/${story.id}/`)}>{story.question}</a></Stand>
+      </div>
+    ))}
+
+    <div class="result needs-js" hidden>
+      <ol class="people" aria-label="People whose quotes match your votes">
+        {speakers().map(({ person }) => (
+          <li data-person={person.id} data-name={person.name} hidden>
+            <Portrait person={person} width="100%" />
+            <div>
+              <h2 class="name"><a href={href(`/people/${person.id}/`)}>{person.name}</a></h2>
+              <div class="meter" aria-hidden="true"><span></span></div>
+              <details>
+                <summary><span class="count"></span> <span class="toggle"><span class="when-closed">See quotes</span><span class="when-open">Hide quotes</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1.5 1.5 4.5 4.5 4.5-4.5" /></svg></span></summary>
+                <div class="matching">
+                  <h3>Quotes that match</h3>
+                  <ul>
+                    {quotesBy(person.id).map(({ story, quote }) => (
+                      <li data-quote={`${story.id}/${quote.id}`}>
+                        <blockquote>“{showKey(quote.key)}”</blockquote>
+                        <p class="quiet"><a href={href(`/stories/${story.id}/#r-${quote.id}`)}>{story.question}</a> <span class="voted"></span></p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div class="others" hidden>
+                  <h3>Quotes that don't match</h3>
+                  <ul></ul>
+                </div>
+              </details>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <button class="show-all plain" type="button" hidden>Show everyone</button>
+    </div>
+
+    <details class="votes fold needs-js" hidden>
+      <summary></summary>
+      <ul>
+        {stories.map((story) => (
+          <li data-story={story.id} hidden>
+            <p><a href={href(`/stories/${story.id}/`)}>{story.question}</a> <span class="choice"></span></p>
+            <button class="plain" type="button" aria-label={`Change your vote: ${story.question}`}>Change</button>
+          </li>
+        ))}
+      </ul>
+    </details>
+    <p class="device quiet needs-js" hidden>Your votes are saved on this device only. <a href={href('/account/')}>Sign in</a> to add them to the count.</p>
 
     <section class="record" aria-labelledby="record" hidden>
       <h2 id="record">Your comments</h2>
@@ -81,12 +104,9 @@ const quotesBy = (id: string) => stories.flatMap((story) => storyVoices(story).f
     </section>
 
     <section class="how needs-js" aria-labelledby="how">
-      <h2 id="how">How it works</h2>
-      <ul>
-        <li><strong>Every vote counts.</strong> The bar on each story shows how readers voted.</li>
-        <li><strong>Top comments get featured.</strong> Once three readers like it, the most liked comment on a story appears on the front page.</li>
-        <li><strong>You can change minds.</strong> When your comment does, that reader's vote moves and you get the credit.</li>
-      </ul>
+      <h2 id="how">How matching works</h2>
+      <p>A quote matches when it is on the side you voted for. If someone is quoted on both sides, only the quotes on your side count. A face lights up when more of that person's quotes match your votes than not.</p>
+      <p>Nobody can say how these people would vote today. This only compares your votes with their own words.</p>
     </section>
   </div>
 </Base>
@@ -100,60 +120,79 @@ const quotesBy = (id: string) => stories.flatMap((story) => storyVoices(story).f
   .wrap { max-width: 60rem; padding-block: clamp(1.75rem, 4vw, 3rem) 2rem; }
   header { text-align: center; max-width: 42rem; margin-inline: auto; }
   h1 { font: 800 clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem)/1.04 var(--sans); letter-spacing: -0.042em; text-wrap: balance; }
-  .answer { margin-top: 0.9rem; font-size: 1.25rem; line-height: 1.45; font-weight: 600; text-wrap: balance; }
-  .fine { margin-top: 0.6rem; text-wrap: balance; }
-  .steps { display: flex; justify-content: center; gap: 0.4rem; margin-top: 1rem; }
-  .steps[hidden], :global(html[data-js]) .no-js { display: none; }
-  .steps span { width: 3.5rem; height: 0.5rem; border-radius: 1rem; background: var(--line); }
-  .steps .done { background: var(--ink); }
-  .people { margin: 2.25rem 0 0; padding: 0; list-style: none; display: grid; gap: 1.75rem 2.5rem; align-items: start; }
+  .answer { margin-top: 0.7rem; font-size: var(--size-large); line-height: 1.45; font-weight: 600; text-wrap: balance; }
+  .answer:focus-visible { outline: none; }
+  :global(html[data-js]) .no-js { display: none; }
+
+  /* Faces start out gray. A vote lights up the people whose quotes agree with it. */
+  .faces { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.6rem; margin: clamp(1.1rem, 3vw, 2rem) 0 0; padding: 0; list-style: none; }
+  .faces li { border-radius: 0.3rem; filter: grayscale(1); opacity: 0.4; transition: filter 0.5s, opacity 0.5s; }
+  .faces .lit { filter: none; opacity: 1; outline: 3px solid light-dark(#4a5c38, #a3b98a); outline-offset: 1px; }
+  .faces :global(.portrait) { box-shadow: none; }
+  @media (min-width: 48rem) { .faces { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
+
+  .where { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; min-height: 2.75rem; margin-top: 0.9rem; }
+  .place { margin-right: auto; }
+  .plain { min-height: 2.75rem; padding: 0; color: var(--accent); font-size: var(--size-small); font-weight: 650; text-decoration: underline; text-underline-offset: 0.18em; }
+  .question { display: grid; gap: 1rem 1.75rem; margin-top: 0.25rem; }
+  .question :global(h2) { font-size: var(--size-h3); }
+  .question :global(h2 a) { color: inherit; text-decoration-color: var(--accent); }
+  .question :global(img) { aspect-ratio: 5 / 2; object-fit: cover; border-radius: 0.5rem; }
+  .question :global(.stand:focus) { outline: none; }
+  /* Here the next story is the answer to a vote, so the line about being first would only be in the way. */
+  .question :global(.state:not(:has(.results:not([hidden])))) { display: none; }
+  @media (min-width: 48rem) { .question { grid-template-columns: 15rem 1fr; align-items: start; } .question :global(img) { aspect-ratio: auto; } }
+
+  .votes { margin-top: clamp(1.75rem, 4vw, 2.5rem); }
+  .votes ul { margin: 0; padding: 0 0 0.6rem; list-style: none; }
+  .votes li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .votes li + li { border-top: 1px solid var(--line); }
+  .votes li p { padding-block: 0.5rem; line-height: 1.4; }
+  .choice { display: block; font-size: var(--size-small); font-weight: 650; }
+  .choice::before { content: ''; display: inline-block; width: 0.6rem; height: 0.6rem; margin-right: 0.4rem; border-radius: 50%; background: var(--side); }
+  .device { margin-top: 0.8rem; }
+
+  .people { margin: 1rem 0 0; padding: 0; list-style: none; display: grid; gap: 1.75rem 2.5rem; align-items: start; }
   .people > li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: 1.1rem; align-items: start; }
-  .people > li[hidden], .people [hidden] { display: none; }
   .people .best { grid-template-columns: clamp(4.5rem, 18vw, 9rem) minmax(0, 1fr); gap: clamp(1.1rem, 3vw, 2rem); padding: clamp(1.1rem, 3vw, 1.75rem); background: var(--wash); border-radius: 0.75rem; }
-  h2.name { margin: 0; font-size: 1.0625rem; line-height: 1.35; letter-spacing: normal; font-weight: 700; }
-  .best h2.name { font-size: clamp(1.5rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.1; letter-spacing: -0.03em; font-weight: 800; }
+  h2.name { margin: 0; font-size: var(--size-text); line-height: 1.35; letter-spacing: normal; font-weight: 700; }
+  .best h2.name { font-size: var(--size-h2); line-height: 1.1; letter-spacing: -0.03em; font-weight: 800; }
   .name a { color: inherit; text-decoration-color: var(--accent); }
   .meter { height: 0.5rem; margin-top: 0.45rem; background: var(--line); border-radius: 1rem; overflow: hidden; }
   .meter span { display: block; height: 100%; background: var(--accent); border-radius: 1rem; transition: width 0.5s ease; }
-  summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.1rem 0.75rem; min-height: 2.5rem; padding-block: 0.35rem; cursor: pointer; list-style: none; font-size: 0.9375rem; line-height: 1.5; }
-  .see { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--accent); font-weight: 650; }
+  .people summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.1rem 0.75rem; min-height: 2.75rem; padding-block: 0.35rem; cursor: pointer; list-style: none; font-size: var(--size-small); line-height: 1.5; }
+  .toggle { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--accent); font-weight: 650; }
   .when-open, [open] .when-closed { display: none; }
   [open] .when-open { display: inline; }
-  summary::-webkit-details-marker { display: none; }
-  summary:hover .see { text-decoration: underline; text-underline-offset: 0.18em; }
+  .people summary::-webkit-details-marker { display: none; }
+  summary:hover .toggle { text-decoration: underline; text-underline-offset: 0.18em; }
   summary svg { flex: none; width: 0.8rem; height: 0.55rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   [open] > summary svg { transform: rotate(180deg); }
-  details h3 { margin-top: 0.75rem; font-size: 0.9375rem; line-height: 1.4; font-weight: 700; color: var(--accent); }
-  details ul { margin: 0; padding: 0; list-style: none; }
-  details li { margin-top: 0.7rem; padding-left: 0.9rem; border-left: 3px solid var(--accent); }
+  .people h3 { margin-top: 0.75rem; font-size: var(--size-small); line-height: 1.4; font-weight: 700; color: var(--accent); }
+  .people ul { margin: 0; padding: 0; list-style: none; }
+  .people li li { margin-top: 0.7rem; padding-left: 0.9rem; border-left: 3px solid var(--accent); }
   .others li { border-color: var(--line); }
-  blockquote { font: 400 1.0625rem/1.45 var(--serif); }
-  details li .quiet { margin-top: 0.25rem; font-size: 0.875rem; line-height: 1.45; }
+  blockquote { font: 400 var(--size-text)/1.45 var(--serif); }
+  .people li .quiet { margin-top: 0.25rem; line-height: 1.45; }
   /* On a phone, the quotes get the full width under the portrait. */
   @media (max-width: 40rem) {
     .people > li, .people .best { grid-template-rows: auto 1fr; row-gap: 0.1rem; }
     .people > li > div { display: contents; }
     .people > li > :global(.portrait) { grid-row: 1 / span 2; }
     .people h2.name { align-self: end; }
-    details { grid-column: 1 / -1; margin-top: 0.4rem; }
+    .people details { grid-column: 1 / -1; margin-top: 0.4rem; }
   }
   @media (min-width: 48rem) { .people { grid-template-columns: 1fr 1fr; } .people .best { grid-column: 1 / -1; } }
-  .show-all { margin-top: 1rem; padding: 0.4rem 0; color: var(--accent); font-weight: 650; text-decoration: underline; text-underline-offset: 0.18em; }
-  h2 { margin-top: clamp(2.75rem, 6vw, 4rem); font-size: clamp(1.5rem, 1.3rem + 1vw, 2rem); line-height: 1.15; letter-spacing: -0.03em; font-weight: 800; }
+  .show-all { margin-top: 0.75rem; }
+  .how, .record { margin-top: clamp(2.25rem, 5vw, 3.25rem); }
+  .how h2, .record h2 { font-size: var(--size-h3); line-height: 1.2; letter-spacing: -0.025em; font-weight: 800; }
+  .how p { max-width: 42rem; margin-top: 0.6rem; }
   dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0 0; }
   dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 1rem 1.1rem; background: var(--wash); border-radius: 0.6rem; }
-  dd { margin: 0; font-size: 2.25rem; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; }
-  dt { font-size: 0.9375rem; line-height: 1.3; color: var(--quiet); }
-  .answers h3 { margin-top: 1.5rem; font-size: 1.125rem; font-weight: 750; }
-  .answers ul, .how ul { margin-top: 0.7rem; padding: 0; list-style: none; display: grid; gap: 0.8rem; }
+  dd { margin: 0; font-size: var(--size-h2); line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; }
+  dt { font-size: var(--size-small); line-height: 1.3; color: var(--quiet); }
+  .answers h3 { margin-top: 1.5rem; font-size: var(--size-large); font-weight: 750; }
+  .answers ul { margin-top: 0.7rem; padding: 0; list-style: none; display: grid; gap: 0.8rem; }
   .answers :global(li) { overflow-wrap: anywhere; }
-  .how ul { gap: 1.25rem 2rem; }
-  .how strong { display: block; }
-  @media (min-width: 48rem) { .how ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .question { display: grid; gap: 1rem 1.75rem; margin-top: 1.25rem; padding-top: 1.75rem; border-top: 1px solid var(--line); }
-  .question:first-of-type { border: 0; padding-top: 0; }
-  .question :global(h3 a) { color: inherit; text-decoration-color: var(--accent); }
-  .question :global(img) { border-radius: 0.5rem; }
-  @media (min-width: 48rem) { .question { grid-template-columns: 15rem 1fr; align-items: start; } }
-  @media (prefers-reduced-motion: reduce) { .meter span { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .meter span, .faces li { transition: none; } }
 </style>

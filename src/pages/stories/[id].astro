@@ -65,12 +65,12 @@ const some = (number: number, thing: string) => `${number} ${thing}${number === 
       </p>
       {story.background.map((part) => <><h3>{part.heading}</h3><p>{part.text}</p></>)}
       <div class="folds" data-pagefind-ignore>
-        <details>
+        <details class="fold">
           <summary>{some(sources.length, 'news source')}</summary>
           <ul>{sources.map((source) => <li><NewTabLink href={source.url}>{source.name}</NewTabLink></li>)}</ul>
         </details>
         {earlier.length > 0 && (
-          <details>
+          <details class="fold">
             <summary>{some(earlier.length, 'earlier update')}</summary>
             <ul>{earlier.map((update) => <li><p><time datetime={update.on}>{formatDate(update.on)}</time>: {update.text}</p></li>)}</ul>
           </details>
@@ -176,12 +176,7 @@ const some = (number: number, thing: string) => `${number} ${thing}${number === 
   .changed { padding-left: 0.9rem; border-left: 3px solid var(--accent); }
   .stale { margin-top: 1.25rem; padding: 0.8rem 1.1rem; background: var(--mark); border-radius: 0.5rem; font-weight: 600; }
   .news div > :nth-child(1 of :not([hidden])) { margin-top: 0; }
-  .folds { margin-top: 2rem; border-bottom: 1px solid var(--line); }
-  .folds details { border-top: 1px solid var(--line); }
-  .folds summary { display: flex; align-items: center; justify-content: space-between; min-height: 3rem; list-style: none; cursor: pointer; color: var(--accent); font-weight: 650; }
-  .folds summary::-webkit-details-marker { display: none; }
-  .folds summary::after { content: ''; width: 0.5rem; height: 0.5rem; margin: 0 0.4rem 0.25rem; border: solid; border-width: 0 2px 2px 0; rotate: 45deg; }
-  .folds [open] summary::after { margin-bottom: -0.25rem; rotate: 225deg; }
+  .folds { margin-top: 2rem; }
   .folds ul { padding-bottom: 0.9rem; font-size: var(--size-small); }
   .folds :global(a) { display: inline-block; padding-block: 0.65rem; }
   .folds li p { padding-block: 0.4rem; }

@@ -20,7 +20,6 @@ const { sides, names = true } = Astro.props;
 <style>
   .track { display: flex; gap: 2px; height: 0.625rem; border-radius: 1rem; overflow: hidden; }
   .track span { flex: 0 1 0; min-width: 4px; transition: flex-grow 0.5s ease; }
-  .track [hidden] { display: none; }
   [data-part='1'] { background: var(--side1); }
   [data-part='2'] { background: var(--side2); }
   [data-part='3'] { background: var(--side3); }

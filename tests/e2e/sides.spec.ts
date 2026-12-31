@@ -160,32 +160,115 @@ test('voting on the front page swaps the quote for one from each side', async ({
   await expect(lead.locator('.answer .label')).toHaveText(['Matches your vote', 'The other side']);
 });
 
-test('the matches page needs enough votes before it names anyone', async ({ page }) => {
-  await startService(page);
+/** The samples have two stories, one short of a match. This adds votes on stories that show no question. */
+const openMatches = async (page: Page, more: string[] = [], sides: Record<string, number> = {}) => {
+  if (more.length) {
+    await page.route('**/your-matches/', async (route) => {
+      const response = await route.fetch();
+      const added = more.map((id) => `{&quot;id&quot;:&quot;${id}&quot;,&quot;placed&quot;:[]},`).join('');
+      await route.fulfill({ response, body: (await response.text()).replace('data-stories="[', `data-stories="[${added}`) });
+    });
+  }
+  await page.addInitScript((votes) => { if (!localStorage.getItem('wisdom-sides')) localStorage.setItem('wisdom-sides', JSON.stringify(votes)); }, { ...Object.fromEntries(more.map((id) => [id, 1])), ...sides });
   await page.goto('your-matches/');
-  const answer = page.locator('.answer');
-  await expect(answer).toHaveText('Vote on 3 stories below to see your matches.');
-  await stand(page, 'settled-story').side(1).click();
-  await expect(answer).toHaveText('Vote on 2 more stories below to see your matches.');
-  await expect(page.locator('.people li:visible')).toHaveCount(0);
-  await expect(page.locator('.steps .done')).toHaveCount(1);
+};
+const question = (page: Page) => page.locator('.question').filter({ visible: true });
+
+test('Your matches asks about one story at a time, and the faces that match light up', async ({ page }) => {
+  await startService(page);
+  await openMatches(page);
+  await expect(question(page)).toHaveCount(1);
+  await expect(question(page).getByRole('link', { name: 'Is this the developing sample?' })).toBeVisible();
+  await expect(page.getByText('Story 1 of 2')).toBeVisible();
+  await expect(page.locator('.answer')).toHaveText('Vote on 3 stories to see whose quotes match your views.');
+  await expect(page.locator('.faces li')).toHaveCount(2);
+  await expect(page.locator('.faces .lit')).toHaveCount(0);
+
+  await stand(page, 'developing-story').side(1).click();
+  await expect(page.locator('.faces .lit')).toHaveText('James Madison matches');
+  await expect(page.locator('.answer')).toHaveText('Vote on 2 more stories to see whose quotes match your views.');
+  // The next story takes the same place, and the keyboard goes along.
+  await expect(question(page).getByRole('link', { name: 'Is this the settled sample?' })).toBeVisible();
+  await expect(question(page)).toHaveCount(1);
+  await expect(page.locator('#stand-settled-story')).toBeFocused();
+  await expect(page.getByText('Story 2 of 2')).toBeVisible();
+});
+
+test('a story can be skipped and comes around again', async ({ page }) => {
+  await startService(page);
+  await openMatches(page);
+  const skip = page.getByRole('button', { name: 'Skip this one' });
+  await skip.click();
+  await expect(question(page)).toContainText('settled sample');
+  await skip.click();
+  await expect(question(page)).toContainText('developing sample');
+  await stand(page, 'developing-story').side(3).click();
+  await expect(question(page)).toContainText('settled sample');
+  // This is the only one left.
+  await expect(skip).toBeHidden();
+});
+
+test('taking a vote back stays on the same story', async ({ page }) => {
+  await startService(page);
+  await openMatches(page, [], { 'developing-story': 1, 'settled-story': 2 });
+  await page.getByText('Your votes (2)').click();
+  await page.getByRole('button', { name: 'Change your vote: Is this the settled sample?' }).click();
+  await expect(stand(page).side(2)).toHaveAttribute('aria-pressed', 'true');
+  await stand(page).side(2).click();
+  await expect(page.locator('.answer')).toHaveText('Vote on 2 more stories to see whose quotes match your views.');
+  await page.waitForTimeout(900);
+  await expect(question(page)).toContainText('settled sample');
+});
+
+test('the third vote brings the result, and more votes can follow', async ({ page }) => {
+  await startService(page);
+  await openMatches(page, ['third', 'fourth']);
+  await stand(page, 'developing-story').side(1).click();
+  await expect(page.locator('.answer')).toHaveText('After 3 votes, your best match is James Madison.');
+  await expect(page.locator('.answer')).toBeFocused();
+  await expect(question(page)).toHaveCount(0);
+  const madison = page.locator('.people [data-person="james-madison"]');
+  await expect(madison).toBeVisible();
+
+  await page.getByRole('button', { name: 'Keep voting' }).click();
+  await expect(question(page)).toContainText('settled sample');
+  await expect(madison).toBeHidden();
+  await page.getByRole('button', { name: 'See your matches' }).click();
+  await expect(madison).toBeVisible();
+  await expect(question(page)).toHaveCount(0);
+});
+
+test('nobody is listed when their quotes say nothing about the votes', async ({ page }) => {
+  await startService(page);
+  await openMatches(page, ['third', 'fourth', 'fifth']);
+  await expect(page.locator('.answer')).toHaveText('No quotes here match your votes yet. Vote on more stories.');
+  await expect(page.locator('.people li').filter({ visible: true })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Show everyone' })).toBeHidden();
+});
+
+test('the result comes into view on a small phone', async ({ page }) => {
+  await startService(page);
+  await page.setViewportSize({ width: 360, height: 640 });
+  await openMatches(page, ['third', 'fourth']);
+  await stand(page, 'developing-story').side(3).scrollIntoViewIfNeeded();
+  await page.mouse.wheel(0, 200);
+  await stand(page, 'developing-story').side(1).click();
+  await expect(page.locator('.answer')).toHaveText('After 3 votes, your best match is James Madison.');
+  await expect(page.locator('.answer')).toBeInViewport({ ratio: 1 });
+  // Changing a vote from the list below brings its question back into view.
+  await page.getByText('Your votes (1)').click();
+  await page.getByRole('button', { name: 'Change your vote: Is this the developing sample?' }).click();
+  await expect(stand(page, 'developing-story').side(1)).toBeInViewport({ ratio: 1 });
 });
 
 test('each match shows which quotes agree with the reader, and which do not', async ({ page }) => {
   await startService(page);
-  // The samples stop one story short of a match, so this page gets a third one that has no quotes.
-  await page.route('**/your-matches/', async (route) => {
-    const response = await route.fetch();
-    const body = (await response.text()).replace('data-stories="[', 'data-stories="[{&quot;id&quot;:&quot;third&quot;,&quot;placed&quot;:[]},');
-    await route.fulfill({ response, body });
-  });
-  await page.addInitScript(() => localStorage.setItem('wisdom-sides', JSON.stringify({ third: 1, 'settled-story': 1 })));
-  await page.goto('your-matches/');
-  await stand(page, 'developing-story').side(1).click();
+  await openMatches(page, ['third'], { 'settled-story': 1, 'developing-story': 1 });
   await expect(page.locator('.answer')).toHaveText('After 3 votes, your best match is James Madison.');
+  await expect(page.getByRole('button', { name: 'Keep voting' })).toBeHidden();
 
   // The best match shows its quotes at once. The rest open when asked.
-  const madison = page.locator('[data-person="james-madison"]');
+  const madison = page.locator('.people [data-person="james-madison"]');
   await expect(madison.locator('summary')).toHaveText('4 of 6 quotes match your votes Hide quotes', { useInnerText: true });
   await expect(madison.locator('.matching li:visible')).toHaveCount(4);
   await expect(madison.locator('.others li:visible')).toHaveCount(2);
@@ -193,7 +276,7 @@ test('each match shows which quotes agree with the reader, and which do not', as
   await expect(quote.getByRole('link')).toHaveAttribute('href', '/wisdom-reprinted/stories/developing-story/#r-first');
   await expect(quote).toContainText('Is this the developing sample? You voted "Choose the first".');
 
-  const voice = page.locator('[data-person="modern-voice"]');
+  const voice = page.locator('.people [data-person="modern-voice"]');
   await expect(voice.locator('li:visible')).toHaveCount(0);
   await expect(voice.locator('.count')).toHaveText('0 of 2 quotes match your votes');
   await voice.getByText('See quotes').click();
@@ -207,10 +290,44 @@ test('each match shows which quotes agree with the reader, and which do not', as
   expect((await quote.boundingBox())!.width).toBeGreaterThan(270);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 
-  // Changing a vote moves the quotes to the other list.
+  // Changing a vote moves the quotes to the other list and brings the result back.
+  await page.getByText('Your votes (2)').click();
+  await page.getByRole('button', { name: 'Change your vote: Is this the settled sample?' }).click();
   await stand(page, 'settled-story').side(2).click();
   await expect(voice.locator('.count')).toHaveText('1 of 2 quotes match your votes');
   await expect(voice.locator('.matching li:visible')).toHaveText(/Is this the settled sample\? You voted "Choose the second"\./);
+});
+
+test('votes kept on this device are said to be, once for the whole page', async ({ page }) => {
+  await startService(page);
+  await openMatches(page);
+  const note = page.getByText('Your votes are saved on this device only.');
+  await expect(note).toBeHidden();
+  await stand(page, 'developing-story').side(1).click();
+  await expect(note).toHaveText('Your votes are saved on this device only. Sign in to add them to the count.');
+  await note.getByRole('link', { name: 'Sign in' }).click();
+  await expect(page).toHaveURL(/\/account\/$/);
+});
+
+test('Your matches explains matching in its own words, and nothing else', async ({ page }) => {
+  await startService(page);
+  await openMatches(page);
+  const how = page.getByRole('region', { name: 'How matching works' });
+  await expect(how).toContainText('A quote matches when it is on the side you voted for.');
+  await expect(how).toContainText('Nobody can say how these people would vote today.');
+  await expect(page.getByText('Top comments get featured')).toHaveCount(0);
+  await page.goto('about/');
+  await expect(page.getByRole('main')).not.toContainText('If someone is quoted on both sides');
+  await page.getByRole('main').getByRole('link', { name: 'Your matches' }).click();
+  await expect(how).toBeInViewport();
+});
+
+test('on a phone the faces stay in view while voting', async ({ page }) => {
+  await startService(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openMatches(page);
+  await expect(page.locator('.faces')).toBeInViewport({ ratio: 1 });
+  await expect(stand(page, 'developing-story').side(3)).toBeInViewport({ ratio: 1 });
 });
 
 test('a member sees what their comments did and who answered', async ({ page }) => {

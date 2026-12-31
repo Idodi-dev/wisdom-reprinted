@@ -35,6 +35,8 @@
 :root[data-theme='dark'] { color-scheme: dark; }
 
 *, *::before, *::after { box-sizing: border-box; }
+/* Hidden stays hidden, whatever layout an element has when it shows. */
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
@@ -70,6 +72,13 @@ footer p { max-width: 36rem; margin-inline: auto; text-wrap: balance; }
 .control:hover { background: var(--mark); }
 .control[aria-pressed='true'] { background: var(--accent); color: var(--paper); }
 @media (max-width: 58rem) { .control { min-height: 2.75rem; } }
+/* A line that opens to show more. */
+.fold { border-block: 1px solid var(--line); }
+.fold + .fold { border-top: 0; }
+.fold > summary { display: flex; align-items: center; justify-content: space-between; min-height: 3rem; list-style: none; cursor: pointer; color: var(--accent); font-weight: 650; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::after { content: ''; width: 0.5rem; height: 0.5rem; margin: 0 0.4rem 0.25rem; border: solid; border-width: 0 2px 2px 0; rotate: 45deg; }
+.fold[open] > summary::after { margin-bottom: -0.25rem; rotate: 225deg; }
 /* On a wide screen a section's heading hangs beside its text, so all headings line up, and so do all texts. */
 .hang > :not(h2) { max-width: 42rem; margin-top: 1rem; }
 @media (min-width: 70rem) {

@@ -84,10 +84,13 @@ export function bestMatches(matches: Match[]): Match[] {
   return first?.matching.length ? matches.filter(({ matching, others }) => matching.length === first.matching.length && others.length === first.others.length) : [];
 }
 
+/** Whether more of someone's quotes match the reader's votes than not. */
+export const agrees = ({ matching, others }: Match) => matching.length > others.length;
+
 /** The sentence at the top of "Your matches". */
 export function answerFor(votes: number, names: string[]): string {
   const missing = ENOUGH_VOTES - votes;
-  if (missing > 0) return `Vote on ${missing}${votes ? ' more' : ''} ${missing === 1 ? 'story' : 'stories'} below to see your matches.`;
+  if (missing > 0) return `Vote on ${missing}${votes ? ' more' : ''} ${missing === 1 ? 'story' : 'stories'} to see whose quotes match your views.`;
   if (!names.length) return 'No quotes here match your votes yet. Vote on more stories.';
   if (names.length > 5) return `${names.length} people are tied for your best match. Vote on more stories to narrow it down.`;
   return `After ${votes} votes, your best ${names.length === 1 ? 'match is' : 'matches are'} ${listNames(names)}.`;
