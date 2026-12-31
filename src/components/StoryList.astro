@@ -1,22 +1,38 @@
 ---
 import StoryCard from './StoryCard.astro';
+import StoryRows from './StoryRows.astro';
+import { getLibrary } from '../lib/content.ts';
 import type { Story } from '../lib/schema.ts';
-import { previewSide } from '../lib/site.ts';
+import { arrange, href, previewSides } from '../lib/site.ts';
 
+/** The newest stories as cards, then a way to the rest. */
 interface Props {
   stories: Story[];
+  /** Lead to the page with every story, instead of listing the older ones here. */
+  link?: boolean;
 }
-const [first, ...rest] = Astro.props.stories;
+const { stories, link = false } = Astro.props;
+const { lead, cards, older } = arrange(stories);
+/** Starting from the total changes which side is quoted each time a story is added. */
+const sides = previewSides([lead, ...cards], stories.length, (quote) => getLibrary().quotes.get(quote)!.person);
 ---
 <div class="stories">
-  <StoryCard story={first!} lead />
+  <StoryCard story={lead} lead side={sides[0]!} />
   <slot />
-  {rest.length > 0 && <div class="rest">{rest.map((story, i) => <StoryCard story={story} side={previewSide(story, i)} />)}</div>}
+  {cards.length > 0 && <div class="rest">{cards.map((story, i) => <StoryCard story={story} side={sides[i + 1]!} />)}</div>}
+  {link && <p class="all"><a class="main-button" href={href('/stories/')}>See all {stories.length} stories</a></p>}
 </div>
+{!link && older.length > 0 && <StoryRows stories={older} />}
 
 <style>
-  .stories { margin-top: clamp(1.5rem, 4vw, 2.75rem); display: grid; gap: clamp(1.5rem, 3vw, 2.25rem); }
+  .stories { --gap: clamp(1.5rem, 3vw, 2.25rem); margin-top: clamp(1.5rem, 4vw, 2.75rem); display: grid; gap: var(--gap); }
   .rest { display: grid; gap: inherit; }
+  /* Cards in a row share their lines: the news, the votes and the quote each start at the same height. */
+  @supports (grid-template-rows: subgrid) {
+    .rest { row-gap: 0; margin-bottom: calc(-1 * var(--gap)); }
+    .rest > :global(article) { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; margin-bottom: var(--gap); }
+  }
+  .all { text-align: center; }
   @media (min-width: 44rem) { .rest { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 66rem) { .rest { grid-template-columns: repeat(6, minmax(0, 1fr)); }
     .rest > :global(*) { grid-column: span 2; }

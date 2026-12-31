@@ -4,15 +4,18 @@ import NewTabLink from './NewTabLink.astro';
 import Portrait from './Portrait.astro';
 import { community } from '../lib/community/config.ts';
 import { getLibrary } from '../lib/content.ts';
-import { findPassage, segment, wordCount } from '../lib/match.ts';
+import { findPassage, segment } from '../lib/match.ts';
 import { href, showKey, showText } from '../lib/site.ts';
 
 interface Props {
   quoteId: string;
   link: string;
   storyId: string;
+  side: number;
+  /** The side's name, where the quotes of two sides take turns on a phone. */
+  sideName?: string;
 }
-const { quoteId, link, storyId } = Astro.props;
+const { quoteId, link, storyId, side, sideName } = Astro.props;
 const { quotes, documents, people } = getLibrary();
 const quote = quotes.get(quoteId)!;
 const doc = documents.get(quote.document)!;
@@ -24,12 +27,13 @@ const parts = quote.passage
 const fullDocument =
   doc.rights === 'copyrighted' ? doc.archiveUrl : href(`/documents/${doc.id}/?story=${storyId}#q-${quote.id}`);
 ---
-<article class="reply" id={`r-${quote.id}`}>
+<article class={`reply on${side}`} id={`r-${quote.id}`}>
+  {sideName && <p class="side" data-pagefind-ignore>{sideName}</p>}
   <header>
     <Portrait person={person} width="5rem" />
     <div>
       <p class="year" aria-hidden="true" data-pagefind-ignore>{doc.year}</p>
-      <h4 id={`s-${quote.id}`}><a href={href(`/people/${person.id}/`)}>{person.name}</a></h4>
+      <h4 id={`s-${quote.id}`}><a class="whole" href={href(`/people/${person.id}/`)}>{person.name}</a></h4>
       <p class="quiet">{doc.title}, {doc.date}</p>
     </div>
   </header>
@@ -43,45 +47,50 @@ const fullDocument =
     <h5>What was happening then</h5>
     <p>{quote.then}</p>
   </div>
-  {quote.passage && (
-    <details class="passage">
-      <summary data-pagefind-ignore>
-        <span class="when-closed">Read the full passage <span class="count">({wordCount(quote.passage)} words)</span></span>
-        <span class="when-open">Close passage</span>
-      </summary>
-      <div class="full">{parts.map((part) => part.ids.length ? <mark>{showText(part.text)}</mark> : showText(part.text))}</div>
-    </details>
-  )}
-  <p class="actions" data-pagefind-ignore>
-    <NewTabLink href={fullDocument}>Read the full document</NewTabLink>
-    <a href={`#r-${quote.id}`}>Link to this quote</a>
-    {community && <a class="discuss needs-js" href="#discussion" data-quote={quote.id}>Discuss this quote<span class="n"></span></a>}
-  </p>
-  {community && <FitVote storyId={storyId} quoteId={quote.id} />}
+  <div class="actions">
+    {quote.passage ? (
+      <details class="passage">
+        <summary class="control" data-pagefind-ignore>
+          <span class="when-closed">Read the full passage</span>
+          <span class="when-open">Close passage</span>
+        </summary>
+        <div class="full">{parts.map((part) => part.ids.length ? <mark>{showText(part.text)}</mark> : showText(part.text))}</div>
+        <p class="links" data-pagefind-ignore>
+          <NewTabLink href={fullDocument}>Read the full document</NewTabLink>
+          <a href={`#r-${quote.id}`}>Link to this quote</a>
+        </p>
+      </details>
+    ) : <NewTabLink class="control" href={fullDocument}>Read the full document</NewTabLink>}
+    {community && <a class="discuss control needs-js" href="#discussion" data-quote={quote.id} data-pagefind-ignore>Discuss<span class="vh"> this quote</span><span class="n"></span></a>}
+    {community && <FitVote storyId={storyId} quoteId={quote.id} />}
+  </div>
 </article>
 
 <style>
   .reply { scroll-margin-top: 4.5rem; max-width: var(--measure); }
-  header { display: flex; align-items: center; gap: 1.1rem; }
-  .year { margin-bottom: 0.4rem; font: 700 2.5rem/0.9 var(--serif); letter-spacing: -0.03em; color: var(--accent); text-shadow: 0.07em 0.06em 0 var(--mark); }
-  h4 { font-size: 1.0625rem; line-height: 1.35; font-weight: 700; }
-  h4 a { display: inline-block; padding-block: 0.1rem; color: inherit; text-decoration-color: var(--accent); }
+  header { position: relative; display: flex; align-items: center; gap: 1.1rem; }
+  .side { margin-bottom: 1.1rem; padding-top: 0.5rem; border-top: 0.3rem solid var(--side); font-size: var(--size-small); line-height: 1.4; font-weight: 700; }
+  /* On a computer each side has its own column, with its name at the top. */
+  @media (min-width: 58rem) { .side { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+  .year { margin-bottom: 0.4rem; font: 700 var(--size-h2)/0.9 var(--serif); letter-spacing: -0.03em; color: var(--accent); text-shadow: 0.07em 0.06em 0 var(--mark); }
+  h4 { font-size: var(--size-text); line-height: 1.35; font-weight: 700; }
+  h4 a { color: inherit; text-decoration-color: var(--accent); }
+  header:hover h4 a { text-decoration-thickness: 2px; }
   header .quiet { line-height: 1.4; }
-  blockquote { margin-top: 1.1rem; font: 400 clamp(1.4375rem, 1.2rem + 0.95vw, 1.8125rem)/1.34 var(--serif); letter-spacing: -0.01em; text-wrap: pretty; }
+  blockquote { margin-top: 1.1rem; font: 400 var(--size-h3)/1.36 var(--serif); letter-spacing: -0.01em; text-wrap: pretty; }
   .proof { margin-top: 0.75rem; font-weight: 600; }
-  h5 { font-size: 0.9375rem; line-height: 1.4; font-weight: 700; }
+  h5 { margin-bottom: 0.15rem; font-size: var(--size-small); line-height: 1.4; font-weight: 700; color: var(--quiet); }
   /* The connection to the news leads; the history supports it. */
-  .today { margin-top: 1.4rem; font-size: 1.1875rem; line-height: 1.5; font-weight: 500; }
-  .today h5 { color: var(--accent); margin-bottom: 0.2rem; }
-  .then { margin-top: 1.1rem; font-size: 0.9375rem; line-height: 1.6; color: var(--quiet); }
-  .passage { margin-top: 1.25rem; }
-  summary { display: inline-block; cursor: pointer; list-style: none; border: 1px solid var(--accent); border-radius: 2rem; padding: 0.45rem 1.1rem; color: var(--accent); font-weight: 600; font-size: 0.9375rem; }
+  .today { margin-top: 1.4rem; font-weight: 500; }
+  .today h5 { color: var(--accent); }
+  .then { margin-top: 1rem; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.75rem; margin-top: 1.25rem; }
+  .passage[open] { flex-basis: 100%; }
+  summary { list-style: none; }
   summary::-webkit-details-marker { display: none; }
-  summary:hover { background: var(--mark); }
-  .count { font-weight: 400; }
   .when-open, [open] .when-closed { display: none; }
   [open] .when-open { display: inline; }
-  .full { margin-top: 0.9rem; padding: 1.25rem 1.4rem; background: var(--paper); border-radius: 0.5rem; font: 400 1.125rem/1.68 var(--serif); white-space: pre-line; }
-  .actions :global(a) { padding-block: 0.2rem; }
-  .actions { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin-top: 1rem; font-size: 0.9375rem; }
+  .full { margin-top: 0.9rem; padding: 1.25rem 1.4rem; background: var(--paper); border-radius: 0.5rem; font: 400 var(--size-text)/1.7 var(--serif); white-space: pre-line; }
+  .links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 0.4rem; font-size: var(--size-small); }
+  .links :global(a) { padding-block: 0.65rem; }
 </style>

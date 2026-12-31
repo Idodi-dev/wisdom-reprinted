@@ -1,5 +1,8 @@
 topic: Economy
 question: How much debt should we leave the next generation?
+card: >-
+  The federal government owes about $40.8 trillion, close to the legal borrowing limit of
+  about $41.1 trillion.
 vote:
   - Allow more borrowing
   - Allow less borrowing
@@ -68,6 +71,11 @@ sources:
 groups:
   - heading: Borrowing has its uses
     replies:
+      - quote: kennedy-neither-good-nor-bad
+        link: >-
+          Is debt always a problem, or does it depend on what the money does?
+          Kennedy said no simple slogan settles it. The debt was shrinking next to
+          the economy when he said so, and now it is growing.
       - quote: madison-debts-for-the-unborn
         link: >-
           Is it fair to share the cost of something that future Americans will also
@@ -83,11 +91,6 @@ groups:
           Can a country grow its way out of debt? Roosevelt argued that rising
           incomes would bring in the money to repay it. Whether growth can keep up
           with the debt is still argued today.
-      - quote: kennedy-neither-good-nor-bad
-        link: >-
-          Is debt always a problem, or does it depend on what the money does?
-          Kennedy said no simple slogan settles it. The debt was shrinking next to
-          the economy when he said so, and now it is growing.
   - heading: Don't burden the future
     replies:
       - quote: jefferson-no-generation

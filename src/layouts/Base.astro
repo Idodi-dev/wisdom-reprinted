@@ -5,7 +5,7 @@ import '../styles/global.css';
 import ContactLink from '../components/ContactLink.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { community } from '../lib/community/config.ts';
-import type { Topic } from '../lib/schema.ts';
+import type { Topic } from '../lib/topics.ts';
 import { href } from '../lib/site.ts';
 
 interface Props {
@@ -51,15 +51,12 @@ const fullTitle = title ? `${title} | Wisdom Reprinted` : 'Wisdom Reprinted';
     <SiteHeader topic={topic} />
     <main id="content" data-pagefind-body={searchable || undefined}><slot /></main>
     <footer>
-      <div class="wrap">
-        <p>Every quote is checked word for word against its source. When history leans one way on a question, we say so. We never claim to know what a speaker would think of today's news.</p>
-        <p class="footer-links">
-          <a href={href('/about/')}>About</a>
-          <a href={href('/misattributed/')}>Wrongly credited quotes</a>
-          {community && <a href={href('/privacy/')}>Privacy</a>}
-          <ContactLink>Report an error</ContactLink>
-        </p>
-      </div>
+      <p class="footer-links wrap">
+        <a href={href('/about/')}>About</a>
+        <a href={href('/misattributed/')}>Wrongly credited quotes</a>
+        {community && <a href={href('/privacy/')}>Privacy</a>}
+        <ContactLink>Report an error</ContactLink>
+      </p>
     </footer>
   </body>
 </html>

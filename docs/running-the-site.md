@@ -2,7 +2,7 @@
 
 ## Every morning, about 15 minutes
 
-1. **Drafts.** Open the latest run of the [morning task](https://claude.ai/code/routines). For each new story, it ends with a private page that shows the story as the site would. Read it as a reader would, and open its sources. Then use the link at the top of the page to go to GitHub. Merge the pull request if you'd sign your name to the story, and close it if not. Merging publishes it. Small updates to older stories come in a second pull request.
+1. **Drafts.** Open the latest run of the [morning task](https://claude.ai/code/routines). For each new story, it ends with a private page that shows the story as the site would. Read it as a reader would, and open its sources. The top of the page also shows its sentence for the front page. Then use the link there to go to GitHub. Merge the pull request if you'd sign your name to the story, and close it if not. Merging publishes it. Small updates to older stories come in a second pull request.
 2. **Control panel.** On the site, open Account, then Control panel. Approve or remove what is waiting, reports first. Answer messages from your own email, then delete them, because the privacy page promises that.
 3. **Summary.** The same run ends with a short summary: votes, comments, quotes readers doubt, and stories to check again.
 

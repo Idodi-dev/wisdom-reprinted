@@ -147,7 +147,7 @@ describe('saved totals', () => {
       await db.admin('delete from auth.users where id = $1', [person]);
       await check();
     }
-  }, 30_000);
+  });
 
   test('credit that moves to another comment leaves the first one', async () => {
     const [anna, ben, cleo] = [await trusted(), await trusted(), await db.member()];

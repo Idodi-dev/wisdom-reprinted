@@ -92,18 +92,19 @@ test('a member can like a comment and take it back, but not like their own', asy
 });
 
 test('a comment that changes a mind moves that vote and gets the credit', async ({ page }) => {
-  const service = await startService(page, { name: 'Anna', sides: { 'settled-story': 1 }, totals: { 'settled-story': [2, 1, 0] }, comments: [comment(1, 'Consider this.')] });
+  const service = await startService(page, { name: 'Anna', sides: { 'settled-story': 1 }, totals: { 'settled-story': [5, 4, 0] }, comments: [comment(1, 'Consider this.')] });
   await signedIn(page);
   await open(page);
-  await expect(page.locator('.stand [data-side="1"]')).toHaveText(/75%/);
+  const vote = (side: number) => page.locator(`#stand-settled-story [data-side="${side}"]`);
+  await expect(vote(1)).toHaveText(/60%/);
   await item(page, 'Consider this.').getByRole('button', { name: "This changed my mind, Ben's comment" }).click();
   // The side they are already on isn't offered.
   await expect(item(page, 'Consider this.').locator('.choices button')).toHaveText(['Choose the second', 'Both have a point', 'Cancel']);
   await item(page, 'Consider this.').getByRole('button', { name: 'Choose the second' }).click();
   await expect(section(page).getByText('Your vote moved to "Choose the second", and Ben gets the credit.')).toBeFocused();
   await expect(item(page, 'Consider this.')).toContainText("Changed one reader's mind");
-  await expect(page.locator('.stand [data-side="2"]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('.stand [data-side="2"]')).toHaveText(/50%/);
+  await expect(vote(2)).toHaveAttribute('aria-pressed', 'true');
+  await expect(vote(2)).toHaveText(/50%/);
   expect(service.calls.find(({ name }) => name === 'credit_comment')!.args).toEqual({ p_id: 1, p_side: 2 });
 });
 
@@ -112,7 +113,7 @@ test('someone who has not voted is not asked whether their mind changed', async 
   await signedIn(page);
   await open(page);
   await expect(item(page, 'Consider this.').getByRole('button', { name: /changed my mind/ })).toHaveCount(0);
-  await page.locator('.stand [data-side="1"]').click();
+  await page.locator('#stand-settled-story [data-side="1"]').click();
   await expect(item(page, 'Consider this.').getByRole('button', { name: /changed my mind/ })).toBeVisible();
 });
 
@@ -283,7 +284,7 @@ test('if the service is down, the thread says so and can be tried again', async 
   const service = await startService(page, { down: true, comments: [comment(1, 'Sharp.')] });
   await open(page);
   await expect(section(page).getByText("We can't reach the service right now.")).toBeVisible();
-  await expect(page.locator('.stand .tally')).toHaveText("We can't show votes right now");
+  await expect(page.locator('#stand-settled-story')).toContainText("We can't show votes right now");
   service.down = false;
   await section(page).getByRole('button', { name: 'Try again' }).click();
   await expect(section(page).locator('.body')).toHaveText(['Sharp.']);

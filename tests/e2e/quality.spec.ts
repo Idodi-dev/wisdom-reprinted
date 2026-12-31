@@ -1,8 +1,10 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+import { comment, signedIn, startService } from './service.ts';
 
 const paths = [
   '',
+  'stories/',
   'stories/settled-story/#r-first',
   'documents/sample-paper/',
   'people/',
@@ -18,6 +20,23 @@ const paths = [
   'your-matches/',
 ];
 
+/** What doesn't fit on a narrow screen: the page itself, or words cut in two because their box is too small. */
+const doesNotFit = (page: Page) => page.evaluate(() => {
+  const found = document.documentElement.scrollWidth > innerWidth ? ['the page scrolls sideways'] : [];
+  const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, (node) => (node.parentElement!.checkVisibility() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP));
+  while (texts.nextNode()) {
+    for (const { index, 0: word } of texts.currentNode.textContent!.matchAll(/[\p{L}'’]{2,}/gu)) {
+      const range = document.createRange();
+      range.setStart(texts.currentNode, index);
+      range.setEnd(texts.currentNode, index + word.length);
+      if (new Set([...range.getClientRects()].map(({ top }) => top)).size > 1) found.push(`"${word}" is cut in two`);
+    }
+  }
+  return found;
+});
+/** A common small phone, and the narrowest one still in use. */
+const NARROW = [360, 320];
+
 for (const path of paths) {
   for (const colorScheme of ['light', 'dark'] as const) {
     test(`no accessibility problems in ${colorScheme} mode: /${path}`, async ({ page }) => {
@@ -28,10 +47,111 @@ for (const path of paths) {
     });
   }
 
-  test(`fits a phone without sideways scrolling: /${path}`, async ({ page }) => {
-    await page.setViewportSize({ width: 360, height: 740 });
+  test(`fits a phone: /${path}`, async ({ page }) => {
     expect((await page.goto(path))!.status()).toBe(200);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    for (const width of NARROW) {
+      await page.setViewportSize({ width, height: 740 });
+      expect.soft(await doesNotFit(page), `${width} px`).toEqual([]);
+    }
+  });
+}
+
+/** Everything that is hard to press on a phone: controls with less than 44 pixels of room, up and down, that aren't part of a sentence. */
+const hardToPress = (page: Page) => page.evaluate(() => {
+  const found: string[] = [];
+  for (const control of document.querySelectorAll<HTMLElement>('a[href], button, summary, input, select, textarea')) {
+    if (!control.checkVisibility({ visibilityProperty: true }) || control.getBoundingClientRect().right < 0) continue;
+    const sentence = control.closest<HTMLElement>('p, li, dd, h2, h3, label');
+    if (control.matches('a') && getComputedStyle(control).display === 'inline' && sentence && sentence.innerText.trim().length > control.innerText.trim().length + 3) continue;
+    control.scrollIntoView({ block: 'center' });
+    const box = control.getClientRects()[0]!;
+    const [x, y] = [box.left + Math.min(box.width / 2, 30), box.top + box.height / 2];
+    const answers = (up: number) => {
+      const at = document.elementFromPoint(x, y - up)?.closest('a, button, summary, input, select, textarea, label');
+      return at === control || (at instanceof HTMLLabelElement && at.control === control);
+    };
+    let room = 1;
+    for (const way of [1, -1]) for (let i = 1; i < 44 && answers(i * way); i++) room++;
+    if (room < 44) found.push(`${room}px: ${control.innerText.trim() || control.outerHTML.slice(0, 80)}`);
+  }
+  return found;
+});
+
+for (const path of [...paths, 'contact/', 'no-such-page/']) {
+  test(`everything is easy to press on a phone: /${path}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(path);
+    expect(await hardToPress(page)).toEqual([]);
+    if (path) return;
+    await page.getByRole('button', { name: 'Menu' }).click();
+    await page.getByRole('banner').getByText('All stories').first().click();
+    expect(await hardToPress(page)).toEqual([]);
+  });
+}
+
+test('what members and the owner use fits a phone and is easy to press', async ({ page }) => {
+  await startService(page, {
+    name: 'Anna', canReview: true, approved: true, sides: { 'settled-story': 1, 'developing-story': 2 },
+    comments: [comment(1, 'A thought.'), comment(2, 'An answer.', { parent: 1 }), comment(3, 'My own.', { mine: true, name: 'Anna' })],
+    queue: [{ id: 9, story: 'settled-story', quote: null, name: 'Ben', body: 'Hello', reason: 'new' }],
+    messages: [{ id: 1, body: 'A mistake.', reply_to: 'someone@example.com' }],
+  });
+  await signedIn(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const [path, ready] of [['account/', 'Signed in as Anna'], ['stories/settled-story/', 'A thought.'], ['your-matches/', 'Your votes (2)'], ['review/', 'Hello']] as const) {
+    await page.goto(path);
+    if (path.startsWith('stories')) await page.locator('#discussion').scrollIntoViewIfNeeded();
+    await expect(page.getByText(ready).first()).toBeVisible();
+    await page.setViewportSize({ width: 390, height: 844 });
+    expect.soft(await hardToPress(page), path).toEqual([]);
+    for (const width of NARROW) {
+      await page.setViewportSize({ width, height: 740 });
+      expect.soft(await doesNotFit(page), `${path} at ${width} px`).toEqual([]);
+    }
+  }
+});
+
+test('the arrow after an outside link never stands alone on a line', async ({ page }) => {
+  for (const path of ['misattributed/', 'stories/settled-story/']) {
+    await page.goto(path);
+    const alone = await page.evaluate(() => {
+      const links = [...document.querySelectorAll<HTMLElement>('main a[target="_blank"]')].filter((link) => link.checkVisibility() && link.querySelector('svg'));
+      const found = new Set<string>();
+      // Many widths, because where a line breaks depends on it. No line on the site is narrower than the first.
+      for (let width = 160; width <= 400; width += 4) {
+        for (const link of links) {
+          link.style.cssText = `display: block; width: ${width}px`;
+          const words = document.createRange();
+          words.selectNodeContents([...link.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent!.trim())!);
+          const [last, arrow] = [[...words.getClientRects()].at(-1)!, link.querySelector('svg')!.getBoundingClientRect()];
+          if (arrow.top > last.bottom) found.add(`${link.textContent} at ${width} px`);
+        }
+      }
+      return [links.length > 0, ...found];
+    });
+    expect(alone).toEqual([true]);
+  }
+});
+
+test('joining is easy on a phone', async ({ page }) => {
+  await startService(page);
+  await signedIn(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('account/');
+  await expect(page.getByLabel('Public name')).toBeVisible();
+  expect(await hardToPress(page)).toEqual([]);
+});
+
+for (const path of paths) {
+  test(`keeps to seven text sizes: /${path}`, async ({ page }) => {
+    await page.goto(path);
+    const sizes = await page.evaluate(() => {
+      const words = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, (node) => (node.textContent!.trim() && node.parentElement!.checkVisibility() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP));
+      const found = new Set<string>();
+      while (words.nextNode()) found.add(getComputedStyle(words.currentNode.parentElement!).fontSize);
+      return [...found];
+    });
+    expect(sizes.length, sizes.join(', ')).toBeLessThanOrEqual(7);
   });
 }
 

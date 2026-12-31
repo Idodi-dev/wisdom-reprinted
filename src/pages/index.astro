@@ -11,17 +11,14 @@ const stories = newestFirst(getLibrary().stories.values());
   <div class="wrap">
     <header>
       <h1>Latest stories</h1>
-      {community
-        ? <p>Vote on today's news, discuss it with other readers, and see what famous Americans said about the same questions.</p>
-        : <p>Read today's news, and see what famous Americans said about the same questions.</p>}
+      <p>Today's news, and what famous Americans said about the same questions.</p>
     </header>
-    <StoryList stories={stories}>{community && <SideTeaser />}</StoryList>
+    <StoryList stories={stories} link>{community && <SideTeaser />}</StoryList>
   </div>
 </Base>
 
 <style>
   .wrap { padding-block: clamp(1.5rem, 4vw, 2.75rem) 3rem; }
   header { max-width: 42rem; margin-inline: auto; text-align: center; }
-  h1 { font: 800 clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem)/1.04 var(--sans); letter-spacing: -0.042em; text-wrap: balance; }
-  header p { margin-top: 0.8rem; font-size: 1.125rem; text-wrap: balance; }
+  header p { margin-top: 0.8rem; font-size: var(--size-large); line-height: 1.45; text-wrap: balance; }
 </style>

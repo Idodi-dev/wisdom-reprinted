@@ -3,7 +3,7 @@ import { loadLibrary } from '../../src/lib/library.ts';
 import { openDatabase, type Database } from './database.ts';
 
 let db: Database;
-beforeAll(async () => { db = await openDatabase(); }, 30_000);
+beforeAll(async () => { db = await openDatabase(); });
 afterAll(() => db.close());
 
 const vote = (user: string | null, story: string, fits: boolean | null, quote = 'a-quote') =>

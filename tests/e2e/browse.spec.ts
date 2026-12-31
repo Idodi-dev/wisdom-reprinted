@@ -11,7 +11,7 @@ test('one menu holds every page, with the topics under All stories', async ({ pa
   await expect(menu(page).getByRole('link', { name: 'AI' })).toBeHidden();
   await stories(page).click();
   await expect(menu(page).locator('.topics a:visible')).toHaveText(['All stories', 'AI', 'Executive Power']);
-  await expect(menu(page).getByRole('link', { name: 'All stories' })).toHaveAttribute('aria-current', 'page');
+  await expect(menu(page).locator('.topics a[aria-current]')).toHaveText(['All stories']);
 
   await menu(page).getByRole('link', { name: 'AI' }).click();
   await expect(page).toHaveURL(/topics\/ai\/$/);
@@ -106,11 +106,39 @@ test('a wider voice shows the poll behind the choice, and a founder has none', a
   await expect(page.getByText('of Americans know the name')).toHaveCount(0);
 });
 
+test('a person page leads with the quotes, and the fine print follows them', async ({ page }) => {
+  const top = async (text: string | RegExp) => (await page.getByText(text).first().boundingBox())!.y;
+  await page.goto('people/modern-voice/');
+  const quotes = (await page.locator('main blockquote').last().boundingBox())!.y;
+  expect(await top('90% of Americans know the name')).toBeGreaterThan(quotes);
+  await page.goto('people/james-madison/');
+  const last = (await page.locator('main blockquote').last().boundingBox())!.y;
+  expect(await top(/^Portrait:/)).toBeGreaterThan(last);
+  expect(await top('One of the six founders')).toBeGreaterThan(last);
+});
+
+test('a portrait leads to its person, on the People page and beside a quote', async ({ page }) => {
+  for (const [path, area] of [['people/', page.getByRole('main').getByRole('listitem').filter({ hasText: 'James Madison' })], ['stories/settled-story/', page.locator('#r-first')]] as const) {
+    await page.goto(path);
+    // The name's link covers the portrait, so press the place, not the picture.
+    await area.locator('.portrait').first().click({ force: true });
+    await expect(page.locator('h1')).toHaveText('James Madison');
+  }
+});
+
+test('the promise about quotes is on the About page, not under every page', async ({ page }) => {
+  await page.goto('people/');
+  await expect(page.getByRole('contentinfo')).not.toContainText('word for word');
+  await page.goto('about/');
+  await expect(page.getByRole('main')).toContainText('word for word');
+  await expect(page.getByRole('main')).toContainText('We never claim to know which side a speaker would take today.');
+});
+
 test('search reaches words inside a closed passage and opens it', async ({ page }) => {
   await page.goto('');
   await page.getByRole('link', { name: 'Search' }).click();
   await page.getByRole('searchbox').fill('zephyr');
-  const results = page.locator('pagefind-results');
+  const results = page.locator('.results');
   await expect(results.getByRole('link', { name: 'Is this the settled sample?' })).toBeVisible();
   // Full documents would flood the results, so only stories and people are searched.
   await expect(results.locator('a[href*="/documents/"]')).toHaveCount(0);
@@ -123,22 +151,57 @@ test('search reaches words inside a closed passage and opens it', async ({ page 
 });
 
 test('search never shows one side\'s heading under a speaker from the other side', async ({ page }) => {
-  // The headings are left out of the search index, so searching for one finds only near matches.
   await page.goto('search/');
   await page.getByRole('searchbox').fill('argument');
-  await expect(page.locator('.result mark').first()).toBeVisible();
-  await expect(page.locator('.result mark', { hasText: /argument/i })).toHaveCount(0);
+  await expect(page.getByText('Nothing on that yet.')).toBeVisible();
 });
 
-test('a search with no results says so', async ({ page }) => {
+test('a word that is nowhere on the site finds nothing, not words that look like it', async ({ page }) => {
   await page.goto('search/');
   await expect(page.getByText('Search needs JavaScript')).toBeHidden();
-  await page.getByRole('searchbox').fill('qwertyuiop');
-  await expect(page.getByRole('main').getByText('No results for qwertyuiop')).toBeVisible();
+  await page.getByRole('searchbox').fill('sample');
+  await expect(page.locator('.result').first()).toBeVisible();
+  // "The" is on every page, and the search tool offers it to anyone who types "theory".
+  for (const word of ['qwertyuiop', 'theory', 'sample theory']) {
+    await page.getByRole('searchbox').fill(word);
+    await expect(page.getByText('Nothing on that yet.')).toBeVisible();
+    await expect(page.locator('.result')).toHaveCount(0);
+  }
+  await page.getByRole('link', { name: 'see all stories' }).click();
+  await expect(page.locator('h1')).toHaveText('All stories');
+});
+
+test('search leaves out the hidden out-of-date notice', async ({ page }) => {
+  await page.goto('search/');
+  await page.getByRole('searchbox').fill('latest');
+  await expect(page.getByText('Nothing on that yet.')).toBeVisible();
+});
+
+test('search shows words from the story, not the dates around its headline', async ({ page }) => {
+  await page.goto('search/');
+  await page.getByRole('searchbox').fill('settled');
+  const found = page.locator('.result:has(h2 a[href*="/stories/settled-story/"])');
+  await expect(found).toContainText('sample');
+  await expect(found).not.toContainText('Checked');
+  await expect(found).not.toContainText(/2026\. Is this/);
+});
+
+test('a search is still there when the reader comes back to it', async ({ page }) => {
+  await page.goto('search/');
+  await page.getByRole('searchbox').fill('zephyr');
+  await page.getByRole('link', { name: 'Is this the settled sample?' }).click();
+  await expect(page.locator('h1')).toHaveText('Is this the settled sample?');
+  await page.goBack();
+  await expect(page.getByRole('searchbox')).toHaveValue('zephyr');
+  await expect(page.getByRole('link', { name: 'Is this the settled sample?' })).toBeVisible();
 });
 
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
+  test('a story shows its full date', async ({ page }) => {
+    await page.goto('');
+    await expect(page.locator('.stories .when')).toHaveText(['December 1, 2026', 'November 1, 2026']);
+  });
   test('the search page points to the topics instead', async ({ page }) => {
     await page.goto('search/');
     await expect(page.getByText('Search needs JavaScript')).toBeVisible();
@@ -166,29 +229,63 @@ test('a mistyped address leads back to the stories', async ({ page }) => {
   expect((await page.goto('no-such-page/'))!.status()).toBe(404);
   await expect(page.locator('h1')).toHaveText('Page not found');
   await page.getByRole('main').getByRole('link', { name: 'See all stories' }).click();
-  await expect(page.locator('h1')).toHaveText('Latest stories');
+  await expect(page.locator('h1')).toHaveText('All stories');
 });
 
-test('the newest story leads the home page and the rest are shorter', async ({ page }) => {
+test('the page with all stories lists every one, month by month', async ({ page }) => {
+  await page.goto('');
+  await stories(page).click();
+  await menu(page).getByRole('link', { name: 'All stories' }).click();
+  await expect(page.locator('h1')).toHaveText('All stories');
+  await expect(menu(page).locator('[aria-current="page"]')).toHaveText('All stories');
+  await expect(page.locator('main h2')).toHaveText(['December 2026', 'November 2026']);
+  await expect(page.locator('main li')).toHaveText([/^AI\s*December 1\s*Is this the developing sample\?$/, /^Executive Power\s*November 1\s*Is this the settled sample\?$/]);
+  await page.getByRole('main').getByRole('link', { name: 'Is this the settled sample?' }).click();
+  await expect(page).toHaveURL(/stories\/settled-story\/$/);
+});
+
+test('each card has one sentence, one whole quote and one link', async ({ page }) => {
   await page.goto('');
   const cards = page.locator('.stories article');
   await expect(cards).toHaveCount(2);
-  await expect(cards.nth(0).locator('blockquote')).toHaveCount(2);
-  await expect(cards.nth(1).locator('blockquote')).toHaveCount(1);
-  await expect(cards.nth(0)).toContainText('simply adds a few more words');
-  await expect(cards.nth(1)).not.toContainText('simply adds a few more words');
+  await expect(cards.nth(0)).toHaveClass(/lead/);
+  await expect(cards.nth(0)).toContainText('A sample court made a sample ruling for these tests.');
+  await expect(cards.nth(0).getByRole('link')).toHaveText(['Is this the developing sample?', 'Read the story']);
+  await expect(cards.nth(1)).toContainText('Another sample court settled the matter for good.');
+  await expect(cards.nth(1).getByRole('link')).toHaveText(['Is this the settled sample?']);
+  for (const card of await cards.all()) {
+    await expect(card).not.toContainText('simply adds a few more words');
+    await expect(card.locator('blockquote:visible')).toHaveCount(1);
+  }
   // Each card shows its picture. A story without one gets the drawing of a newspaper.
   for (const picture of await cards.locator('.picture img').all()) await expect.poll(() => picture.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
 });
 
-test('every card has a link straight to its quotes', async ({ page }) => {
+test('pressing anywhere on a card opens its story', async ({ page }) => {
+  for (const [name, part] of [['settled', 'figcaption'], ['settled', '.picture'], ['developing', '.picture']] as const) {
+    await page.goto('');
+    const spot = page.locator('article', { hasText: `${name} sample` }).locator(part).first();
+    await spot.scrollIntoViewIfNeeded();
+    const place = (await spot.boundingBox())!;
+    await page.mouse.click(place.x + place.width / 2, place.y + place.height / 2);
+    await expect(page).toHaveURL(new RegExp(`stories/${name}-story/$`));
+  }
+});
+
+test('the front page leads on to every story', async ({ page }) => {
   await page.goto('');
-  const links = page.getByRole('main').getByRole('link', { name: 'Read 4 quotes from both sides' });
-  await expect(links).toHaveCount(2);
-  await expect(links.nth(1)).toHaveAccessibleDescription('Is this the settled sample?');
-  await links.nth(1).click();
-  await expect(page).toHaveURL(/stories\/settled-story\/#past$/);
-  await expect(page.getByRole('heading', { name: 'Quotes from history' })).toBeInViewport();
+  await page.getByRole('main').getByRole('link', { name: 'See all 2 stories' }).click();
+  await expect(page.locator('h1')).toHaveText('All stories');
+});
+
+test('dates are said the way people say them, and stay right without a rebuild', async ({ page }) => {
+  const dates = page.locator('.stories .when');
+  await page.clock.setFixedTime(new Date('2026-12-02T12:00:00'));
+  await page.goto('topics/executive-power/');
+  await expect(dates).toHaveText(['Updated yesterday']);
+  await page.clock.setFixedTime(new Date('2026-12-10T12:00:00'));
+  await page.goto('');
+  await expect(dates).toHaveText(['Updated today', 'November 1, 2026']);
 });
 
 test('the people page lists everyone quoted, oldest first', async ({ page }) => {
@@ -213,12 +310,41 @@ test('a portrait loads and is credited, and a person without one still has a ful
   await expect(page.locator('h1')).toHaveText('Modern Voice');
 });
 
+test('nothing shows below a portrait', async ({ page }) => {
+  for (const width of [360, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const path of ['', 'stories/settled-story/', 'people/']) {
+      await page.goto(path);
+      const strips = await page.locator('.portrait:visible').evaluateAll((all) => all.map((each) => Math.round(each.getBoundingClientRect().height - each.querySelector('img')!.getBoundingClientRect().height)));
+      expect(strips.length).toBeGreaterThan(0);
+      expect(strips.filter((extra) => extra !== 0), `${path || 'front page'} at ${width}`).toEqual([]);
+    }
+  }
+});
+
+test('a page downloads little code of its own', async ({ page }) => {
+  for (const path of ['', 'stories/settled-story/', 'your-matches/', 'search/']) {
+    let size = 0;
+    page.on('response', async (response) => {
+      if (response.url().includes('/_astro/') && response.request().resourceType() === 'script') size += (await response.body().catch(() => '')).length;
+    });
+    await page.goto(path, { waitUntil: 'networkidle' });
+    page.removeAllListeners('response');
+    expect(size / 1000, `${path || 'front page'}, in KB`).toBeLessThan(60);
+  }
+});
+
 test('if the search tool fails to load, the page says so instead of showing nothing', async ({ page }) => {
   await page.goto('search/');
   await expect(page.getByText('Search did not load')).toBeHidden();
-  await page.route('**/pagefind/**', (route) => route.fulfill({ status: 404, body: '' }));
-  await page.reload();
-  await expect(page.getByText('Search did not load')).toBeVisible();
+  // The tool itself, the list of what it can search, and the text it shows for each result.
+  for (const missing of ['**/pagefind/**', '**/pagefind-entry.json*', '**/pagefind/fragment/**']) {
+    await page.route(missing, (route) => route.fulfill({ status: 404, body: '' }));
+    await page.goto('search/');
+    if (missing.includes('fragment')) await page.getByRole('searchbox').fill('zephyr');
+    await expect(page.getByText('Search did not load'), missing).toBeVisible();
+    await page.unroute(missing);
+  }
 });
 
 test('pictures come in the lighter format, and link previews keep the usual one', async ({ page }) => {

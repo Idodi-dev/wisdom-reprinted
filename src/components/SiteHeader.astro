@@ -1,7 +1,7 @@
 ---
 import { community } from '../lib/community/config.ts';
 import { getLibrary } from '../lib/content.ts';
-import type { Topic } from '../lib/schema.ts';
+import type { Topic } from '../lib/topics.ts';
 import { activeTopics, href } from '../lib/site.ts';
 
 interface Props {
@@ -10,7 +10,7 @@ interface Props {
 }
 const { topic } = Astro.props;
 const topics = [
-  { name: 'All stories', path: '/' },
+  { name: 'All stories', path: '/stories/' },
   ...activeTopics([...getLibrary().stories.values()]).map(({ name, slug }) => ({ name, path: `/topics/${slug}/` })),
 ];
 const links = [
@@ -97,9 +97,9 @@ const current = (path: string, belongs: boolean) => (here === href(path) ? 'page
 </script>
 
 <style>
-  .top { display: flex; align-items: center; justify-content: center; gap: 1rem; padding-block: 1.15rem 0.7rem; }
+  .top { display: flex; align-items: center; justify-content: center; gap: 1rem; padding-block: 0.9rem 0.2rem; }
   /* Type printed twice, slightly out of line, like a second pass through the press. */
-  .wordmark { font: 800 clamp(1.4375rem, 1.15rem + 1.3vw, 2rem)/1.1 var(--sans); letter-spacing: -0.035em; color: var(--ink); text-decoration: none; text-shadow: 0.07em 0.06em 0 var(--mark); }
+  .wordmark { display: inline-flex; align-items: center; min-height: 2.75rem; font: 800 clamp(1.4375rem, 1.15rem + 1.3vw, 2rem)/1.1 var(--sans); letter-spacing: -0.035em; color: var(--ink); text-decoration: none; text-shadow: 0.07em 0.06em 0 var(--mark); }
   .wordmark:hover { color: var(--accent); }
   .menu-button { display: none; }
 
@@ -107,7 +107,7 @@ const current = (path: string, belongs: boolean) => (here === href(path) ? 'page
   nav { border-bottom: 3px solid var(--cover); }
   ul { padding: 0; list-style: none; }
   .bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem; }
-  .bar a, summary, .theme { display: flex; align-items: center; min-height: 2.5rem; padding: 0.45rem 0.95rem; border-radius: 0.5rem 0.5rem 0 0; color: var(--ink); font-size: 0.9375rem; line-height: 1.6; font-weight: 550; text-decoration: none; }
+  .bar a, summary, .theme { display: flex; align-items: center; min-height: 2.75rem; padding: 0.45rem 0.95rem; border-radius: 0.5rem 0.5rem 0 0; color: var(--ink); font-size: var(--size-small); line-height: 1.6; font-weight: 550; text-decoration: none; }
   .bar a:hover, summary:hover, .theme:hover { background: var(--wash); }
   .bar [aria-current], [open] > summary { background: var(--cover); color: var(--on-cover); }
   .bar [aria-current] { font-weight: 700; }
@@ -135,17 +135,16 @@ const current = (path: string, belongs: boolean) => (here === href(path) ? 'page
     :global(:root:not([data-theme='light'])) .theme .sun { display: block; }
     :global(:root:not([data-theme='light'])) .theme .moon { display: none; }
   }
-  :global(html:not([data-member])) .when-in, :global(html[data-member]) .when-out { display: none; }
 
   @media (max-width: 48rem) { .bar a, summary, .theme { padding-inline: 0.6rem; } .bar { gap: 0; } }
   /* On a phone the whole menu waits behind one button. Without JavaScript it stays open and wraps. */
   @media (max-width: 40rem) {
     :global(html[data-js]) .top { justify-content: space-between; padding-block: 0.65rem; }
-    :global(html[data-js]) .menu-button { display: block; min-height: 2.75rem; padding: 0.4rem 1rem; border: 1px solid var(--quiet); border-radius: 0.5rem; font-weight: 650; font-size: 0.9375rem; }
+    :global(html[data-js]) .menu-button { display: block; min-height: 2.75rem; padding: 0.4rem 1rem; border: 1px solid var(--quiet); border-radius: 0.5rem; font-weight: 650; font-size: var(--size-small); }
     :global(html[data-js]) .menu-button[aria-expanded='true'] { background: var(--cover); border-color: var(--cover); color: var(--on-cover); }
     :global(html[data-js]) .bar { display: block; padding-bottom: 0.75rem; }
     :global(html[data-js]) nav:not(.open) .bar { display: none; }
-    :global(html[data-js]) .bar a, :global(html[data-js]) summary, :global(html[data-js]) .theme { width: 100%; min-height: 2.9rem; padding-inline: 0.75rem; border-radius: 0.4rem; font-size: 1.0625rem; }
+    :global(html[data-js]) .bar a, :global(html[data-js]) summary, :global(html[data-js]) .theme { width: 100%; min-height: 2.9rem; padding-inline: 0.75rem; border-radius: 0.4rem; font-size: var(--size-text); }
     :global(html[data-js]) summary { justify-content: space-between; }
     :global(html[data-js]) .theme { color: var(--ink); }
     :global(html[data-js]) .topics ul { position: static; margin: 0.25rem 0 0.4rem; border-radius: 0.5rem; box-shadow: none; }

@@ -3,6 +3,8 @@ import { expect, test, type Page } from '@playwright/test';
 import { signedIn, startService } from './service.ts';
 
 const story = 'stories/settled-story/';
+/** One quote always has a vote here, so a test can see when the scores have arrived. */
+const loaded = (page: Page) => expect(vote(page, 'protected').score).toHaveText('1 of 1 reader says yes');
 /** Open the story and move down to the quotes, because scores load only when a reader gets near them. */
 const openQuotes = async (page: Page) => {
   await page.goto(story);
@@ -18,13 +20,13 @@ const vote = (page: Page, quote = 'first') => {
   };
 };
 
-test('every quote asks whether it is relevant, and shows what readers say', async ({ page }) => {
+test('every quote asks whether it is relevant, and shows what readers say once somebody has', async ({ page }) => {
   await startService(page, { scores: { first: [41, 52], zephyr: [1, 1] } });
   await openQuotes(page);
-  await expect(page.getByText('Is this quote relevant?')).toHaveCount(4);
+  await expect(page.getByText('Relevant?')).toHaveCount(4);
   await expect(vote(page).score).toHaveText('41 of 52 readers say yes');
   await expect(vote(page, 'zephyr').score).toHaveText('1 of 1 reader says yes');
-  await expect(vote(page, 'overlap').score).toHaveText('No votes yet');
+  await expect(vote(page, 'overlap').score).toBeEmpty();
 });
 
 test('a member can vote, change it and take it back, and the quotes stay where they are', async ({ page }) => {
@@ -55,11 +57,11 @@ test('a member can vote, change it and take it back, and the quotes stay where t
 });
 
 test('quick presses are sent one at a time, and the last one wins', async ({ page }) => {
-  const service = await startService(page, { name: 'Anna' });
+  const service = await startService(page, { name: 'Anna', scores: { protected: [1, 1] } });
   await signedIn(page);
   await openQuotes(page);
   const { fits, doesNot, score } = vote(page);
-  await expect(score).toHaveText('No votes yet');
+  await loaded(page);
   service.delay = 300;
   await fits.click();
   await doesNot.click();
@@ -118,13 +120,13 @@ test('a vote that could not be saved is not shown as counted', async ({ page }) 
 });
 
 test('a signed-out reader who votes is sent to sign in, and nothing is counted yet', async ({ page }) => {
-  const service = await startService(page);
+  const service = await startService(page, { scores: { protected: [1, 1] } });
   const scripts: string[] = [];
   page.on('response', async (response) => {
     if (response.request().resourceType() === 'script') scripts.push(await response.text().catch(() => ''));
   });
   await openQuotes(page);
-  await expect(vote(page).score).toHaveText('No votes yet');
+  await loaded(page);
   // The sign-in library is large, so readers who never sign in should not download it.
   expect(scripts.length).toBeGreaterThan(0);
   expect(scripts.filter((script) => /gotrue/i.test(script))).toEqual([]);
@@ -137,10 +139,10 @@ test('a signed-out reader who votes is sent to sign in, and nothing is counted y
 });
 
 test('someone who has not chosen a name yet is sent to do that', async ({ page }) => {
-  await startService(page);
+  await startService(page, { scores: { protected: [1, 1] } });
   await signedIn(page);
   await openQuotes(page);
-  await expect(vote(page).score).toHaveText('No votes yet');
+  await loaded(page);
   await vote(page).doesNot.click();
   await expect(page).toHaveURL(/\/account\/$/);
 });
@@ -154,7 +156,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await openQuotes(page);
     await expect(vote(page).fits).toHaveAttribute('aria-pressed', 'true');
     for (const button of [vote(page).fits, vote(page).doesNot]) {
-      expect((await button.boundingBox())!.height).toBeGreaterThanOrEqual(36);
+      expect((await button.boundingBox())!.height).toBeGreaterThanOrEqual(44);
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
     expect((await new AxeBuilder({ page }).include('.fit').analyze()).violations).toEqual([]);
@@ -166,7 +168,7 @@ test.describe('without JavaScript', () => {
   test('no vote area shows', async ({ page }) => {
     await page.goto(story);
     await expect(page.locator('.reply blockquote')).toHaveCount(4);
-    await expect(page.getByText('Is this quote relevant?').first()).toBeHidden();
+    await expect(page.getByText('Relevant?').first()).toBeHidden();
   });
 });
 

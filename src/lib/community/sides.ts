@@ -35,6 +35,8 @@ function set(story: string, side: Side | null) {
 }
 
 export const mySides = (): Readonly<Sides> => mine;
+/** Whether a vote is waiting on this device instead of being counted. */
+export const isUncounted = (story: string) => !hasSession() || story in onDevice();
 export const watchSides = (watcher: () => void) => void watchers.add(watcher);
 
 /** Find out once which sides the reader has picked. */

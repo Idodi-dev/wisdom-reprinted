@@ -10,6 +10,25 @@ export interface Totals {
   both: number;
 }
 
+/** With fewer votes than this, percentages say nothing about readers, so they stay hidden. */
+export const SHOW_RESULTS_AT = 10;
+
+/** A quote shown in reply to a vote. Without one, the page says that this side has none. */
+export interface Answer {
+  label: string;
+  side: Side;
+  quote?: string;
+}
+/** One quote that agrees with a vote and one that doesn't. The editors put the best one for this first in each group. */
+export function answersTo(vote: Side, groups: { heading: string; replies: { quote: string }[] }[]): Answer[] {
+  const first = (side: Side) => groups[side - 1]?.replies[0]?.quote;
+  if (vote === 3) {
+    return groups[2] ? [{ label: 'Matches your vote', side: 3, quote: first(3) }] : groups.map(({ heading }, i) => ({ label: heading, side: (i + 1) as Side, quote: first((i + 1) as Side) }));
+  }
+  const other = vote === 1 ? 2 : 1;
+  return [{ label: 'Matches your vote', side: vote, quote: first(vote) }, { label: 'The other side', side: other, quote: first(other) }];
+}
+
 /** Whole percentages for side 1, side 2 and the middle, which always add up to 100. */
 export function shares({ side1, side2, both }: Totals): [number, number, number] {
   const total = side1 + side2 + both;
@@ -34,6 +53,10 @@ export interface Match {
   /** On the side the reader chose. */
   matching: string[];
   others: string[];
+}
+/** The order "Your matches" asks in. If only one side has quotes, a vote for the other matches nobody, so those stories come last. */
+export function askOrder<T extends { groups: unknown[] }>(stories: T[]): T[] {
+  return [...stories.filter(({ groups }) => groups.length > 1), ...stories.filter(({ groups }) => groups.length < 2)];
 }
 /** Fewer votes than this say too little to name anyone. */
 export const ENOUGH_VOTES = 3;
@@ -65,10 +88,13 @@ export function bestMatches(matches: Match[]): Match[] {
   return first?.matching.length ? matches.filter(({ matching, others }) => matching.length === first.matching.length && others.length === first.others.length) : [];
 }
 
+/** Whether more of someone's quotes match the reader's votes than not. */
+export const agrees = ({ matching, others }: Match) => matching.length > others.length;
+
 /** The sentence at the top of "Your matches". */
 export function answerFor(votes: number, names: string[]): string {
   const missing = ENOUGH_VOTES - votes;
-  if (missing > 0) return `Vote on ${missing}${votes ? ' more' : ''} ${missing === 1 ? 'story' : 'stories'} below to see your matches.`;
+  if (missing > 0) return `Vote on ${missing}${votes ? ' more' : ''} ${missing === 1 ? 'story' : 'stories'} to see whose quotes match your views.`;
   if (!names.length) return 'No quotes here match your votes yet. Vote on more stories.';
   if (names.length > 5) return `${names.length} people are tied for your best match. Vote on more stories to narrow it down.`;
   return `After ${votes} votes, your best ${names.length === 1 ? 'match is' : 'matches are'} ${listNames(names)}.`;

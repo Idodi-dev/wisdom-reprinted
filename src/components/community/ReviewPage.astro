@@ -44,27 +44,25 @@ const places = {
 
 <style>
   .wrap { max-width: 42rem; padding-block: clamp(1.75rem, 4vw, 3rem) 2rem; min-height: 28rem; }
-  h1 { font: 800 clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem)/1.06 var(--sans); letter-spacing: -0.028em; text-align: center; }
   .note { margin-top: 1.25rem; padding: 0.8rem 1.1rem; background: var(--mark); border-radius: 0.5rem; font-weight: 600; }
   .note:empty { display: none; }
   .note:focus { outline: none; }
-  h2 { margin-top: 2.5rem; font: 800 1.5rem/1.25 var(--sans); letter-spacing: -0.015em; }
+  h2 { margin-top: 2.5rem; }
   ol, ul { margin: 0; padding: 0; list-style: none; }
   .numbers { margin-top: 1.5rem; padding: 0.9rem 1.1rem; background: var(--wash); border-radius: 0.5rem; }
   .switches { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 0.6rem; margin-top: 0.9rem; }
   .switches button { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.7rem 1rem; color: var(--ink); background: var(--field); border: 1px solid var(--quiet); border-radius: 0.5rem; font-weight: 650; text-align: left; text-decoration: none; }
-  .switches button::after { content: 'Off' / ''; min-width: 3.25rem; padding: 0.15rem 0; border: 1px solid var(--quiet); border-radius: 2rem; font-size: 0.9375rem; text-align: center; }
+  .switches button::after { content: 'Off' / ''; min-width: 3.25rem; padding: 0.15rem 0; border: 1px solid var(--quiet); border-radius: 2rem; font-size: var(--size-small); text-align: center; }
   .switches button[aria-checked='true']::after { content: 'On' / ''; background: var(--ink); border-color: var(--ink); color: var(--paper); }
   .many { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin-top: 0.9rem; }
-  .many[hidden] { display: none; }
   .review .many .choices { margin: 0; }
-  .many label { display: flex; align-items: center; gap: 0.6rem; font-weight: 650; }
+  .review :global(label) { display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; font-weight: 650; }
   .review :global(input[type='checkbox']) { width: 1.3rem; height: 1.3rem; margin: 0; accent-color: var(--accent); }
   /* The list is added by the script, so these rules have to reach inside. */
   .review :global(.item), .review :global(.message) { padding-block: 1.4rem; border-bottom: 1px solid var(--line); }
   .review :global(.reason) { font-weight: 700; }
-  .review :global(.who) { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.75rem; margin-top: 0.3rem; font-size: 0.9375rem; overflow-wrap: anywhere; }
-  .review :global(time), .review :global(.where) { color: var(--quiet); font-size: 0.9375rem; }
+  .review :global(.who) { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.75rem; margin-top: 0.3rem; font-size: var(--size-small); overflow-wrap: anywhere; }
+  .review :global(time), .review :global(.where) { color: var(--quiet); font-size: var(--size-small); }
   .review :global(.body) { margin-top: 0.6rem; padding-left: 1rem; border-left: 3px solid var(--mark); white-space: pre-line; overflow-wrap: anywhere; }
   .review :global(.where) { margin-top: 0.6rem; }
   .review :global(.choices) { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin-top: 0.8rem; }

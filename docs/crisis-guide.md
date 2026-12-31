@@ -17,7 +17,7 @@ Turn **Votes and likes** off, and **New accounts** too if they come from new mem
 ## A story is wrong
 
 1. On GitHub, open the story's file in `content/stories`.
-2. **Small mistake:** press the pencil and fix it. If the meaning changed, add a dated line under `updates:` so readers can see it.
+2. **Small mistake:** press the pencil and fix it, everywhere it appears: the front page uses `card`, and the story uses `summary` and `background`. If the meaning changed, add a dated line under `updates:` so readers can see it.
    **Serious mistake:** delete the file. The rest of the site works without any one story. Its votes and comments are kept, and return if the story does.
 3. Choose **Propose changes**, open the pull request, wait for both checks to pass, then merge. The site updates a few minutes later.
 

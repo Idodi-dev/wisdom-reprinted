@@ -1,5 +1,8 @@
 topic: Society
 question: Should public schools have to display the Ten Commandments?
+card: >-
+  The Supreme Court declined to hear cases about Texas and Louisiana laws that require the
+  Ten Commandments in public school classrooms.
 vote:
   - Require the display
   - Don't require the display
@@ -83,6 +86,11 @@ groups:
           is always in view.
   - heading: Keep religion out of government
     replies:
+      - quote: grant-no-sectarian-tenets
+        link: >-
+          Should tax-supported schools teach any one group's beliefs? Grant said no.
+          People still argue over whether the Ten Commandments belong to certain
+          faiths or are shared widely enough to count as history.
       - quote: jefferson-bible-in-schools
         link: >-
           What should young children learn first? Jefferson preferred history and
@@ -93,11 +101,6 @@ groups:
           Who picks the religious text that goes on the wall? Madison did not trust
           officials to judge which beliefs are true, or to use religion for their
           own goals. Texas lawmakers wrote the exact wording into the law.
-      - quote: grant-no-sectarian-tenets
-        link: >-
-          Should tax-supported schools teach any one group's beliefs? Grant said no.
-          People still argue over whether the Ten Commandments belong to certain
-          faiths or are shared widely enough to count as history.
       - quote: jefferson-wall-of-separation
         link: >-
           Where does the line between church and state fall? Judges have quoted

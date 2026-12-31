@@ -2,7 +2,7 @@
 import StoryList from '../../components/StoryList.astro';
 import Base from '../../layouts/Base.astro';
 import { getLibrary, newestFirst } from '../../lib/content.ts';
-import type { Topic } from '../../lib/schema.ts';
+import type { Topic } from '../../lib/topics.ts';
 import { activeTopics } from '../../lib/site.ts';
 
 export function getStaticPaths() {
@@ -21,5 +21,4 @@ const stories = newestFirst(getLibrary().stories.values()).filter((story) => sto
 
 <style>
   .wrap { padding-block: clamp(1.75rem, 4vw, 3rem) 3rem; }
-  h1 { font: 800 clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem)/1.06 var(--sans); letter-spacing: -0.028em; text-align: center; }
 </style>

@@ -1,69 +1,52 @@
 ---
 import Base from '../layouts/Base.astro';
-import { href } from '../lib/site.ts';
-
-// How one result looks. The double braces are filled in by the search tool.
-const result = `
-  <li class="result">
-    <h2><a href="{{ meta.url | default(url) | safeUrl }}">{{ meta.title }}</a></h2>
-    {{#if sub_results}}
-      <ul>
-        {{#each sub_results as sub}}
-          <li><a href="{{ sub.url | safeUrl }}">{{ sub.title }}</a><p>{{+ sub.excerpt +}}</p></li>
-        {{/each}}
-      </ul>
-    {{:else}}
-      <p>{{+ excerpt +}}</p>
-    {{/if}}
-  </li>`;
 ---
 <Base title="Search" description="Search the stories, quotes and people on Wisdom Reprinted.">
-  <Fragment slot="head">
-    <link rel="stylesheet" href={href('/pagefind/pagefind-component-ui.css')} />
-    <script is:inline type="module" src={href('/pagefind/pagefind-component-ui.js')} onerror="document.documentElement.dataset.searchFailed = ''"></script>
-  </Fragment>
   <div class="wrap">
     <h1>Search</h1>
-    <p>Look for a person, a subject or words from a quote.</p>
+    <p class="intro">Look for a person, a subject or words from a quote.</p>
     <p class="notice no-js">Search needs JavaScript. You can still browse by topic, under "All stories" at the top.</p>
     <p class="notice failed" role="alert">Search did not load. Reload the page to try again, or browse by topic under "All stories" at the top.</p>
     <div class="search">
-      <pagefind-config bundle-path={href('/pagefind/')} base-url={href('/')} preload></pagefind-config>
-      <pagefind-input placeholder="Try liberty or Franklin"></pagefind-input>
-      <pagefind-summary></pagefind-summary>
-      <pagefind-results>
-        <script is:inline type="text/pagefind-template" set:html={result} />
-      </pagefind-results>
+      <form role="search">
+        <label class="vh" for="words">Search the site</label>
+        <input id="words" type="search" placeholder="Try liberty or Franklin" autocomplete="off" />
+      </form>
+      <p class="status quiet" role="status"></p>
+      <ol class="results"></ol>
+      <button type="button" class="more" hidden>Show more results</button>
     </div>
   </div>
 </Base>
 
+<script>
+  import { startSearch } from '../lib/search-page.ts';
+  void startSearch();
+</script>
+
 <style>
   .wrap { max-width: 46rem; padding-block: clamp(1.75rem, 4vw, 3rem) 3rem; }
-  h1 { font: 800 clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem)/1.06 var(--sans); letter-spacing: -0.028em; text-align: center; }
-  h1 + p { margin-top: 0.9rem; font-size: 1.125rem; text-align: center; }
+  .intro { margin-top: 0.9rem; font-size: var(--size-large); text-align: center; }
   .notice { margin-top: 1.5rem; padding: 0.8rem 1.1rem; background: var(--mark); border-radius: 0.5rem; }
   html[data-js] .no-js, html:not([data-search-failed]) .failed { display: none; }
   html:not([data-js]) .search, html[data-search-failed] .search { display: none; }
-  .search {
-    margin-top: 2rem; display: grid; gap: 1rem;
-    --pf-font: var(--sans); --pf-text: var(--ink); --pf-text-secondary: var(--ink); --pf-text-muted: var(--quiet);
-    --pf-background: var(--paper); --pf-border: var(--accent); --pf-border-focus: var(--accent); --pf-hover: var(--wash);
-    --pf-mark: var(--ink); --pf-skeleton: var(--wash); --pf-skeleton-shine: var(--line); --pf-outline-focus: var(--accent);
-    --pf-input-height: 3.25rem; --pf-input-font-size: 1.125rem; --pf-summary-font-size: 0.9375rem;
-    --pf-results-gap: 0; --pf-border-radius: 0.5rem;
+  .search { margin-top: 2rem; }
+  input {
+    width: 100%; min-height: 3.25rem; padding: 0.5rem 1rem; font: inherit; font-size: var(--size-large);
+    color: inherit; background: var(--field); border: 2px solid var(--accent); border-radius: 0.5rem;
   }
-  /* The search tool writes the results, so these rules have to reach inside it. */
-  /* It also resets every element to light mode, with rules only !important can beat. */
-  .search :global(*) { color-scheme: inherit !important; }
-  .search pagefind-input { --pf-background: var(--field); }
-  .search :global(.pf-input) { border-width: 2px !important; }
-  .search :global(.result) { color: var(--ink); padding-block: 1.6rem; border-top: 1px solid var(--line); }
-  .search :global(.result h2) { font-size: 1.375rem; line-height: 1.2; letter-spacing: -0.02em; font-weight: 750; }
-  .search :global(.result h2 a) { color: var(--ink); }
-  .search :global(.result p) { margin-top: 0.4rem; }
-  .search :global(.result ul) { margin-top: 0.9rem; padding-left: 1.1rem; border-left: 3px solid var(--cover); list-style: none; display: grid; gap: 0.8rem; }
-  .search :global(.result li a) { font-weight: 650; }
-  .search :global(.result li p) { margin-top: 0.1rem; font: 400 1.0625rem/1.5 var(--serif); }
-  .search :global(.result mark) { background: var(--mark); color: inherit; font-weight: inherit; }
+  input::placeholder { color: var(--quiet); opacity: 1; }
+  input:focus-visible { outline-offset: 0; border-radius: 0.5rem; }
+  .status { margin-top: 1rem; }
+  .results { margin: 1rem 0 0; padding: 0; list-style: none; }
+  .more { min-height: 2.75rem; padding: 0.5rem 1.2rem; border: 1px solid var(--line); border-radius: 0.4rem; font-weight: 650; }
+  .more:hover { border-color: var(--accent); }
+
+  /* The script writes the results, so these rules have to reach inside the list. */
+  .results :global(.result) { padding-block: 1.6rem; border-top: 1px solid var(--line); }
+  .results :global(h2) { font-size: var(--size-h3); line-height: 1.2; letter-spacing: -0.02em; font-weight: 750; }
+  .results :global(h2 a) { color: inherit; }
+  .results :global(p) { margin-top: 0.4rem; font: 400 var(--size-text)/1.5 var(--serif); }
+  .results :global(ul) { margin-top: 0.9rem; padding-left: 1.1rem; border-left: 3px solid var(--cover); list-style: none; display: grid; gap: 0.8rem; }
+  .results :global(li a) { font-weight: 650; }
 </style>

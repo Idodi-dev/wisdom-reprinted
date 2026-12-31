@@ -1,5 +1,8 @@
 topic: AI
 question: Should AI companies need permission to learn from other people's work?
+card: >-
+  A federal appeals court let two news publishers go on with their lawsuit, which says
+  OpenAI copied their articles to train its AI.
 vote:
   - Don't require permission
   - Require permission
@@ -107,16 +110,16 @@ groups:
           argument is about who gets to make it.
   - heading: Protect the maker
     replies:
-      - quote: madison-rights-of-authors
-        link: >-
-          Do authors have a right to control how their writing is used? Madison
-          thought protecting them was fair to the author and good for the public
-          too. Today's courts are working out how far that protection reaches.
       - quote: lincoln-fuel-of-interest
         link: >-
           Would people still create as much if others could use their work for free?
           Lincoln credits a temporary exclusive right with giving inventors a reason
           to keep going. Writers and artists raise a similar point about AI.
+      - quote: madison-rights-of-authors
+        link: >-
+          Do authors have a right to control how their writing is used? Madison
+          thought protecting them was fair to the author and good for the public
+          too. Today's courts are working out how far that protection reaches.
       - quote: roosevelt-modern-reproduction
         link: >-
           What should happen when technology moves faster than copyright law?

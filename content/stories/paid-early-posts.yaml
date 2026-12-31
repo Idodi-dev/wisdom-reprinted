@@ -1,5 +1,8 @@
 topic: Free Speech
 question: Should anyone pay to hear a president first?
+card: >-
+  A federal judge ruled that selling faster access to President Trump's Truth Social posts
+  likely violates the Constitution.
 vote:
   - Stop selling early access
   - Allow selling early access
@@ -61,17 +64,17 @@ sources:
 groups:
   - heading: News belongs to everyone
     replies:
+      - quote: madison-moneyed-few
+        link: >-
+          Who gains when following the government closely takes money and skill? This writer
+          warned that the few who could do it would profit at everyone else's expense. Faster
+          news for those who can pay raises a similar worry.
       - quote: jefferson-base-scramble
         link: >-
           What happens when some people hear government news before others? Jefferson
           described buyers racing to profit from people who had not heard yet. His story is
           about word leaking from Congress, not about a service sold openly to anyone who
           pays.
-      - quote: madison-moneyed-few
-        link: >-
-          Who gains when following the government closely takes money and skill? This writer
-          warned that the few who could do it would profit at everyone else's expense. Faster
-          news for those who can pay raises a similar worry.
       - quote: adams-conduct-of-rulers
         link: >-
           Does the public have an equal claim to know what its leaders say and do? Adams

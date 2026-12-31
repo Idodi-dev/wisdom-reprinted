@@ -21,7 +21,7 @@ const { person, width, alt = '' } = Astro.props;
 
 <style>
   /* Paintings and photographs all print in the same brown ink, slightly out of line like the wordmark. */
-  .portrait { flex: none; display: block; isolation: isolate; overflow: clip; overflow-clip-margin: 0.5rem; background: #85694c; border-radius: 0.25rem; box-shadow: 0.2rem 0.18rem 0 var(--mark); }
+  .portrait { flex: none; align-self: start; display: block; isolation: isolate; overflow: clip; overflow-clip-margin: 0.5rem; background: #85694c; border-radius: 0.25rem; box-shadow: 0.2rem 0.18rem 0 var(--mark); }
   picture { display: contents; }
   img { display: block; width: 100%; height: auto; border-radius: inherit; mix-blend-mode: luminosity; }
 </style>

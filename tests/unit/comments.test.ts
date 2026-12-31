@@ -7,7 +7,7 @@ beforeAll(async () => {
   db = await openDatabase();
   owner = await db.member('The Owner');
   await db.admin('update private.members set can_review = true where user_id = $1', [owner]);
-}, 30_000);
+});
 afterAll(() => db.close());
 
 const add = async (user: string | null, story: string, body = 'A thought.', parent: number | null = null, quote: string | null = null) =>

@@ -1,0 +1,31 @@
+---
+import { formatDate } from '../lib/site.ts';
+
+/** A date, said the way people say it. Without JavaScript it's the full date. */
+interface Props {
+  date: string;
+  /** When the story last changed. A recent change is worth more than the date. */
+  updated?: string;
+  /** What was done that day, as in "Checked yesterday". */
+  verb?: string;
+}
+const { date, updated, verb } = Astro.props;
+const full = formatDate(date);
+---
+<time class="when" data-pagefind-ignore datetime={date} title={full} data-updated={updated} data-verb={verb}>{verb ? `${verb} ${full}` : full}</time>
+
+<script>
+  import { freshness, when } from '../lib/site.ts';
+
+  // Worked out in the reader's browser, so "yesterday" is never a day old.
+  const now = new Date();
+  for (const time of document.querySelectorAll<HTMLTimeElement>('time.when')) {
+    const { updated, verb } = time.dataset;
+    time.textContent = verb ? `${verb} ${when(time.dateTime, now)}` : freshness(time.dateTime, updated, now);
+    time.classList.toggle('updated', time.textContent.startsWith('Updated'));
+  }
+</script>
+
+<style>
+  .updated { color: var(--accent); font-weight: 700; }
+</style>

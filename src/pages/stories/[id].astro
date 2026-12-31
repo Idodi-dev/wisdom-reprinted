@@ -5,126 +5,118 @@ import Reply from '../../components/Reply.astro';
 import Stand from '../../components/Stand.astro';
 import StoryPicture from '../../components/StoryPicture.astro';
 import Timeline from '../../components/Timeline.astro';
+import When from '../../components/When.astro';
 import Base from '../../layouts/Base.astro';
 import { community } from '../../lib/community/config.ts';
 import { getLibrary, getScores } from '../../lib/content.ts';
 import { orderReplies } from '../../lib/ranking.ts';
 import type { Story } from '../../lib/schema.ts';
-import { formatDate, href, moreStories } from '../../lib/site.ts';
+import { firstSentences, formatDate, href, lastUpdate, moreStories, takeTurns } from '../../lib/site.ts';
 
 export function getStaticPaths() {
   return [...getLibrary().stories.values()].map((story) => ({ params: { id: story.id }, props: { story } }));
 }
 const { story } = Astro.props as { story: Story };
-const { quotes, stories } = getLibrary();
 const scores = getScores(story.id);
-const replies = story.groups.flatMap((group) => group.replies);
-const voices = new Set(replies.map((reply) => quotes.get(reply.quote)!.person)).size;
-// The first two arguments oppose each other. Any others weigh both sides.
-const sides = story.groups.slice(0, 2);
-const others = story.groups.slice(2);
+const groups = story.groups.map(({ heading, replies }) => ({ heading, replies: orderReplies(replies, scores) }));
+const count = groups.flatMap(({ replies }) => replies).length;
+// The first two arguments oppose each other. Any other weighs both sides.
+const [sides, others] = [groups.slice(0, 2), groups.slice(2)];
 const sources = [...story.sources].sort((a, b) => Number(b.kind === 'official') - Number(a.kind === 'official'));
-const sideId = (group: Story['groups'][number]) => `side-${story.groups.indexOf(group) + 1}`;
-const NUMBERS = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'];
+const [latest, ...earlier] = [...story.updates].sort((a, b) => b.on.localeCompare(a.on));
+const leaning = story.oneSidedNote && firstSentences(story.oneSidedNote, 1);
+const some = (number: number, thing: string) => `${number} ${thing}${number === 1 ? '' : 's'}`;
 ---
-<Base title={story.question} description={story.summary} topic={story.topic} image={`/pictures/${story.picture ? story.id : 'placeholder'}.jpg`} searchable>
+<Base title={story.question} description={story.card} topic={story.topic} image={`/pictures/${story.picture ? story.id : 'placeholder'}.jpg`} searchable>
   <header class="cover">
     <figure>
       <StoryPicture story={story} sizes="100vw" first described />
       {story.picture && (
-        <figcaption class="wrap" data-pagefind-ignore>
-          {story.picture.caption} {story.picture.sourceUrl ? <NewTabLink href={story.picture.sourceUrl}>{story.picture.credit}</NewTabLink> : <span>{story.picture.credit}.</span>}
+        <figcaption data-pagefind-ignore>
+          <p class="wrap">{story.picture.caption} {story.picture.sourceUrl ? <NewTabLink href={story.picture.sourceUrl}>{story.picture.credit}</NewTabLink> : <span>{story.picture.credit}.</span>}</p>
         </figcaption>
       )}
     </figure>
     <div class="headline">
-      <div class="wrap">
-        <p class="dateline">
-          <span class="topic">{story.topic}</span>
-          <time datetime={story.eventDate}>{formatDate(story.eventDate)}</time>
-        </p>
-        <h1>{story.question}</h1>
-      </div>
+      <p class="dateline"><span class="topic">{story.topic}</span> <When date={story.eventDate} /> <When date={story.checkedOn} verb="Checked" /></p>
+      <h1>{story.question}</h1>
     </div>
   </header>
 
   <div class="opening wrap">
     <p class="lead">{story.summary}</p>
-    {community && <Stand story={story} />}
+    {community && <Stand story={story} answers />}
   </div>
 
   <nav class="parts" aria-label="Parts of this story" data-pagefind-ignore>
     <ul class="wrap">
       <li><a href="#news">The story</a></li>
+      <li><a href="#past">Quotes ({count})</a></li>
       {community && <li class="needs-js"><a href="#discussion">Discussion<span data-comments={story.id} data-short></span></a></li>}
-      <li><a href="#past">Quotes ({replies.length})</a></li>
     </ul>
   </nav>
 
-  <section class="news wrap" aria-labelledby="news">
+  <section class="news hang wrap" aria-labelledby="news">
     <h2 id="news">The story</h2>
-    <p class="stale" data-status={story.status} data-checked-on={story.checkedOn} hidden>
-      This story is still developing and may be out of date. Check the sources below for the latest.
-    </p>
-    {story.background.map((part) => <><h3>{part.heading}</h3><p>{part.text}</p></>)}
-    <div class="sources quiet" data-pagefind-ignore>
-      <h3>News sources</h3>
-      <ul>{sources.map((source) => <li><NewTabLink href={source.url}>{source.name}</NewTabLink></li>)}</ul>
-      <p>{story.status === 'developing' ? 'Developing story' : 'Settled story'}, last checked {formatDate(story.checkedOn)}</p>
+    <div>
+      {latest && <p class="changed" data-pagefind-ignore><When date={latest.on} verb="Updated" />. {latest.text}</p>}
+      <p class="stale" data-status={story.status} data-checked-on={story.checkedOn} hidden data-pagefind-ignore>
+        This story is still developing and may be out of date. Check the news sources below for the latest.
+      </p>
+      {story.background.map((part) => <><h3>{part.heading}</h3><p>{part.text}</p></>)}
+      <div class="folds" data-pagefind-ignore>
+        <details class="fold">
+          <summary>{some(sources.length, 'news source')}</summary>
+          <ul>{sources.map((source) => <li><NewTabLink href={source.url}>{source.name}</NewTabLink></li>)}</ul>
+        </details>
+        {earlier.length > 0 && (
+          <details class="fold">
+            <summary>{some(earlier.length, 'earlier update')}</summary>
+            <ul>{earlier.map((update) => <li><p><time datetime={update.on}>{formatDate(update.on)}</time>: {update.text}</p></li>)}</ul>
+          </details>
+        )}
+      </div>
     </div>
   </section>
-
-  {community && <div class="talk"><div class="wrap"><Discussion story={story} /></div></div>}
 
   <section class="past" aria-labelledby="past">
     <div class="wrap">
       <div class="intro">
         <h2 id="past">Quotes from history</h2>
-        <p>{NUMBERS[voices] ?? voices} influential {voices === 1 ? 'American' : 'Americans'} faced a similar question in their own time. They were not talking about this news, so each quote comes with why it matters today and what was happening then.</p>
-        {story.oneSidedNote && <p><strong>{story.oneSidedNote}</strong></p>}
+        <p>These Americans were not talking about this news, so each quote says why it matters today and what was happening then. We check every quote word for word.</p>
+        {leaning && <p><strong>{leaning}</strong>{story.oneSidedNote!.slice(leaning.length)}</p>}
       </div>
       <Timeline story={story} />
-      <div class="groups">
-        {[sides, others].filter((groups) => groups.length > 0).map((groups) => (
-          <div class:list={{ sides: groups.length === 2 && groups === sides }}>
-            {groups.map((group, i) => (
-              <>
-                {groups === sides && i === 1 && <p class="divider" data-pagefind-ignore><span>vs.</span></p>}
-                <section id={sideId(group)} class={`on${Math.min(story.groups.indexOf(group) + 1, 3)}`}>
-                  <h3 data-pagefind-ignore>{group.heading}</h3>
-                  <div class="replies">
-                    {orderReplies(group.replies, scores).map((reply) => <Reply quoteId={reply.quote} link={reply.link} storyId={story.id} />)}
-                  </div>
-                </section>
-              </>
-            ))}
-          </div>
+      {sides.length === 2 ? (
+        <h3 class="pair" data-pagefind-ignore><span class="name on1">{sides[0]!.heading}</span>{' '}<span class="vs">vs.</span>{' '}<span class="name on2">{sides[1]!.heading}</span></h3>
+      ) : (
+        <h3 class="name on1" data-pagefind-ignore>{sides[0]!.heading}</h3>
+      )}
+      <div class:list={['replies', { facing: sides.length === 2 }]}>
+        {takeTurns(sides.map(({ replies }) => replies)).map(({ side, item }) => (
+          <Reply quoteId={item.quote} link={item.link} storyId={story.id} side={side} sideName={sides.length === 2 ? sides[side - 1]!.heading : undefined} />
         ))}
       </div>
-      {community && (
-        <div class="closing needs-js" data-pagefind-ignore>
-          <h3>Did this change your mind?</h3>
-          <p><a class="main-button" href={`#stand-${story.id}`}>Change your vote</a> <a href="#discussion">Join the discussion</a></p>
-        </div>
-      )}
+      {others.map(({ heading, replies }) => (
+        <>
+          <h3 class="name on3" data-pagefind-ignore>{heading}</h3>
+          <div class="replies">{replies.map((reply) => <Reply quoteId={reply.quote} link={reply.link} storyId={story.id} side={3} />)}</div>
+        </>
+      ))}
+      {community && <div class="again"><Stand story={story} id="stand-again">What do you think now?</Stand></div>}
     </div>
   </section>
 
-  {story.updates.length > 0 && (
-    <section class="updates wrap">
-      <h2>Updates and corrections</h2>
-      <ul>{story.updates.map((update) => <li><time datetime={update.on}>{formatDate(update.on)}</time>: {update.text}</li>)}</ul>
-    </section>
-  )}
+  {community && <div class="talk"><div class="wrap"><Discussion story={story} /></div></div>}
 
   <section class="more wrap" aria-labelledby="more" data-pagefind-ignore>
     <h2 id="more">More stories</h2>
     <ul>
-      {moreStories(story, [...stories.values()], 3).map((other) => (
+      {moreStories(story, [...getLibrary().stories.values()], 3).map((other) => (
         <li>
           <StoryPicture story={other} sizes="(min-width: 48rem) 22rem, 100vw" />
-          <p class="dateline quiet"><span class="topic">{other.topic}</span><time datetime={other.eventDate}>{formatDate(other.eventDate)}</time></p>
-          <h3><a href={href(`/stories/${other.id}/`)}>{other.question}</a></h3>
+          <p class="dateline quiet"><span class="topic">{other.topic}</span> <When date={other.eventDate} updated={lastUpdate(other)} /></p>
+          <h3><a class="whole" href={href(`/stories/${other.id}/`)}>{other.question}</a></h3>
         </li>
       ))}
     </ul>
@@ -153,75 +145,73 @@ const NUMBERS = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eig
 
 <style>
   ul { padding: 0; list-style: none; }
-  .news, .updates { max-width: 42rem; padding-block: clamp(2.75rem, 6vw, 4.5rem); }
-  /* The photograph fills the top, darkened toward the headline so the words always read. */
-  .cover { position: relative; display: grid; background: #17181b; color: var(--on-cover); }
-  .cover figure { margin: 0; grid-area: 1 / 1; display: grid; grid-template-rows: 1fr auto; min-height: clamp(23rem, 46vw, 34rem); }
-  .cover figure :global(img) { grid-area: 1 / 1 / -1 / 1; height: 100%; object-fit: cover; position: absolute; inset: 0; }
-  .cover figure::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(18 20 23 / 0.22), rgb(18 20 23 / 0.58) 38%, rgb(18 20 23 / 0.58) 62%, rgb(18 20 23 / 0.9)); }
-  .cover figcaption { grid-row: 2; z-index: 1; padding-block: 0.75rem 0.9rem; color: var(--on-cover-quiet); font-size: 0.8125rem; line-height: 1.45; text-align: center; }
+  h2 { font-size: var(--size-h2); line-height: 1.12; letter-spacing: -0.03em; font-weight: 800; scroll-margin-top: 5rem; }
+  h3 { font-size: var(--size-large); line-height: 1.25; letter-spacing: -0.018em; font-weight: 750; }
+
+  /* The photograph runs across the top. A blurred shade behind the words keeps them easy to read and the edges bright, without looking like a box. */
+  .cover { position: relative; overflow: clip; display: grid; grid-template: 1fr auto / minmax(0, 1fr); min-height: clamp(17rem, 27vw, 25rem); background: #17181b; color: var(--on-cover); text-align: center; }
+  .cover figure { grid-area: 1 / 1 / 3 / 2; display: grid; grid-template-rows: subgrid; margin: 0; }
+  .cover figure :global(img) { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+  .cover figure::after { content: ''; position: absolute; inset: 0; background: rgb(18 20 23 / 0.42); }
+  .cover figcaption { grid-row: 2; z-index: 1; padding-block: 2rem 0.8rem; background: linear-gradient(transparent, rgb(18 20 23 / 0.6) 2rem); color: var(--on-cover-quiet); font-size: var(--size-small); line-height: 1.4; }
   .cover figcaption :global(a) { color: inherit; }
-  .headline { grid-area: 1 / 1; z-index: 1; align-self: center; text-align: center; padding-block: 2rem 4.5rem; pointer-events: none; }
-  .cover h1 { max-width: 20ch; margin-inline: auto; font-size: clamp(2.125rem, 1.3rem + 3.7vw, 4.125rem); line-height: 1.03; letter-spacing: -0.042em; font-weight: 800; text-wrap: balance; text-shadow: 0 1px 1.5rem rgb(18 20 23 / 0.55); }
-  .cover .dateline { justify-content: center; margin-bottom: 0.9rem; font-weight: 600; }
   .cover :focus-visible { outline-color: var(--on-cover); }
-  .opening { display: grid; gap: 1.75rem clamp(2rem, 5vw, 4rem); padding-block: clamp(1.75rem, 4vw, 3rem); }
-  .lead { font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem); line-height: 1.5; font-weight: 500; text-wrap: pretty; max-width: 42rem; }
-  .opening :global(.stand) { padding: clamp(1.1rem, 2.5vw, 1.6rem); background: var(--wash); border-radius: 0.75rem; }
-  @media (min-width: 58rem) { .opening:has(.stand) { grid-template-columns: 1fr 1fr; align-items: start; } }
-  .opening:not(:has(.stand)) { max-width: 42rem; }
+  .headline { position: relative; grid-area: 1 / 1; z-index: 1; place-self: center; max-width: calc(100% - 2.5rem); margin-top: 2rem; pointer-events: none; }
+  .headline::before { content: ''; position: absolute; inset: -4rem; z-index: -1; background: rgb(18 20 23 / 0.4); filter: blur(2.5rem); }
+  .cover .dateline { justify-content: center; margin-bottom: 0.7rem; font-weight: 600; }
+  h1 { max-width: 20ch; font-size: var(--size-h1); line-height: 1.03; letter-spacing: -0.042em; font-weight: 800; text-wrap: balance; }
+
+  .opening { display: grid; gap: 1.75rem clamp(2rem, 5vw, 4rem); padding-block: clamp(1.75rem, 3vw, 2.5rem); }
+  .lead { max-width: 42rem; font-size: var(--size-large); line-height: 1.5; font-weight: 500; text-wrap: pretty; }
+  .opening :global(.stand), .again { padding: clamp(1.1rem, 2.5vw, 1.6rem); background: var(--wash); border-radius: 0.75rem; }
+  @media (min-width: 58rem) { .opening:has(> :global(.stand)) { grid-template-columns: 1fr 1fr; align-items: start; } }
 
   .parts { position: sticky; top: 0; z-index: 2; background: var(--paper); border-block: 1px solid var(--line); }
   .parts ul { display: flex; justify-content: center; gap: clamp(0.9rem, 4vw, 2.5rem); }
-  .parts a { display: block; padding: 0.75rem 0; color: var(--ink); font-weight: 700; font-size: 0.9375rem; text-decoration: none; white-space: nowrap; }
+  .parts a { display: block; padding: 0.75rem 0; color: var(--ink); font-weight: 700; font-size: var(--size-small); text-decoration: none; white-space: nowrap; }
   .parts a:hover { text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 2px; }
-  .news h2, .past h2 { scroll-margin-top: 5rem; }
-  .talk { background: var(--field); border-block: 1px solid var(--line); padding-block: clamp(2.5rem, 6vw, 4rem); }
-  .talk > .wrap { max-width: 48rem; }
-  .news > h2 { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.375rem); line-height: 1.15; letter-spacing: -0.025em; font-weight: 800; }
-  .news > h3 { margin-top: 1.75rem; font-size: 1.1875rem; line-height: 1.35; font-weight: 700; }
-  .news > h3 + p { margin-top: 0.35rem; font-size: 1.125rem; line-height: 1.65; }
+
+  .news { padding-block: clamp(2.5rem, 5vw, 4rem); }
+  .news h3 { margin-top: 1.6rem; }
+  .news h3 + p { margin-top: 0.3rem; }
+  .changed { padding-left: 0.9rem; border-left: 3px solid var(--accent); }
   .stale { margin-top: 1.25rem; padding: 0.8rem 1.1rem; background: var(--mark); border-radius: 0.5rem; font-weight: 600; }
-  .sources { margin-top: 2.25rem; }
-  .sources ul { display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
-  .sources h3 { font-weight: 700; font-size: inherit; }
-  .sources :global(a) { display: inline-block; padding-block: 0.3rem; }
-  .sources p { margin-top: 0.75rem; }
+  .news div > :nth-child(1 of :not([hidden])) { margin-top: 0; }
+  .folds { margin-top: 2rem; }
+  .folds ul { padding-bottom: 0.9rem; font-size: var(--size-small); }
+  .folds :global(a) { display: inline-block; padding-block: 0.65rem; }
+  .folds li p { padding-block: 0.4rem; }
 
-  /* A change of background marks the move from the present to the past. */
-  .past { background: var(--wash); padding-block: clamp(3rem, 7vw, 5.5rem); }
+  /* A change of background and typeface marks the move from the present to the past. */
+  .past { background: var(--wash); padding-block: clamp(2.75rem, 6vw, 4.5rem); }
   .intro { max-width: 42rem; margin-inline: auto; text-align: center; }
-  .intro h2 { font: 700 clamp(2rem, 1.5rem + 2.2vw, 3.125rem)/1.05 var(--serif); letter-spacing: -0.028em; }
-  .intro p { margin-top: 1.1rem; font-size: 1.125rem; text-wrap: pretty; }
+  .intro h2 { font-family: var(--serif); font-weight: 700; }
+  .intro p { margin-top: 0.9rem; text-wrap: pretty; }
 
-  /* The first two arguments face each other, so neither one leads. */
-  .groups { margin-top: clamp(2.75rem, 6vw, 4.5rem); }
-  .groups, .groups > div { display: grid; gap: clamp(3.5rem, 7vw, 5rem); }
-  .groups section { --side: var(--side1); scroll-margin-top: 4.5rem; }
-  .groups .on2 { --side: var(--side2); }
-  .groups .on3 { --side: var(--side3); }
-  .groups h3 { background: color-mix(in oklab, var(--side) 16%, var(--paper)); border-top: 0.4rem solid var(--side); border-radius: 0.4rem; padding: 0.65rem 1.1rem 0.75rem; font-size: 1.375rem; line-height: 1.25; letter-spacing: -0.02em; font-weight: 800; text-align: center; }
-  .replies { margin-top: 2.25rem; display: grid; gap: 4rem clamp(2.5rem, 6vw, 5rem); align-content: start; }
-  .divider { display: flex; align-items: center; gap: 1rem; color: var(--accent); font: 700 1.625rem/1 var(--serif); }
-  .divider::before, .divider::after { content: ''; flex: 1; border: 1px solid; }
+  /* The two sides face each other under their names, so neither one leads. */
+  .name { display: grid; place-items: center; padding: 0.55rem 0.9rem 0.65rem; background: color-mix(in oklab, var(--side) 16%, var(--paper)); border-top: 0.4rem solid var(--side); border-radius: 0.4rem; text-align: center; text-wrap: balance; }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0.7rem; }
+  .pair, .past h3.name { margin-top: clamp(2rem, 5vw, 3.25rem); }
+  .vs { align-self: center; color: var(--accent); font-family: var(--serif); }
+  .replies { position: relative; display: grid; gap: 3rem clamp(3rem, 6vw, 5rem); margin-top: 2rem; }
+  @media (max-width: 40rem) { .pair { font-size: var(--size-text); } }
   @media (min-width: 58rem) {
-    .groups > .sides { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: clamp(1.25rem, 2.5vw, 2.25rem); }
-    .groups > :not(.sides) .replies { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-    /* The "vs." sits level with the two headings, and the line runs down from it. */
-    .divider { flex-direction: column; padding-top: 0.7rem; }
-    .divider::before { display: none; }
+    .replies { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .replies:has(> :only-child) { grid-template-columns: minmax(0, 42rem); justify-content: center; }
+    .facing > :global(.on1) { grid-column: 1; }
+    .facing > :global(.on2) { grid-column: 2; }
+    .facing::before { content: ''; position: absolute; inset: -1.5rem auto 0 calc(50% - 1px); border-left: 2px solid var(--accent); }
   }
-  .closing { margin-top: clamp(3rem, 7vw, 5rem); text-align: center; }
-  .closing h3 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.026em; font-weight: 800; }
-  .closing p { margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.6rem 1.4rem; font-weight: 650; }
-  .updates h2 { font-size: 1.125rem; margin-bottom: 0.5rem; }
+  .again { max-width: 42rem; margin: clamp(2.5rem, 6vw, 4rem) auto 0; background: var(--paper); }
 
+  .talk { background: var(--field); border-block: 1px solid var(--line); padding-block: clamp(2.5rem, 5vw, 4rem); }
 
-  .more { padding-block: clamp(2.75rem, 6vw, 4.5rem) 1rem; }
-  .more h2 { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.375rem); line-height: 1.15; letter-spacing: -0.025em; font-weight: 800; }
-  .more ul { margin-top: 1.5rem; display: grid; gap: 1.75rem clamp(1.5rem, 4vw, 3rem); }
-  .more li :global(img) { border-radius: 0.5rem; margin-bottom: 0.9rem; }
-  .more h3 { margin-top: 0.35rem; font-size: 1.375rem; line-height: 1.22; letter-spacing: -0.018em; font-weight: 750; text-wrap: balance; }
+  .more { padding-block: clamp(2.5rem, 5vw, 4rem) 1rem; }
+  .more ul { margin-top: 1.25rem; display: grid; gap: 1.75rem clamp(1.5rem, 4vw, 3rem); }
+  .more li { position: relative; }
+  .more li:hover h3 a { text-decoration-thickness: 2px; }
+  .more li :global(img) { border-radius: 0.5rem; margin-bottom: 0.8rem; }
+  .more h3 { margin-top: 0.3rem; text-wrap: balance; }
   .more h3 a { color: inherit; text-decoration-color: var(--accent); }
   @media (min-width: 48rem) { .more ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 </style>

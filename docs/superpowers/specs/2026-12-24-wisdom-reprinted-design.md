@@ -1,6 +1,6 @@
 # Wisdom Reprinted: design
 
-*Status: approved December 24, 2026. Page design revised the same day after feedback on the first story.*
+*Status: approved December 24, 2026. The page design below is as of the second design review, December 30.*
 
 The purpose, goals and news-first approach come from you. The exact numbers, rules, page details and tools are my calls, for you to correct. **(proposed)** marks additions you may not expect, so check those first.
 
@@ -42,28 +42,37 @@ Accounts, comments, likes, newsletters, ads, and automatic publishing. *(Account
 ### Home page
 
 ```
-WISDOM REPRINTED                          Search   About   Light/Dark
-All · AI · Executive Power · Free Speech · Economy · World · Society
+                    WISDOM REPRINTED
+All stories v   People   Your matches   About   Search   Sign in   (moon)
 
-EXECUTIVE POWER · June 29, 2026 · Checked Dec 26
-How much control should a president have over
-independent agencies?
-Two-sentence summary of what happened.
-6 replies: Hamilton, Madison, Jefferson ...
+Today's news, and what famous Americans said about the same questions.
 
-[next story]
-[next story]
+[photo]   WORLD   2 days ago
+          Who decides when America goes to war?
+          One sentence on what happened.
+          (Read the story)
+          One short quote and who said it
+          What do you think?  [choice] [choice] [Both have a point]
+
+[card]  [card]  [card]
+[card]  [card]  [card]
+See all stories
 ```
 
-Stories are ordered by event date, newest first. Each has one topic. One menu runs across the top of every page, and the topics open under "All stories". On a phone, the whole menu opens from one button.
+- The newest story with a photo leads, and six more follow as cards, newest first. The rest are under "All stories".
+- A card is one link: photo, topic, how long ago it happened or changed, the question, one sentence and one short quote shown whole. Cards take turns showing each side, unless that would quote someone twice.
+- A vote on the first story is answered right there, with one quote that matches it and one from the other side.
+- One menu runs across the top of every page, and the topics open under "All stories". On a phone, the whole menu opens from one button.
 
 ### Story page
 
-1. A colored cover with the topic, date, headline question and a summary of 60 to 120 words, all centered.
-2. **The story:** 150 to 450 words of plain-language background under short headings, written for someone new to the subject. News sources, status and last-checked date follow.
-3. **Quotes from history:** a change of background color, and one or two sentences saying these people faced a similar question and were not talking about this news.
-4. Replies, grouped under two or more headings of up to 5 words, such as "For more control" and "For more limits". The first two groups sit side by side on wide screens, so neither leads. Readers vote on two separate choices of up to 5 words about the news itself, such as "Require a label" and "Don't require a label". Those mirror each other and never repeat the names over the quotes.
-5. A log of updates and corrections, when there are any.
+1. A cover: the photo, topic, date, when it was last checked, and the question. All centered.
+2. The summary, 60 to 120 words, beside "What do you think?". Readers choose between two answers of up to 5 words about the news itself, such as "Require a label" and "Don't require a label", or "Both have a point". The two mirror each other and never repeat the names over the quotes. A vote is answered with one quote that matches it and one from the other side. If a side has none, the page says so.
+3. A bar that stays at the top: The story, Quotes, Discussion.
+4. **The story:** the newest update, if there is one. Then 150 to 450 words of plain-language background under short headings, written for someone new to the subject. The news sources and earlier updates are one line each, and open.
+5. **Quotes from history:** a change of background color, and a short note saying these people were not talking about this news. The replies come in two or more groups with names of up to 5 words, such as "For more control" and "For more limits". On a computer the first two sit side by side, so neither leads. On a phone they take turns, each with its side's name.
+6. "What do you think now?", which is the same vote again.
+7. The discussion, then three other stories.
 
 ### Each reply
 
@@ -71,24 +80,30 @@ From most to least prominent:
 
 1. The year, speaker and document.
 2. The key sentence, in large type.
-3. **Why it matters today:** the question it shares with this story, in medium type.
-4. **What was happening then:** what the speaker was addressing, including anything that complicates the quote, in small type.
-5. A "Read the full passage" button, which unfolds the full passage (up to about 300 words) in place with the key sentence highlighted. Every passage starts closed, and opening one leaves the others alone.
-6. The proof label (**Own words**, or **Quoting another writer** with the name), a link to the full document, and a link to share the quote.
+3. **Why it matters today:** the question it shares with this story.
+4. **What was happening then:** what the speaker was addressing, including anything that complicates the quote.
+5. One row of controls: "Read the full passage", "Discuss" and "Relevant?". The passage (up to about 300 words) unfolds in place with the key sentence highlighted, above links to the full document and to this quote. Every passage starts closed, and opening one leaves the others alone.
 
-It works by keyboard, and passages open without JavaScript.
+If the speaker was quoting another writer, the reply names that writer. Everything works by keyboard, and passages open without JavaScript.
 
 ### Other pages
 
 - **Document:** the full letter or paper, with the quoted passage highlighted and a link to the archive. It opens in a new tab and keeps a "Back to the story" bar in view, which returns to the same quote. All outside links also open in new tabs. For copyrighted works, "Full document" goes to an authorized copy elsewhere instead.
-- **Person:** short biography, all their quotes and the stories they reply to.
+- **Person:** short biography, then all their quotes and the stories they reply to. The poll numbers and the portrait's credit come last.
+- **Your matches:** one story at a time, under the faces of everyone quoted. A vote lights up the people whose quotes agree with it. After three votes the best match shows, and each person opens to show the quotes that match and the ones that don't.
 - **About:** the proof, relevance and neutrality rules below.
-- **Your matches:** whose quotes are on the side the reader voted for. Each person opens to show the quotes that match and the ones that don't.
 - **Wrongly credited quotes:** famous quotes that fail the proof rule. **(proposed)**
 
 ### Look
 
-A restrained magazine style. Heavy sans-serif type for the present, serif for the past, a cream and light brown palette (charcoal in dark mode), forest green and wheat for a story's two sides, and one printing-inspired touch: the site name, years and main past heading look printed twice, slightly out of line. No carousels, pop-ups or scroll effects. Titles and buttons use everyday words, are as short as they can be, and say what the reader will find. It must work well on phones, by keyboard, and in light and dark modes.
+A restrained magazine style. Heavy sans-serif type for the present, serif for the past, a cream and light brown palette (charcoal in dark mode), forest green and wheat for a story's two sides, and one printing-inspired touch: the site name, years and people's names look printed twice, slightly out of line. No carousels, pop-ups or scroll effects.
+
+- **Words:** titles and buttons use everyday words, are as short as they can be, and say what the reader will find. A page says each thing once, where it's needed.
+- **Sizes:** all text uses the seven sizes in `src/styles/global.css`.
+- **Movement** only answers something the reader did: a vote brings a quote or lights up a face. Nothing moves by itself, and readers who ask their device for less motion get none.
+- **Phones:** everything that stands on its own is at least 44 pixels tall.
+
+It must work well on phones, by keyboard, and in light and dark modes. The browser tests check the sizes, the contrast and the 44 pixels.
 
 ## Editorial rules
 
@@ -213,9 +228,12 @@ If time runs short, cut the misattributed page first, then people pages, then th
 - Every wider voice has recorded poll evidence.
 - You have read and approved every story.
 
-## Changes from the design review (December 2026)
+## Changes from the design reviews (December 2026)
 
-- **Homepage and topic pages:** the newest story leads with its full summary and a quote from each side. The rest show two sentences and one quote. Those cards take turns showing each side. If the record leans one way, the card shows the fuller side.
-- **Story pages:** links under the summary go straight to each side's quotes, and every story ends with three others.
+The page design above includes these. The main ones, and why:
+
+- **Less on the front page (December 30).** Each card had about 100 words and 5 links. Now it has one sentence, one whole quote and one link. The sentence is `card` in the story's file, and the quote is the first one in its group, so the clearest quote goes first. Readers' votes still reorder the quotes on the story page, but not the one on the card, which has to make sense on its own.
+- **Quotes before the discussion (December 30).** The discussion had moved up so people would notice it, which pushed the quotes far down on phones. It now follows the quotes, and the bar at the top still leads to it.
+- **Results after 10 votes (December 30).** "100%" from one vote says nothing about readers. Until then, a vote is answered with quotes.
 - **People page:** lists everyone quoted, oldest first.
 - **Portraits:** only images that are free for anyone to use, credited on the person's page. The picture is `public/portraits/<id>.jpg` (400 by 500 pixels, gray), and the credit goes under `portrait` in the person's file. `npm run pictures` makes the lighter copies. The site prints them all in the same brown.
