@@ -1,0 +1,95 @@
+topic: Economy
+question: Should America tax imports to protect industry?
+card: >-
+  President Trump ordered a 15% tax on imported refined copper, rising to 30% in 2028,
+  to build up American production.
+vote:
+  - Raise taxes on imports
+  - Lower taxes on imports
+eventDate: 2026-12-30
+checkedOn: 2026-12-31
+status: developing
+summary: >-
+  President Trump ordered a new tax on imported refined copper on December 30, 2026. It
+  starts at 15% on January 1, 2027, and rises to 30% a year later. The White House says
+  America relies too much on copper refined abroad, which it calls a threat to national
+  security. Companies that make electrical equipment, vehicles and other goods use
+  copper, and critics of the tax warn that their costs could rise.
+background:
+  - heading: What was ordered
+    text: >-
+      A tariff is a tax on goods brought into the country. Refined copper is copper
+      that has been purified so factories can use it in things like wires. The order
+      adds a tariff on it and tells officials they may negotiate with other countries.
+      The United States imports about half the copper it uses. Chile is its largest
+      foreign supplier of refined copper.
+  - heading: Why people disagree
+    text: >-
+      The White House says tariffs help American companies compete and bring copper
+      refining back. A higher price on imports can make it worth building plants at
+      home. But American companies that buy copper may pay more, and may pass the cost
+      on to their customers.
+  - heading: Who sets tariffs
+    text: >-
+      The Constitution gives Congress the power to set taxes on imports. Congress has
+      passed laws handing the president some of that power. This order uses a 1962 law
+      about imports that threaten national security. In February 2026, the Supreme
+      Court ruled 6-3 that a different law, about national emergencies, did not let
+      the president impose tariffs.
+  - heading: The wider fight
+    text: >-
+      Since 2025, Trump has put tariffs on many goods, including steel, aluminum and
+      cars. The Tax Foundation, a research group, estimates that tariffs cost the
+      average household about $1,000 in 2025.
+sources:
+  - name: "The White House: the order on refined copper"
+    url: https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/
+    kind: official
+  - name: "The White House: fact sheet on the order"
+    url: https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-addresses-national-security-risks-by-protecting-the-american-copper-refining-industry/
+    kind: official
+  - name: "The Nation Thailand: report on the copper tariff"
+    url: https://www.nationthailand.com/news/world/40075276
+    kind: news
+  - name: "Supreme Court: the February 2026 tariff ruling (PDF)"
+    url: https://www.supremecourt.gov/opinions/25pdf/24-1287_4gcj.pdf
+    kind: official
+  - name: "National Archives: the Constitution (see Article I, Section 8)"
+    url: https://www.archives.gov/founding-docs/constitution-transcript
+    kind: official
+  - name: "Al Jazeera: what tariffs have done so far"
+    url: https://www.aljazeera.com/economy/2026/12/30/trumps-tariffs-have-been-abject-failure-in-achieving-any-goals-experts
+    kind: news
+groups:
+  - heading: Make it at home
+    replies:
+      - quote: jefferson-manufactures-independence
+        link: >-
+          Is it risky to depend on other countries for goods you need? Jefferson came
+          to think so. The White House gives a similar reason for the copper tax.
+      - quote: hamilton-aid-indispensable
+        link: >-
+          Can a new industry compete with foreign ones that get government help?
+          Hamilton thought not without help of its own. The White House also blames
+          foreign subsidies for the decline of copper refining here.
+      - quote: washington-essential-supplies
+        link: >-
+          Which goods matter too much to buy from others? Washington put military
+          supplies first. Today's order calls copper essential for defense.
+  - heading: Keep trade open
+    replies:
+      - quote: madison-commercial-shackles
+        link: >-
+          Who decides best what a country should make? Madison generally trusted
+          free exchange over lawmakers, while allowing some exceptions. The fight
+          now is over which industries count.
+      - quote: eisenhower-mutual-advantages
+        link: >-
+          Does trade have to have a loser? Eisenhower said buyers and sellers both
+          gain. Tariffs raise the question of who pays when trade is made harder.
+      - quote: kennedy-cheaper-materials
+        link: >-
+          What if the thing being taxed is what other factories are built on? Kennedy
+          argued that cheaper materials meant cheaper American goods. That is the
+          worry about taxing copper.
+updates: []
