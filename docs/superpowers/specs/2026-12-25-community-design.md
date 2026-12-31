@@ -1,6 +1,6 @@
 # Community: design
 
-*Status: approved December 25, 2026. Adds to the [main design](2026-12-24-wisdom-reprinted-design.md), which left accounts and comments out of the first version.*
+*Status: approved December 25, 2026. Adds to the [main design](2026-12-24-wisdom-reprinted-design.md), which left accounts and comments out of the first version. Several parts have changed since: see [the end](#changes-since-then).*
 
 The owner asked for accounts, votes on whether a quote fits its story, quotes ordered by those votes, and comments. The numbers and the lines marked **(my call)** are the builder's choices, for the owner to correct.
 
@@ -98,3 +98,12 @@ Comments (6)
 - Create the Supabase project and the Google sign-in screen. The builder gives step-by-step help but never sees the passwords.
 - Review waiting comments, ideally every day or two.
 - Approve each of the two pull requests: votes and accounts first, then comments.
+
+## Changes since then
+
+- **One discussion per story**, after the quotes, instead of comments on each quote. A comment can be about one quote. The best liked rise, replies can have replies, and a reader can say that a comment changed their mind.
+- **Votes on the story itself.** Readers choose between two answers or "Both have a point", with or without an account. A vote without one stays on the reader's device until they sign in. Results show once a story has 10 votes.
+- **Your matches** compares those votes with the side each person's quotes are on.
+- **Under each quote** there is now one short row: "Relevant? Yes No". The score appears after the first vote.
+- **Order:** the front page keeps the quote the editors put first. Only the story page follows readers' votes.
+- **The control panel** replaced the review page. It also has switches for comments, votes and new accounts, and messages from readers.

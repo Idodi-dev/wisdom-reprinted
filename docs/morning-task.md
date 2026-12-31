@@ -22,7 +22,7 @@ A scheduled Claude task follows this page every morning. It looks for news, draf
 Take the three developing stories that have gone unchecked the longest. For each, look for anything new since `checkedOn`.
 
 - **Nothing new:** change only `checkedOn`.
-- **Something new:** change the summary and background so they're true today, add the source, and add a dated line under `updates`. If the question is settled, set `status: settled`.
+- **Something new:** change the summary, the front page sentence (`card`) and the background so they're true today, add the source, and add a dated line under `updates`. If the question is settled, set `status: settled`.
 - **Something on the page is wrong:** fix it, and put it first in the pull request.
 
 Put all of this in one pull request, on the branch `claude/update-YYYY-MM-DD`.
@@ -56,8 +56,10 @@ Copy the shape of `content/stories/who-decides-war.yaml`.
 
 - Write for someone who has never heard of the subject. Explain every name, group and law the first time.
 - Short, plain sentences. Headings of up to five words that say what the section is about.
+- `card` is the only sentence about the news on the front page: who did what, in 25 words at most. Leave out the date, which stands beside it.
 - Facts only. Use the words each side would accept for itself, and give both the same care and about the same length.
 - `vote` is what a reader would choose about the news itself. Both choices are short, mirror each other, use no loaded words, and never repeat the names over the quotes. The first one belongs to the first group of quotes, the second to the second.
+- Put the clearest quote first in each group: one that makes sense on its own, in 40 words at most. It also stands on the front page and answers readers' votes.
 - Write it fresh. Never copy sentences from an article.
 - Use a picture only if nobody owns it, such as a photo taken by the U.S. government. Check its license page. Then run `npm run pictures`. Without a good one, leave the picture out.
 

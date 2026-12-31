@@ -7,7 +7,7 @@ import { draftPage } from '../../scripts/draft-page.ts';
 const site = () => {
   const dir = mkdtempSync(join(tmpdir(), 'draft-'));
   const files = {
-    'stories/a-story/index.html': `<!doctype html><html lang="en"><head><title>A question? | Wisdom Reprinted</title><link rel="canonical" href="https://live.example/">
+    'stories/a-story/index.html': `<!doctype html><html lang="en"><head><title>A question? | Wisdom Reprinted</title><meta name="description" content="A court ruled on &#34;it&#34;."><link rel="canonical" href="https://live.example/">
       <link rel="stylesheet" href="/wisdom-reprinted/_astro/a.css"><script>let early;</script></head><body>
       <picture><source type="image/avif" srcset="/wisdom-reprinted/pictures/a.avif 800w"><img src="/wisdom-reprinted/pictures/a.jpg" srcset="/wisdom-reprinted/pictures/a-small.jpg 800w" alt=""></picture>
       <a href="/wisdom-reprinted/people/someone/">Someone</a> <a href="#news">The story</a> <a href="https://source.example/">Source</a>
@@ -38,6 +38,8 @@ test('the page says it is a draft and leads to the pull request', () => {
   const page = draftPage(site(), 'a-story', 'https://github.com/someone/project/pull/7');
   expect(page).toContain('<title>Draft: A question?</title>');
   expect(page).toContain("This version isn't on the site yet.");
+  // The owner also approves the sentence that stands on the front page.
+  expect(page).toContain('On the front page: A court ruled on &#34;it&#34;.');
   expect(page).toContain('href="https://github.com/someone/project/pull/7"');
 });
 

@@ -1,8 +1,10 @@
+import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { draftPage } from '../../scripts/draft-page.ts';
 
 // The page the owner reads before a story goes live. It is one file that has to work with nothing else around it.
+const card = /^card: (.+)$/m.exec(readFileSync('tests/e2e/content/stories/settled-story.yaml', 'utf8'))![1]!;
 const draft = () => draftPage('.test-dist', 'settled-story', 'https://github.com/someone/project/pull/7');
 
 test('a draft shows the whole story and loads nothing', async ({ page }) => {
@@ -11,6 +13,7 @@ test('a draft shows the whole story and loads nothing', async ({ page }) => {
   await page.setContent(draft());
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Publish or reject it on GitHub' })).toBeVisible();
+  await expect(page.getByRole('complementary', { name: 'About this draft' })).toContainText(`On the front page: ${card}`);
   // The voting choices are there to read, but do nothing.
   await expect(page.locator('.stand button').filter({ visible: true })).toHaveCount(3);
   await expect(page.locator('.stand button').first()).toBeDisabled();

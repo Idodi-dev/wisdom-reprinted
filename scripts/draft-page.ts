@@ -11,6 +11,7 @@ const TYPES: Record<string, string> = { '.jpg': 'image/jpeg', '.png': 'image/png
 
 const STYLE = `
   .draft { margin: 0; padding: 0.75rem 1rem; background: var(--mark); color: var(--ink); text-align: center; line-height: 1.5; }
+  .draft p { max-width: 48rem; margin-inline: auto; }
   .draft a { color: inherit; font-weight: 700; }
   /* Menus, comments and quote votes can't work in a single file, and there are no votes to show. */
   nav[aria-label="Main"], .menu-button, .talk, .again, .fit, .discuss, .now, .stand .state, .parts li:has([href="#discussion"]) { display: none !important; }
@@ -25,10 +26,12 @@ export function draftPage(site: string, id: string, pullRequest?: string): strin
     // The basic Latin letters are enough. Anything rarer uses the reader's own font.
     .replace(/@font-face\s*\{[^}]*\}/g, (font) => (/-latin-(?!ext)/.test(font) ? font : ''))
     .replace(/url\((\/[^)]+)\)/g, (_, path) => `url(${inside(path)})`);
-  const note = `<aside class="draft" aria-label="About this draft"><strong>Draft.</strong> This version isn't on the site yet. Votes and comments don't work here.${
-    pullRequest ? ` <a href="${pullRequest}">Publish or reject it on GitHub</a>` : ''}</aside>`;
+  const page = readFileSync(join(site, 'stories', id, 'index.html'), 'utf8');
+  const card = /<meta name="description" content="([^"]*)"/.exec(page)?.[1];
+  const note = `<aside class="draft" aria-label="About this draft"><p><strong>Draft.</strong> This version isn't on the site yet. Votes and comments don't work here.${
+    pullRequest ? ` <a href="${pullRequest}">Publish or reject it on GitHub</a>` : ''}</p>${card ? `<p>On the front page: ${card}</p>` : ''}</aside>`;
 
-  return readFileSync(join(site, 'stories', id, 'index.html'), 'utf8')
+  return page
     .replace(/<script\b[\s\S]*?<\/script>/g, '')
     .replace(/<section class="more[\s\S]*?<\/section>/, '')
     .replace(/<source\b[^>]*>|<link rel="canonical"[^>]*>|<meta (?:property="og:|name="twitter:)[^>]*>/g, '')
