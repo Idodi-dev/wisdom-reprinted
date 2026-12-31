@@ -1,16 +1,16 @@
 topic: Economy
 question: How much debt should we leave the next generation?
 card: >-
-  The federal government owes about $40.8 trillion, close to the legal borrowing limit of
+  The federal government owes about $40.9 trillion, close to the legal borrowing limit of
   about $41.1 trillion.
 vote:
   - Allow more borrowing
   - Allow less borrowing
 eventDate: 2026-12-23
-checkedOn: 2026-12-28
+checkedOn: 2026-12-31
 status: developing
 summary: >-
-  The federal government owed $40.8 trillion on December 23, 2026, according to the Treasury
+  The federal government owed $40.9 trillion on December 29, 2026, according to the Treasury
   Department. That is close to the legal borrowing limit of about $41.1 trillion, which
   Congress would have to raise or suspend for borrowing to continue. The government spent
   about $2 trillion more than it took in during the last budget year. Interest on the debt
@@ -108,4 +108,6 @@ groups:
           What do we owe people who are not old enough to have a say? Eisenhower
           warned against using up tomorrow's resources for today's comfort. Interest
           payments are one way that a bill gets passed along.
-updates: []
+updates:
+  - on: 2026-12-31
+    text: Updated the debt to the Treasury Department's figure for December 29, about $40.9 trillion.
