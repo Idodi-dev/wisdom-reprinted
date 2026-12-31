@@ -33,7 +33,7 @@ const fullDocument =
     <Portrait person={person} width="5rem" />
     <div>
       <p class="year" aria-hidden="true" data-pagefind-ignore>{doc.year}</p>
-      <h4 id={`s-${quote.id}`}><a href={href(`/people/${person.id}/`)}>{person.name}</a></h4>
+      <h4 id={`s-${quote.id}`}><a class="whole" href={href(`/people/${person.id}/`)}>{person.name}</a></h4>
       <p class="quiet">{doc.title}, {doc.date}</p>
     </div>
   </header>
@@ -68,13 +68,14 @@ const fullDocument =
 
 <style>
   .reply { scroll-margin-top: 4.5rem; max-width: var(--measure); }
-  header { display: flex; align-items: center; gap: 1.1rem; }
+  header { position: relative; display: flex; align-items: center; gap: 1.1rem; }
   .side { margin-bottom: 1.1rem; padding-top: 0.5rem; border-top: 0.3rem solid var(--side); font-size: var(--size-small); line-height: 1.4; font-weight: 700; }
   /* On a computer each side has its own column, with its name at the top. */
   @media (min-width: 58rem) { .side { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
   .year { margin-bottom: 0.4rem; font: 700 var(--size-h2)/0.9 var(--serif); letter-spacing: -0.03em; color: var(--accent); text-shadow: 0.07em 0.06em 0 var(--mark); }
   h4 { font-size: var(--size-text); line-height: 1.35; font-weight: 700; }
-  h4 a { display: inline-block; padding-block: 0.1rem; color: inherit; text-decoration-color: var(--accent); }
+  h4 a { color: inherit; text-decoration-color: var(--accent); }
+  header:hover h4 a { text-decoration-thickness: 2px; }
   header .quiet { line-height: 1.4; }
   blockquote { margin-top: 1.1rem; font: 400 var(--size-h3)/1.36 var(--serif); letter-spacing: -0.01em; text-wrap: pretty; }
   .proof { margin-top: 0.75rem; font-weight: 600; }

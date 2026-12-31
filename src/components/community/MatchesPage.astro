@@ -119,7 +119,6 @@ const quotesBy = (id: string) => stories.flatMap((story) => storyVoices(story).f
 <style>
   .wrap { max-width: 60rem; padding-block: clamp(1.75rem, 4vw, 3rem) 2rem; }
   header { text-align: center; max-width: 42rem; margin-inline: auto; }
-  h1 { font: 800 clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem)/1.04 var(--sans); letter-spacing: -0.042em; text-wrap: balance; }
   .answer { margin-top: 0.7rem; font-size: var(--size-large); line-height: 1.45; font-weight: 600; text-wrap: balance; }
   .answer:focus-visible { outline: none; }
   :global(html[data-js]) .no-js { display: none; }
@@ -136,7 +135,7 @@ const quotesBy = (id: string) => stories.flatMap((story) => storyVoices(story).f
   .plain { min-height: 2.75rem; padding: 0; color: var(--accent); font-size: var(--size-small); font-weight: 650; text-decoration: underline; text-underline-offset: 0.18em; }
   .question { display: grid; gap: 1rem 1.75rem; margin-top: 0.25rem; }
   .question :global(h2) { font-size: var(--size-h3); }
-  .question :global(h2 a) { color: inherit; text-decoration-color: var(--accent); }
+  .question :global(h2 a) { display: inline-block; margin-block: -0.5rem; padding-block: 0.5rem; color: inherit; text-decoration-color: var(--accent); }
   .question :global(img) { aspect-ratio: 5 / 2; object-fit: cover; border-radius: 0.5rem; }
   .question :global(.stand:focus) { outline: none; }
   /* Here the next story is the answer to a vote, so the line about being first would only be in the way. */
@@ -185,7 +184,6 @@ const quotesBy = (id: string) => stories.flatMap((story) => storyVoices(story).f
   @media (min-width: 48rem) { .people { grid-template-columns: 1fr 1fr; } .people .best { grid-column: 1 / -1; } }
   .show-all { margin-top: 0.75rem; }
   .how, .record { margin-top: clamp(2.25rem, 5vw, 3.25rem); }
-  .how h2, .record h2 { font-size: var(--size-h3); line-height: 1.2; letter-spacing: -0.025em; font-weight: 800; }
   .how p { max-width: 42rem; margin-top: 0.6rem; }
   dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0 0; }
   dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 1rem 1.1rem; background: var(--wash); border-radius: 0.6rem; }

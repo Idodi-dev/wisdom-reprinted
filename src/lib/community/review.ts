@@ -122,7 +122,7 @@ export async function startReview() {
     });
     return make('li', { class: 'item' },
       make('p', { class: 'reason' }, REASONS[item.reason]),
-      make('p', { class: 'who', id: who }, box, make('strong', {}, item.name), make('time', { datetime: item.posted }, longDate(item.posted))),
+      make('p', { class: 'who', id: who }, make('label', {}, box, make('strong', {}, item.name)), make('time', { datetime: item.posted }, longDate(item.posted))),
       make('p', { class: 'body' }, item.body),
       where(item),
       tools,
@@ -154,7 +154,7 @@ export async function startReview() {
     const tools = make('p', { class: 'choices' });
     tools.append(button('Delete', () => confirm(tools, 'Yes, delete it', () => act(tools, 'Deleted.', () => call('clear_message', { p_id: mail.id })))));
     const who = make('p', { class: 'who' }, make('time', { datetime: mail.sent }, longDate(mail.sent)));
-    if (mail.reply_to) who.prepend(make('a', { href: `mailto:${mail.reply_to}` }, mail.reply_to));
+    if (mail.reply_to) who.prepend(make('a', { class: 'tap', href: `mailto:${mail.reply_to}` }, mail.reply_to));
     return make('li', { class: 'message' }, who, make('p', { class: 'body' }, mail.body), tools);
   }
 

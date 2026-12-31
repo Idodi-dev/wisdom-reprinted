@@ -18,9 +18,10 @@ const complain = (text = '') => { find('.problem').textContent = text; };
 function show(state: State) {
   for (const section of page().querySelectorAll<HTMLElement>('[data-state]')) section.hidden = section.dataset.state !== state;
   document.documentElement.toggleAttribute('data-member', hasSession());
+  document.title = document.title.replace(/^[^|]+/, hasSession() ? 'Account ' : 'Sign in ');
   find('.waiting').hidden = !pendingVote();
   // Move to the new part of the page, so people using a keyboard or a screen reader aren't left behind.
-  if (state !== 'loading') find(`[data-state="${state}"]`).querySelector<HTMLElement>('h2')?.focus();
+  if (state !== 'loading') (find(`[data-state="${state}"]`).querySelector('h2') ?? find('h1')).focus();
 }
 
 /** Count the vote the reader made before signing in, then take them back to where they were. */

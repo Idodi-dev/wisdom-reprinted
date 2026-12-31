@@ -20,7 +20,7 @@ const months = Map.groupBy(Astro.props.stories, (story) => `${parts(story)[0]} $
           <span class="picture"><StoryPicture story={story} sizes="8rem" /></span>
           <div>
             <p class="dateline quiet"><span class="topic">{story.topic}</span><time datetime={story.eventDate}>{parts(story).slice(0, 2).join(' ')}</time></p>
-            <h3><a href={href(`/stories/${story.id}/`)}>{story.question}</a></h3>
+            <h3><a class="whole" href={href(`/stories/${story.id}/`)}>{story.question}</a></h3>
           </div>
         </li>
       ))}
@@ -30,13 +30,10 @@ const months = Map.groupBy(Astro.props.stories, (story) => `${parts(story)[0]} $
 
 <style>
   section { margin-top: clamp(1.75rem, 4vw, 2.75rem); }
-  h2 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -0.02em; font-weight: 800; }
   ul { margin-top: 0.75rem; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
   li { position: relative; display: flex; align-items: center; gap: 1.1rem; padding-block: 0.9rem; border-top: 1px solid var(--line); }
   .picture { flex: none; width: clamp(5.5rem, 22vw, 8rem); border-radius: 0.35rem; overflow: hidden; }
-  h3 { margin-top: 0.15rem; font-size: 1.1875rem; line-height: 1.25; letter-spacing: -0.015em; font-weight: 750; text-wrap: pretty; }
+  h3 { margin-top: 0.15rem; font-size: var(--size-large); line-height: 1.25; letter-spacing: -0.015em; font-weight: 750; text-wrap: pretty; }
   h3 a { color: inherit; text-decoration: none; }
-  /* The whole row leads to the story. */
-  h3 a::after { content: ''; position: absolute; inset: 0; }
   li:hover h3 a { text-decoration: underline; text-decoration-thickness: 2px; }
 </style>

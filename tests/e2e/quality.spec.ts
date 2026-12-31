@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+import { comment, signedIn, startService } from './service.ts';
 
 const paths = [
   '',
@@ -36,7 +37,66 @@ for (const path of paths) {
   });
 }
 
-for (const path of ['', 'stories/settled-story/']) {
+/** Everything that is hard to press on a phone: controls with less than 44 pixels of room, up and down, that aren't part of a sentence. */
+const hardToPress = (page: Page) => page.evaluate(() => {
+  const found: string[] = [];
+  for (const control of document.querySelectorAll<HTMLElement>('a[href], button, summary, input, select, textarea')) {
+    if (!control.checkVisibility({ visibilityProperty: true }) || control.getBoundingClientRect().right < 0) continue;
+    const sentence = control.closest<HTMLElement>('p, li, dd, h2, h3, label');
+    if (control.matches('a') && getComputedStyle(control).display === 'inline' && sentence && sentence.innerText.trim().length > control.innerText.trim().length + 3) continue;
+    control.scrollIntoView({ block: 'center' });
+    const box = control.getClientRects()[0]!;
+    const [x, y] = [box.left + Math.min(box.width / 2, 30), box.top + box.height / 2];
+    const answers = (up: number) => {
+      const at = document.elementFromPoint(x, y - up)?.closest('a, button, summary, input, select, textarea, label');
+      return at === control || (at instanceof HTMLLabelElement && at.control === control);
+    };
+    let room = 1;
+    for (const way of [1, -1]) for (let i = 1; i < 44 && answers(i * way); i++) room++;
+    if (room < 44) found.push(`${room}px: ${control.innerText.trim() || control.outerHTML.slice(0, 80)}`);
+  }
+  return found;
+});
+
+for (const path of [...paths, 'contact/', 'no-such-page/']) {
+  test(`everything is easy to press on a phone: /${path}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(path);
+    expect(await hardToPress(page)).toEqual([]);
+    if (path) return;
+    await page.getByRole('button', { name: 'Menu' }).click();
+    await page.getByRole('banner').getByText('All stories').first().click();
+    expect(await hardToPress(page)).toEqual([]);
+  });
+}
+
+test('what members and the owner use is easy to press on a phone', async ({ page }) => {
+  await startService(page, {
+    name: 'Anna', canReview: true, approved: true, sides: { 'settled-story': 1, 'developing-story': 2 },
+    comments: [comment(1, 'A thought.'), comment(2, 'An answer.', { parent: 1 }), comment(3, 'My own.', { mine: true, name: 'Anna' })],
+    queue: [{ id: 9, story: 'settled-story', quote: null, name: 'Ben', body: 'Hello', reason: 'new' }],
+    messages: [{ id: 1, body: 'A mistake.', reply_to: 'someone@example.com' }],
+  });
+  await signedIn(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const [path, ready] of [['account/', 'Signed in as Anna'], ['stories/settled-story/', 'A thought.'], ['your-matches/', 'Your votes (2)'], ['review/', 'Hello']] as const) {
+    await page.goto(path);
+    if (path.startsWith('stories')) await page.locator('#discussion').scrollIntoViewIfNeeded();
+    await expect(page.getByText(ready).first()).toBeVisible();
+    expect.soft(await hardToPress(page), path).toEqual([]);
+  }
+});
+
+test('joining is easy on a phone', async ({ page }) => {
+  await startService(page);
+  await signedIn(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('account/');
+  await expect(page.getByLabel('Public name')).toBeVisible();
+  expect(await hardToPress(page)).toEqual([]);
+});
+
+for (const path of paths) {
   test(`keeps to seven text sizes: /${path}`, async ({ page }) => {
     await page.goto(path);
     const sizes = await page.evaluate(() => {

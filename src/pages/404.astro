@@ -6,12 +6,11 @@ import { href } from '../lib/site.ts';
   <div class="wrap">
     <h1>Page not found</h1>
     <p>There is no page at this address. It may have moved, or the link may have a typo.</p>
-    <p><a href={href('/stories/')}>See all stories</a></p>
+    <p><a class="main-button" href={href('/stories/')}>See all stories</a></p>
   </div>
 </Base>
 
 <style>
   .wrap { max-width: 42rem; padding-block: clamp(1.75rem, 4vw, 3rem) 2rem; text-align: center; }
-  h1 { font: 800 clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem)/1.06 var(--sans); letter-spacing: -0.028em; }
   p { margin-top: 1rem; }
 </style>

@@ -54,8 +54,8 @@ const stories = newestFirst(library.stories.values())
       {doc.disputed && <p><strong>Disputed authorship:</strong> {doc.disputed}</p>}
       {doc.note && <p class="quiet">{doc.note}</p>}
       <p class="links">
-        <NewTabLink href={doc.archiveUrl}>Original source: {doc.archiveName}</NewTabLink>
-        {doc.secondSourceUrl && <NewTabLink href={doc.secondSourceUrl}>Compare with another source</NewTabLink>}
+        <NewTabLink class="tap" href={doc.archiveUrl}>Original source: {doc.archiveName}</NewTabLink>
+        {doc.secondSourceUrl && <NewTabLink class="tap" href={doc.secondSourceUrl}>Compare with another source</NewTabLink>}
       </p>
     </header>
     <div class="document-text">{parts.map((part) =>
@@ -79,15 +79,15 @@ const stories = newestFirst(library.stories.values())
 
 <style>
   .back { position: sticky; top: 0; z-index: 1; background: var(--cover); }
-  .back .wrap { display: grid; justify-items: start; gap: 0.2rem; padding-block: 0.8rem; }
-  .back a { color: var(--on-cover); font-weight: 650; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .back .wrap { display: grid; justify-items: start; padding-block: 0.2rem; }
+  .back a { padding-block: 0.55rem; color: var(--on-cover); font-weight: 650; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .back a:focus-visible { outline-color: var(--on-cover); outline-offset: -2px; }
   .title { font-weight: 400; }
   article { max-width: 44rem; padding-block: clamp(2.5rem, 6vw, 4.5rem); }
   header { display: grid; gap: 0.75rem; justify-items: center; text-align: center; padding-bottom: 2rem; border-bottom: 1px solid var(--line); }
   h1 { font: 700 clamp(2rem, 1.4rem + 2.4vw, 3.125rem)/1.08 var(--serif); letter-spacing: -0.025em; text-wrap: balance; }
-  .by { font-size: 1.125rem; }
-  .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem 1.25rem; }
-  .document-text { margin-top: 2rem; font: 400 1.1875rem/1.7 var(--serif); white-space: pre-line; }
+  .by { font-size: var(--size-large); }
+  .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.25rem; }
+  .document-text { margin-top: 2rem; font: 400 var(--size-large)/1.7 var(--serif); white-space: pre-line; }
   mark, mark span { scroll-margin-top: 30vh; }
 </style>

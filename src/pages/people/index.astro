@@ -13,7 +13,7 @@ import { href } from '../../lib/site.ts';
         <li>
           <Portrait person={person} width="6.5rem" />
           <div>
-            <h2><a href={href(`/people/${person.id}/`)}>{person.name}</a></h2>
+            <h2><a class="whole" href={href(`/people/${person.id}/`)}>{person.name}</a></h2>
             <p class="years">{person.born} to {person.died}</p>
             <p>{person.bio}</p>
             <p class="quiet">{quotes.length} {quotes.length === 1 ? 'quote' : 'quotes'}</p>
@@ -26,13 +26,14 @@ import { href } from '../../lib/site.ts';
 
 <style>
   .wrap { max-width: 64rem; padding-block: clamp(1.75rem, 4vw, 3rem) 2rem; }
-  h1 { font: 700 clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem)/1.06 var(--serif); letter-spacing: -0.028em; text-align: center; }
-  .intro { margin-top: 0.9rem; font-size: 1.125rem; text-align: center; text-wrap: balance; }
+  h1 { font-family: var(--serif); font-weight: 700; letter-spacing: -0.028em; }
+  .intro { margin-top: 0.9rem; font-size: var(--size-large); text-align: center; text-wrap: balance; }
   ul { margin-top: clamp(2rem, 5vw, 3.5rem); padding: 0; list-style: none; display: grid; gap: clamp(2rem, 4vw, 3rem) clamp(2rem, 5vw, 4rem); }
-  li { display: flex; align-items: flex-start; gap: 1.4rem; }
-  h2 { font: 700 1.5rem/1.2 var(--serif); letter-spacing: -0.018em; }
+  li { position: relative; display: flex; align-items: flex-start; gap: 1.4rem; }
+  h2 { font: 700 var(--size-h3)/1.2 var(--serif); letter-spacing: -0.018em; }
   h2 a { color: inherit; text-decoration-color: var(--accent); }
-  .years { font: 600 1.0625rem/1.4 var(--serif); color: var(--accent); }
+  li:hover h2 a { text-decoration-thickness: 2px; }
+  .years { font: 600 var(--size-text)/1.4 var(--serif); color: var(--accent); }
   .years + p { margin-top: 0.4rem; line-height: 1.5; }
   .quiet { margin-top: 0.4rem; }
   @media (min-width: 48rem) { ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

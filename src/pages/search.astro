@@ -26,14 +26,13 @@ import Base from '../layouts/Base.astro';
 
 <style>
   .wrap { max-width: 46rem; padding-block: clamp(1.75rem, 4vw, 3rem) 3rem; }
-  h1 { font: 800 clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem)/1.06 var(--sans); letter-spacing: -0.028em; text-align: center; }
-  .intro { margin-top: 0.9rem; font-size: 1.125rem; text-align: center; }
+  .intro { margin-top: 0.9rem; font-size: var(--size-large); text-align: center; }
   .notice { margin-top: 1.5rem; padding: 0.8rem 1.1rem; background: var(--mark); border-radius: 0.5rem; }
   html[data-js] .no-js, html:not([data-search-failed]) .failed { display: none; }
   html:not([data-js]) .search, html[data-search-failed] .search { display: none; }
   .search { margin-top: 2rem; }
   input {
-    width: 100%; min-height: 3.25rem; padding: 0.5rem 1rem; font: inherit; font-size: 1.125rem;
+    width: 100%; min-height: 3.25rem; padding: 0.5rem 1rem; font: inherit; font-size: var(--size-large);
     color: inherit; background: var(--field); border: 2px solid var(--accent); border-radius: 0.5rem;
   }
   input::placeholder { color: var(--quiet); opacity: 1; }
@@ -45,9 +44,9 @@ import Base from '../layouts/Base.astro';
 
   /* The script writes the results, so these rules have to reach inside the list. */
   .results :global(.result) { padding-block: 1.6rem; border-top: 1px solid var(--line); }
-  .results :global(h2) { font-size: 1.375rem; line-height: 1.2; letter-spacing: -0.02em; font-weight: 750; }
+  .results :global(h2) { font-size: var(--size-h3); line-height: 1.2; letter-spacing: -0.02em; font-weight: 750; }
   .results :global(h2 a) { color: inherit; }
-  .results :global(p) { margin-top: 0.4rem; font: 400 1.0625rem/1.5 var(--serif); }
+  .results :global(p) { margin-top: 0.4rem; font: 400 var(--size-text)/1.5 var(--serif); }
   .results :global(ul) { margin-top: 0.9rem; padding-left: 1.1rem; border-left: 3px solid var(--cover); list-style: none; display: grid; gap: 0.8rem; }
   .results :global(li a) { font-weight: 650; }
 </style>

@@ -2,9 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import { href } from '../../lib/site.ts';
 ---
-<Base title="Account" description="Sign in to vote on quotes and join the discussion." noindex>
+<Base title="Sign in" description="Sign in to vote on quotes and join the discussion." noindex>
   <div class="wrap account" data-pagefind-ignore>
-    <h1>Account</h1>
+    <h1 tabindex="-1"><span class="when-out">Sign in</span><span class="when-in">Account</span></h1>
     <p class="no-js">Accounts need JavaScript. You can read everything on this site without one.</p>
     <p class="problem" role="alert"></p>
     <p class="news" role="status"></p>
@@ -12,7 +12,6 @@ import { href } from '../../lib/site.ts';
     <section data-state="loading"><p>One moment...</p></section>
 
     <section data-state="out" hidden>
-      <h2 tabindex="-1">Sign in to vote and comment</h2>
       <p class="waiting" hidden>Your vote will be counted once you sign in.</p>
       <p>Members can vote on stories, join the discussion and rate the quotes. Anything you voted on before signing in is counted once you join. Reading never needs an account.</p>
       <p><button class="main google" type="button">Continue with Google</button></p>
@@ -37,7 +36,7 @@ import { href } from '../../lib/site.ts';
     <section data-state="member" hidden>
       <h2 tabindex="-1">Signed in as <span class="name"></span></h2>
       <p>You can vote and comment on any story. <a href={href('/your-matches/')}>See your matches</a> and how your comments are doing.</p>
-      <p class="to-review" hidden><a href={href('/review/')}>Control panel</a></p>
+      <p class="to-review" hidden><a class="tap" href={href('/review/')}>Control panel</a></p>
       <p><button class="main leave" type="button">Sign out</button></p>
       <div class="danger">
         <p><button class="plain delete" type="button">Delete my account</button></p>
@@ -61,15 +60,15 @@ import { href } from '../../lib/site.ts';
 
 <style>
   .wrap { max-width: 36rem; padding-block: clamp(1.75rem, 4vw, 3rem) 2rem; min-height: 28rem; }
-  h1 { font: 800 clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem)/1.06 var(--sans); letter-spacing: -0.028em; text-align: center; }
-  h2 { margin-top: 2rem; font: 800 1.5rem/1.25 var(--sans); letter-spacing: -0.015em; overflow-wrap: anywhere; }
-  h2:focus { outline: none; }
+  h2 { margin-top: 2rem; overflow-wrap: anywhere; }
+  h1:focus, h2:focus { outline: none; }
+  section { margin-top: 1.5rem; }
   section p, form { margin-top: 0.8rem; }
   form { display: grid; gap: 1rem; }
   label { font-weight: 700; }
   form .quiet { margin-top: 0.1rem; }
   input[type='text'] { width: 100%; margin-top: 0.5rem; padding: 0.7rem 0.9rem; font: inherit; color: var(--ink); background: var(--field); border: 2px solid var(--accent); border-radius: 0.5rem; }
-  .check { display: flex; align-items: center; gap: 0.6rem; padding-block: 0.3rem; font-weight: 500; }
+  .check { display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; font-weight: 500; }
   .check input { width: 1.35rem; height: 1.35rem; margin: 0; accent-color: var(--accent); }
   .main { background: var(--ink); color: var(--paper); border-radius: 0.4rem; padding: 0.6rem 1.3rem; font-weight: 600; }
   .main:hover { text-decoration: underline; text-underline-offset: 0.18em; }

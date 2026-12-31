@@ -27,7 +27,7 @@ const [latest, ...earlier] = [...story.updates].sort((a, b) => b.on.localeCompar
 const leaning = story.oneSidedNote && firstSentences(story.oneSidedNote, 1);
 const some = (number: number, thing: string) => `${number} ${thing}${number === 1 ? '' : 's'}`;
 ---
-<Base title={story.question} description={story.summary} topic={story.topic} image={`/pictures/${story.picture ? story.id : 'placeholder'}.jpg`} searchable>
+<Base title={story.question} description={story.card} topic={story.topic} image={`/pictures/${story.picture ? story.id : 'placeholder'}.jpg`} searchable>
   <header class="cover">
     <figure>
       <StoryPicture story={story} sizes="100vw" first described />
@@ -116,7 +116,7 @@ const some = (number: number, thing: string) => `${number} ${thing}${number === 
         <li>
           <StoryPicture story={other} sizes="(min-width: 48rem) 22rem, 100vw" />
           <p class="dateline quiet"><span class="topic">{other.topic}</span> <When date={other.eventDate} updated={lastUpdate(other)} /></p>
-          <h3><a href={href(`/stories/${other.id}/`)}>{other.question}</a></h3>
+          <h3><a class="whole" href={href(`/stories/${other.id}/`)}>{other.question}</a></h3>
         </li>
       ))}
     </ul>
@@ -207,6 +207,8 @@ const some = (number: number, thing: string) => `${number} ${thing}${number === 
 
   .more { padding-block: clamp(2.5rem, 5vw, 4rem) 1rem; }
   .more ul { margin-top: 1.25rem; display: grid; gap: 1.75rem clamp(1.5rem, 4vw, 3rem); }
+  .more li { position: relative; }
+  .more li:hover h3 a { text-decoration-thickness: 2px; }
   .more li :global(img) { border-radius: 0.5rem; margin-bottom: 0.8rem; }
   .more h3 { margin-top: 0.3rem; text-wrap: balance; }
   .more h3 a { color: inherit; text-decoration-color: var(--accent); }

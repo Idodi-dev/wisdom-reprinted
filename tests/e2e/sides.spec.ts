@@ -158,6 +158,9 @@ test('voting on the front page swaps the quote for one from each side', async ({
   await stand(page, 'developing-story').side(1).click();
   await expect(lead.locator('blockquote:visible')).toHaveCount(2);
   await expect(lead.locator('.answer .label')).toHaveText(['Matches your vote', 'The other side']);
+  // Each quote leads to its place in the story, wherever the reader presses it.
+  await lead.locator('.answer blockquote').first().click({ force: true });
+  await expect(page).toHaveURL(/stories\/developing-story\/#r-/);
 });
 
 /** The samples have two stories, one short of a match. This adds votes on stories that show no question. */

@@ -85,12 +85,27 @@ test('turning Google down leads back to a page that says so', async ({ page }) =
   await expect(page).toHaveURL(/\/account\/$/);
 });
 
+test('the page is called Sign in until the reader has signed in', async ({ page }) => {
+  await startService(page, { name: 'Anna' });
+  await page.goto('account/');
+  const title = page.getByRole('heading', { level: 1 });
+  await expect(google(page)).toBeVisible();
+  await expect(title).toHaveText('Sign in', { useInnerText: true });
+  await expect(page).toHaveTitle('Sign in | Wisdom Reprinted');
+  await google(page).click();
+  await page.getByRole('link', { name: 'Yes' }).click();
+  await expect(page.getByRole('heading', { name: 'Signed in as Anna' })).toBeVisible();
+  await expect(title).toHaveText('Account', { useInnerText: true });
+  await expect(page).toHaveTitle('Account | Wisdom Reprinted');
+});
+
 test('a member can sign out', async ({ page }) => {
   await startService(page, { name: 'Anna' });
   await signedIn(page);
   await page.goto('account/');
   await page.getByRole('button', { name: 'Sign out' }).click();
   await expect(google(page)).toBeVisible();
+  await expect(page).toHaveTitle('Sign in | Wisdom Reprinted');
   await expect(page.getByRole('banner').getByRole('link', { name: 'Sign in' })).toBeVisible();
   await page.reload();
   await expect(google(page)).toBeVisible();
@@ -138,7 +153,8 @@ test('an outage never signs out a member whose sign-in has run out', async ({ pa
   await expect(retry).toBeVisible({ timeout: 11_000 });
   service.down = false;
   await retry.click();
-  await expect(page.getByRole('heading', { name: 'Signed in as Anna' })).toBeVisible();
+  // By now the sign-in library waits several seconds between its own tries.
+  await expect(page.getByRole('heading', { name: 'Signed in as Anna' })).toBeVisible({ timeout: 12_000 });
 });
 
 test('a vote that could not be sent after signing in is kept for the next try', async ({ page }) => {
@@ -158,7 +174,7 @@ test('a vote that could not be sent after signing in is kept for the next try', 
 test('if the sign-in library cannot load, pressing again can still work', async ({ page }) => {
   await startService(page);
   await page.goto('account/');
-  await expect(page.getByRole('heading', { name: 'Sign in to vote and comment' })).toBeVisible();
+  await expect(google(page)).toBeVisible();
   await page.route('**/_astro/**', (route) => route.abort());
   await page.getByRole('button', { name: 'Continue with Google' }).click();
   await expect(page.getByText("We can't reach the service right now.")).toBeVisible();

@@ -30,20 +30,6 @@ const entries = [...quotes.values()]
       <h1>{person.name}</h1>
       <p class="years">{person.born} to {person.died}</p>
       <p class="bio">{person.bio}</p>
-      {person.poll ? (
-        <p class="quiet">
-          In a national poll, {person.poll.known}% of Americans know the name and {person.poll.positive}% have a positive opinion.{' '}
-          <NewTabLink href={person.poll.url}>{person.poll.source}, {person.poll.date}</NewTabLink>
-        </p>
-      ) : (
-        <p class="quiet">One of the six founders this site turns to first.</p>
-      )}
-      {person.portrait && (
-        <p class="quiet">
-          Portrait: {person.portrait.credit}. {person.portrait.rights}.{' '}
-          <NewTabLink href={person.portrait.sourceUrl}>{person.portrait.sourceName}</NewTabLink>
-        </p>
-      )}
     </div>
   </header>
   <div class="quotes wrap">
@@ -55,30 +41,47 @@ const entries = [...quotes.values()]
           <blockquote>“{showKey(quote.key)}”</blockquote>
           <div class="used">
             <h3>{usedIn.length === 1 ? 'Story using this quote' : 'Stories using this quote'}</h3>
-            <ul>{usedIn.map((story) => <li><a href={href(`/stories/${story.id}/#r-${quote.id}`)}>{story.question}</a></li>)}</ul>
+            <ul>{usedIn.map((story) => <li><a class="tap" href={href(`/stories/${story.id}/#r-${quote.id}`)}>{story.question}</a></li>)}</ul>
           </div>
         </div>
       </article>
     ))}
+    <div class="notes quiet">
+      {person.poll ? (
+        <p>
+          In a national poll, {person.poll.known}% of Americans know the name and {person.poll.positive}% have a positive opinion.{' '}
+          <NewTabLink href={person.poll.url}>{person.poll.source}, {person.poll.date}</NewTabLink>
+        </p>
+      ) : (
+        <p>One of the six founders this site turns to first.</p>
+      )}
+      {person.portrait && (
+        <p>
+          Portrait: {person.portrait.credit}. {person.portrait.rights}.{' '}
+          <NewTabLink href={person.portrait.sourceUrl}>{person.portrait.sourceName}</NewTabLink>
+        </p>
+      )}
+    </div>
   </div>
 </Base>
 
 <style>
   header { background: var(--wash); text-align: center; padding-block: clamp(2.5rem, 6vw, 4.5rem); }
   header :global(.portrait) { margin: 0 auto 1.6rem; }
-  h1 { font: 700 clamp(2.25rem, 1.6rem + 2.8vw, 3.75rem)/1.05 var(--serif); letter-spacing: -0.028em; text-shadow: 0.055em 0.05em 0 var(--mark); }
-  .years { margin-top: 0.75rem; font: 600 1.25rem/1.3 var(--serif); color: var(--accent); }
-  .bio { max-width: 34rem; margin: 1rem auto 0; font-size: 1.1875rem; text-wrap: balance; }
-  header .quiet { max-width: 34rem; margin: 1.1rem auto 0; text-wrap: balance; }
+  h1 { font-family: var(--serif); font-weight: 700; letter-spacing: -0.028em; text-shadow: 0.055em 0.05em 0 var(--mark); }
+  .years { margin-top: 0.75rem; font: 600 var(--size-large)/1.3 var(--serif); color: var(--accent); }
+  .bio { max-width: 34rem; margin: 1rem auto 0; font-size: var(--size-large); text-wrap: balance; }
   .quotes { max-width: 52rem; padding-block: clamp(2.5rem, 6vw, 4.5rem) 2rem; display: grid; gap: clamp(2.75rem, 6vw, 4rem); }
   article { display: grid; gap: 0.6rem clamp(1.5rem, 4vw, 2.75rem); scroll-margin-top: 1.5rem; }
-  .year { font: 700 2.75rem/1 var(--serif); letter-spacing: -0.03em; color: var(--accent); text-shadow: 0.07em 0.06em 0 var(--mark); }
-  h2 { font-size: 0.9375rem; line-height: 1.45; font-weight: 400; color: var(--quiet); }
-  blockquote { margin-top: 0.5rem; font: 400 clamp(1.3125rem, 1.15rem + 0.7vw, 1.625rem)/1.36 var(--serif); letter-spacing: -0.01em; text-wrap: pretty; }
+  .year { font: 700 var(--size-h2)/1 var(--serif); letter-spacing: -0.03em; color: var(--accent); text-shadow: 0.07em 0.06em 0 var(--mark); }
+  h2 { font-size: var(--size-small); line-height: 1.45; letter-spacing: normal; font-weight: 400; color: var(--quiet); }
+  blockquote { margin-top: 0.5rem; font: 400 var(--size-h3)/1.36 var(--serif); letter-spacing: -0.01em; text-wrap: pretty; }
   .used { margin-top: 1rem; }
-  h3 { font-size: 0.9375rem; line-height: 1.4; font-weight: 700; color: var(--accent); }
+  h3 { font-size: var(--size-small); line-height: 1.4; font-weight: 700; color: var(--accent); }
   ul { padding: 0; list-style: none; font-weight: 550; }
   li { margin-top: 0.2rem; }
   li a { color: inherit; text-decoration-color: var(--accent); }
+  /* Why this person is quoted here, and who made the portrait. */
+  .notes { display: grid; gap: 0.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
   @media (min-width: 44rem) { article { grid-template-columns: 6.5rem 1fr; } }
 </style>

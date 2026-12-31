@@ -20,12 +20,14 @@ const name = `${person.name}, ${documents.get(quote.document)!.year}`;
   <div>
     <slot />
     <blockquote>“{showKey(quote.key)}”</blockquote>
-    <figcaption>{storyId ? <a href={href(`/stories/${storyId}/#r-${quote.id}`)}>{name}</a> : name}</figcaption>
+    <figcaption>{storyId ? <a class="whole" href={href(`/stories/${storyId}/#r-${quote.id}`)}>{name}</a> : name}</figcaption>
   </div>
 </figure>
 
 <style>
   figure { margin: 0; display: flex; gap: 1rem; }
+  /* Without a link of its own, the quote belongs to the card around it. */
+  figure:has(.whole) { position: relative; }
   blockquote { font: 400 var(--size-large)/1.4 var(--serif); text-wrap: pretty; }
   figcaption { margin-top: 0.3rem; font-weight: 650; font-size: var(--size-small); color: var(--accent); }
 </style>

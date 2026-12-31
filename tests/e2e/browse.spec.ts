@@ -106,6 +106,34 @@ test('a wider voice shows the poll behind the choice, and a founder has none', a
   await expect(page.getByText('of Americans know the name')).toHaveCount(0);
 });
 
+test('a person page leads with the quotes, and the fine print follows them', async ({ page }) => {
+  const top = async (text: string | RegExp) => (await page.getByText(text).first().boundingBox())!.y;
+  await page.goto('people/modern-voice/');
+  const quotes = (await page.locator('main blockquote').last().boundingBox())!.y;
+  expect(await top('90% of Americans know the name')).toBeGreaterThan(quotes);
+  await page.goto('people/james-madison/');
+  const last = (await page.locator('main blockquote').last().boundingBox())!.y;
+  expect(await top(/^Portrait:/)).toBeGreaterThan(last);
+  expect(await top('One of the six founders')).toBeGreaterThan(last);
+});
+
+test('a portrait leads to its person, on the People page and beside a quote', async ({ page }) => {
+  for (const [path, area] of [['people/', page.getByRole('main').getByRole('listitem').filter({ hasText: 'James Madison' })], ['stories/settled-story/', page.locator('#r-first')]] as const) {
+    await page.goto(path);
+    // The name's link covers the portrait, so press the place, not the picture.
+    await area.locator('.portrait').first().click({ force: true });
+    await expect(page.locator('h1')).toHaveText('James Madison');
+  }
+});
+
+test('the promise about quotes is on the About page, not under every page', async ({ page }) => {
+  await page.goto('people/');
+  await expect(page.getByRole('contentinfo')).not.toContainText('word for word');
+  await page.goto('about/');
+  await expect(page.getByRole('main')).toContainText('word for word');
+  await expect(page.getByRole('main')).toContainText('We never claim to know which side a speaker would take today.');
+});
+
 test('search reaches words inside a closed passage and opens it', async ({ page }) => {
   await page.goto('');
   await page.getByRole('link', { name: 'Search' }).click();
