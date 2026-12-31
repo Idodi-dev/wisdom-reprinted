@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 
 const paths = [
   '',
+  'stories/',
   'stories/settled-story/#r-first',
   'documents/sample-paper/',
   'people/',

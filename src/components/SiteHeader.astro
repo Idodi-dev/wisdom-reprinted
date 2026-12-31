@@ -10,7 +10,7 @@ interface Props {
 }
 const { topic } = Astro.props;
 const topics = [
-  { name: 'All stories', path: '/' },
+  { name: 'All stories', path: '/stories/' },
   ...activeTopics([...getLibrary().stories.values()]).map(({ name, slug }) => ({ name, path: `/topics/${slug}/` })),
 ];
 const links = [

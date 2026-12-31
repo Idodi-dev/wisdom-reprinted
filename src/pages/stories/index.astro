@@ -1,0 +1,16 @@
+---
+import StoryRows from '../../components/StoryRows.astro';
+import Base from '../../layouts/Base.astro';
+import { getLibrary, newestFirst } from '../../lib/content.ts';
+---
+<Base title="All stories" description="Every story on Wisdom Reprinted, newest first." topic="All stories">
+  <div class="wrap">
+    <h1>All stories</h1>
+    <StoryRows stories={newestFirst(getLibrary().stories.values())} />
+  </div>
+</Base>
+
+<style>
+  .wrap { max-width: 46rem; padding-block: clamp(1.75rem, 4vw, 3rem) 2rem; }
+  h1 { font: 800 clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem)/1.06 var(--sans); letter-spacing: -0.028em; text-align: center; }
+</style>

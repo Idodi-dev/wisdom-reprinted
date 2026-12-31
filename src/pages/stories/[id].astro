@@ -63,7 +63,7 @@ const NUMBERS = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eig
 
   <section class="news wrap" aria-labelledby="news">
     <h2 id="news">The story</h2>
-    <p class="stale" data-status={story.status} data-checked-on={story.checkedOn} hidden>
+    <p class="stale" data-status={story.status} data-checked-on={story.checkedOn} hidden data-pagefind-ignore>
       This story is still developing and may be out of date. Check the sources below for the latest.
     </p>
     {story.background.map((part) => <><h3>{part.heading}</h3><p>{part.text}</p></>)}
