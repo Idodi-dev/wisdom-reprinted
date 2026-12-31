@@ -52,7 +52,7 @@ export async function refreshPulse(): Promise<void> {
   for (const bar of bars) drawBar(bar, of(bar.dataset.pulse) ?? NOTHING);
   for (const place of all('[data-comments]')) {
     const count = of(place.dataset.comments)?.comments ?? 0;
-    place.textContent = 'short' in place.dataset ? (count ? ` (${count})` : '') : count ? `${count} ${count === 1 ? 'comment' : 'comments'}` : 'Start the discussion';
+    place.textContent = !count ? '' : 'short' in place.dataset ? ` (${count})` : `${count} ${count === 1 ? 'comment' : 'comments'}`;
   }
   for (const card of all('[data-top]')) {
     const pulse = of(card.dataset.top);

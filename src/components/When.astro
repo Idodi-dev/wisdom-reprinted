@@ -1,0 +1,26 @@
+---
+import type { Story } from '../lib/schema.ts';
+import { formatDate } from '../lib/site.ts';
+
+/** When a story happened or was last updated, the way people say it. Without JavaScript it's the full date. */
+interface Props {
+  story: Story;
+}
+const { story } = Astro.props;
+const date = formatDate(story.eventDate);
+---
+<time class="when" datetime={story.eventDate} title={date} data-updated={story.updates.map(({ on }) => on).sort().at(-1)}>{date}</time>
+
+<script>
+  import { freshness } from '../lib/site.ts';
+
+  // Worked out in the reader's browser, so "yesterday" is never a day old.
+  for (const time of document.querySelectorAll<HTMLTimeElement>('time.when')) {
+    time.textContent = freshness(time.dateTime, time.dataset.updated, new Date());
+    time.classList.toggle('updated', time.textContent.startsWith('Updated'));
+  }
+</script>
+
+<style>
+  .updated { color: var(--accent); font-weight: 700; }
+</style>

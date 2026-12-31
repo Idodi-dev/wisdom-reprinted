@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { signedIn, startService } from './service.ts';
+import { comment, signedIn, startService } from './service.ts';
 
 const story = 'stories/settled-story/';
 const stand = (page: Page, id = 'settled-story') => {
@@ -107,18 +107,44 @@ test('a vote that could not be saved goes back and says so', async ({ page }) =>
   await expect(side(1)).toHaveAttribute('aria-pressed', 'true');
 });
 
-test('the front page shows every bar, the talk and the best liked comment with one request', async ({ page }) => {
-  const service = await startService(page, { totals: { 'settled-story': [3, 1, 0] }, top: { 'settled-story': { id: 7, name: 'Ben', body: 'Printed on the front page.', likes: 4 } } });
+test('the front page shows votes and comments only where there are some, with one request', async ({ page }) => {
+  const service = await startService(page, { totals: { 'settled-story': [8, 2, 0], 'developing-story': [3, 1, 0] }, comments: [comment(7, 'Printed on the front page.')], top: { 'settled-story': { id: 7, name: 'Ben', body: 'Printed on the front page.', likes: 4 } } });
   await page.goto('');
-  const card = page.locator('article', { hasText: 'settled sample' });
-  await expect(card.locator('.tally')).toHaveText('4 votes');
-  await expect(card.locator('.ends')).toContainText('Choose the first 75%');
+  const [lead, card] = [page.locator('article', { hasText: 'developing sample' }), page.locator('article', { hasText: 'settled sample' })];
+  await expect(card.locator('.tally')).toHaveText('10 votes');
+  await expect(card.locator('.ends')).toContainText('Choose the first 80%');
+  await expect(card.getByText('1 comment')).toBeVisible();
   await expect(card.getByText('liked by 4 readers')).toBeVisible();
-  await expect(card.getByRole('link', { name: 'Printed on the front page.' })).toHaveAttribute('href', '/wisdom-reprinted/stories/settled-story/#comment-7');
-  await expect(card.getByRole('link', { name: 'Start the discussion' })).toBeVisible();
-  // A story nobody has liked a comment on shows no empty box.
-  await expect(page.locator('[data-top="developing-story"]')).toBeHidden();
+  await card.getByRole('link', { name: 'Printed on the front page.' }).click();
+  await expect(page).toHaveURL(/stories\/settled-story\/#comment-7$/);
+  await page.goBack();
+  // Nothing empty shows for the other story.
+  await expect(lead.getByText('Be one of the first to vote.')).toBeVisible();
+  await expect(lead.locator('.results')).toBeHidden();
+  await expect(lead.locator('[data-top]')).toBeHidden();
+  await expect(lead.getByText(/comment/)).toBeHidden();
+  service.calls.length = 0;
+  await page.reload();
+  await expect(card.locator('.tally')).toHaveText('10 votes');
   expect(service.calls.filter(({ name }) => name === 'story_pulse')).toHaveLength(1);
+});
+
+test('a card without votes or comments leaves no gap for them', async ({ page }) => {
+  await startService(page);
+  await page.goto('');
+  await expect(page.getByText('Be one of the first to vote.')).toBeVisible();
+  const [news, past] = await Promise.all(['.news', '.past'].map((part) => page.locator('article', { hasText: 'settled sample' }).locator(part).evaluate((el) => [el.getBoundingClientRect().bottom, el.getBoundingClientRect().top])));
+  expect(past![1]! - news![0]!).toBeLessThan(30);
+});
+
+test('voting on the front page swaps the quote for one from each side', async ({ page }) => {
+  await startService(page);
+  await page.goto('');
+  const lead = page.locator('article.lead');
+  await expect(lead.locator('blockquote:visible')).toHaveCount(1);
+  await stand(page, 'developing-story').side(1).click();
+  await expect(lead.locator('blockquote:visible')).toHaveCount(2);
+  await expect(lead.locator('.answer .label')).toHaveText(['Matches your vote', 'The other side']);
 });
 
 test('the matches page needs enough votes before it names anyone', async ({ page }) => {
@@ -191,7 +217,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     for (const [path, id] of [['', 'developing-story'], ['your-matches/', 'settled-story']] as const) {
       await page.goto(path);
       await stand(page, id).side(1).click();
-      await expect(stand(page, id).area.locator('.next')).toBeVisible();
+      await expect(stand(page, id).side(1)).toHaveAttribute('aria-pressed', 'true');
       const { violations } = await new AxeBuilder({ page }).analyze();
       expect(violations.flatMap((v) => v.nodes.map((n) => `${v.id}: ${n.html}`))).toEqual([]);
     }

@@ -11,11 +11,9 @@ const stories = newestFirst(getLibrary().stories.values());
   <div class="wrap">
     <header>
       <h1>Latest stories</h1>
-      {community
-        ? <p>Vote on today's news, discuss it with other readers, and see what famous Americans said about the same questions.</p>
-        : <p>Read today's news, and see what famous Americans said about the same questions.</p>}
+      <p>Today's news, and what famous Americans said about the same questions.</p>
     </header>
-    <StoryList stories={stories}>{community && <SideTeaser />}</StoryList>
+    <StoryList stories={stories} link>{community && <SideTeaser />}</StoryList>
   </div>
 </Base>
 

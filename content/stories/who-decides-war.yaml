@@ -116,17 +116,17 @@ sources:
 groups:
   - heading: Congress decides on war
     replies:
-      - quote: madison-question-of-war
-        link: >-
-          Why not trust one person with this choice? Madison thought war gives a
-          president more power and more glory, so the person who gains from it
-          should not be the one to start it.
       - quote: hamilton-exclusive-province
         link: >-
           Hamilton usually wanted a strong president, yet he gave this choice to
           Congress in peacetime. He made an exception when another country starts
           the war. People now disagree about whether an attack is an answer to a
           threat or the start of a war.
+      - quote: madison-question-of-war
+        link: >-
+          Why not trust one person with this choice? Madison thought war gives a
+          president more power and more glory, so the person who gains from it
+          should not be the one to start it.
       - quote: jefferson-dog-of-war
         link: >-
           Should the person who would run a war also be the one to start it?

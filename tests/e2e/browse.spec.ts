@@ -161,6 +161,10 @@ test('a search is still there when the reader comes back to it', async ({ page }
 
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
+  test('a story shows its full date', async ({ page }) => {
+    await page.goto('');
+    await expect(page.locator('.stories .when')).toHaveText(['December 1, 2026', 'November 1, 2026']);
+  });
   test('the search page points to the topics instead', async ({ page }) => {
     await page.goto('search/');
     await expect(page.getByText('Search needs JavaScript')).toBeVisible();
@@ -203,26 +207,48 @@ test('the page with all stories lists every one, month by month', async ({ page 
   await expect(page).toHaveURL(/stories\/settled-story\/$/);
 });
 
-test('the newest story leads the home page and the rest are shorter', async ({ page }) => {
+test('each card has one sentence, one whole quote and one link', async ({ page }) => {
   await page.goto('');
   const cards = page.locator('.stories article');
   await expect(cards).toHaveCount(2);
-  await expect(cards.nth(0).locator('blockquote')).toHaveCount(2);
-  await expect(cards.nth(1).locator('blockquote')).toHaveCount(1);
-  await expect(cards.nth(0)).toContainText('simply adds a few more words');
-  await expect(cards.nth(1)).not.toContainText('simply adds a few more words');
+  await expect(cards.nth(0)).toHaveClass(/lead/);
+  await expect(cards.nth(0)).toContainText('A sample court made a sample ruling for these tests.');
+  await expect(cards.nth(0).getByRole('link')).toHaveText(['Is this the developing sample?', 'Read the story']);
+  await expect(cards.nth(1)).toContainText('Another sample court settled the matter for good.');
+  await expect(cards.nth(1).getByRole('link')).toHaveText(['Is this the settled sample?']);
+  for (const card of await cards.all()) {
+    await expect(card).not.toContainText('simply adds a few more words');
+    await expect(card.locator('blockquote:visible')).toHaveCount(1);
+  }
   // Each card shows its picture. A story without one gets the drawing of a newspaper.
   for (const picture of await cards.locator('.picture img').all()) await expect.poll(() => picture.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
 });
 
-test('every card has a link straight to its quotes', async ({ page }) => {
+test('pressing anywhere on a card opens its story', async ({ page }) => {
+  for (const [name, part] of [['settled', 'figcaption'], ['settled', '.picture'], ['developing', '.picture']] as const) {
+    await page.goto('');
+    const spot = page.locator('article', { hasText: `${name} sample` }).locator(part).first();
+    await spot.scrollIntoViewIfNeeded();
+    const place = (await spot.boundingBox())!;
+    await page.mouse.click(place.x + place.width / 2, place.y + place.height / 2);
+    await expect(page).toHaveURL(new RegExp(`stories/${name}-story/$`));
+  }
+});
+
+test('the front page leads on to every story', async ({ page }) => {
   await page.goto('');
-  const links = page.getByRole('main').getByRole('link', { name: 'Read 4 quotes from both sides' });
-  await expect(links).toHaveCount(2);
-  await expect(links.nth(1)).toHaveAccessibleDescription('Is this the settled sample?');
-  await links.nth(1).click();
-  await expect(page).toHaveURL(/stories\/settled-story\/#past$/);
-  await expect(page.getByRole('heading', { name: 'Quotes from history' })).toBeInViewport();
+  await page.getByRole('main').getByRole('link', { name: 'See all 2 stories' }).click();
+  await expect(page.locator('h1')).toHaveText('All stories');
+});
+
+test('dates are said the way people say them, and stay right without a rebuild', async ({ page }) => {
+  const dates = page.locator('.stories .when');
+  await page.clock.setFixedTime(new Date('2026-12-02T12:00:00'));
+  await page.goto('topics/executive-power/');
+  await expect(dates).toHaveText(['Updated yesterday']);
+  await page.clock.setFixedTime(new Date('2026-12-10T12:00:00'));
+  await page.goto('');
+  await expect(dates).toHaveText(['Updated today', 'November 1, 2026']);
 });
 
 test('the people page lists everyone quoted, oldest first', async ({ page }) => {

@@ -77,12 +77,21 @@ export function moreStories(current: Story, stories: Story[], count: number): St
 }
 
 /**
- * Which side a short card quotes. Cards take turns, so no side is always shown first.
+ * Which side each card on a page quotes. Cards take turns, so no side is always shown first, unless that repeats a speaker.
  * When the record leans one way, the card shows the fuller side instead of the exception.
  */
-export function previewSide(story: Story, index: number): number {
-  const sizes = story.groups.slice(0, 2).map((group) => group.replies.length);
-  return story.oneSidedNote ? sizes.indexOf(Math.max(...sizes)) : index % sizes.length;
+export function previewSides(stories: Story[], start: number, speakerOf: (quote: string) => string): number[] {
+  const seen = new Set<string>();
+  return stories.map((story, i) => {
+    const sides = story.groups.slice(0, 2);
+    const sizes = sides.map((group) => group.replies.length);
+    const speakers = sides.map((group) => speakerOf(group.replies[0]!.quote));
+    const turn = (start + i) % sides.length;
+    const fresh = speakers.findIndex((speaker) => !seen.has(speaker));
+    const side = story.oneSidedNote ? sizes.indexOf(Math.max(...sizes)) : seen.has(speakers[turn]!) && fresh >= 0 ? fresh : turn;
+    seen.add(speakers[side]!);
+    return side;
+  });
 }
 
 /** The name people know someone by: "Madison", but "Franklin D. Roosevelt", since two Roosevelts are quoted. */

@@ -221,8 +221,6 @@ test('each side leads with the quote readers say fits best, and the sides stay p
   await page.goto('stories/developing-story/');
   await expect(page.locator('#side-1 .reply').first()).toHaveAttribute('id', 'r-zephyr');
   await expect(page.locator('.groups h3')).toHaveText(['One sample argument', 'Another argument']);
-  await page.goto('');
-  await expect(page.locator('article', { hasText: 'developing sample' }).locator('figcaption').first()).toContainText('James Madison');
   // Nine votes are too few to move a quote.
   await page.goto('stories/settled-story/');
   await expect(page.locator('#side-1 .reply').first()).toHaveAttribute('id', 'r-first');

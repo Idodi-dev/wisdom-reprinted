@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import type { Story } from '../../src/lib/schema.ts';
-import { activeTopics, arrange, firstSentences, formatDate, freshness, href, isStale, moreStories, previewSide, showKey, when } from '../../src/lib/site.ts';
+import { activeTopics, arrange, firstSentences, formatDate, freshness, href, isStale, moreStories, previewSides, showKey, when } from '../../src/lib/site.ts';
 
 test('href adds the base exactly once', () => {
   expect(href('/stories/a/', '/wisdom-reprinted')).toBe('/wisdom-reprinted/stories/a/');
@@ -77,10 +77,16 @@ test('more stories start with the same topic, then the newest, and leave out the
 });
 
 test('short cards take turns showing each side, unless the record leans one way', () => {
-  const story = (replies: number[], oneSidedNote?: string) =>
-    ({ oneSidedNote, groups: replies.map((n) => ({ replies: Array(n).fill({}) })) }) as unknown as Story;
-  expect([0, 1, 2].map((i) => previewSide(story([3, 3, 1]), i))).toEqual([0, 1, 0]);
-  expect(previewSide(story([4]), 1)).toBe(0);
+  /** Each side is written as the people quoted on it. */
+  const story = (sides: string[], oneSidedNote?: string) =>
+    ({ oneSidedNote, groups: sides.map((people) => ({ replies: [...people].map((quote) => ({ quote })) })) }) as unknown as Story;
+  const sides = (stories: Story[], start = 0) => previewSides(stories, start, (quote) => quote);
+  expect(sides([story(['ab', 'cd', 'e']), story(['fg', 'hi']), story(['jk', 'lm'])])).toEqual([0, 1, 0]);
+  expect(sides([story(['ab', 'cd']), story(['fg', 'hi'])], 1)).toEqual([1, 0]);
+  expect(sides([story(['abcd'])], 1)).toEqual([0]);
   // Showing only the less common view would mislead, so a leaning story shows the fuller side.
-  expect([0, 1].map((i) => previewSide(story([2, 4], 'The record leans.'), i))).toEqual([1, 1]);
+  expect(sides([story(['ab', 'cdef'], 'The record leans.'), story(['gh', 'ijkl'], 'The record leans.')])).toEqual([1, 1]);
+  // A new face beats taking turns, unless both sides have been seen.
+  expect(sides([story(['ab', 'cd']), story(['fg', 'ah']), story(['ab', 'cd'])])).toEqual([0, 0, 1]);
+  expect(sides([story(['a', 'b']), story(['a', 'b']), story(['a', 'b'])])).toEqual([0, 1, 0]);
 });

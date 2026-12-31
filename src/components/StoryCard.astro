@@ -1,102 +1,84 @@
 ---
 import OpinionBar from './OpinionBar.astro';
-import Portrait from './Portrait.astro';
+import ShortQuote from './ShortQuote.astro';
 import Stand from './Stand.astro';
 import StoryPicture from './StoryPicture.astro';
+import When from './When.astro';
 import { community } from '../lib/community/config.ts';
-import { getLibrary, getScores } from '../lib/content.ts';
-import { orderReplies } from '../lib/ranking.ts';
 import type { Story } from '../lib/schema.ts';
-import { firstSentences, formatDate, href, showKey } from '../lib/site.ts';
+import { href } from '../lib/site.ts';
 
+/** A story in one sentence and one quote. The whole card is one link. */
 interface Props {
   story: Story;
-  /** The first story on a page gets the full summary, a quote from each side and a place to vote. */
+  /** The first story on a page gets more room and a place to vote. */
   lead?: boolean;
-  /** Which side a shorter card quotes. */
-  side?: number;
+  /** Which side the quote comes from. */
+  side: number;
 }
-const { story, lead = false, side = 0 } = Astro.props;
-const { people, quotes, documents } = getLibrary();
-const count = story.groups.reduce((total, group) => total + group.replies.length, 0);
-const sides = story.groups.slice(0, 2);
-const scores = getScores(story.id);
-const previews = (lead ? sides : [sides[side]!]).map((group) => {
-  const quote = quotes.get(orderReplies(group.replies, scores)[0]!.quote)!;
-  return { quote, person: people.get(quote.person)!, year: documents.get(quote.document)!.year };
-});
-const path = `/stories/${story.id}/`;
-const titled = { 'aria-describedby': `story-${story.id}` };
+const { story, lead = false, side } = Astro.props;
+const path = href(`/stories/${story.id}/`);
+const quote = story.groups[side]!.replies[0]!.quote;
 ---
 <article class:list={{ lead }}>
-  <div class="picture"><StoryPicture story={story} sizes={lead ? '(min-width: 58rem) 44rem, 100vw' : '(min-width: 48rem) 35rem, 100vw'} first={lead} /></div>
+  <div class="picture"><StoryPicture story={story} sizes={lead ? '(min-width: 58rem) 40rem, 100vw' : '(min-width: 66rem) 23rem, (min-width: 44rem) 35rem, 100vw'} first={lead} /></div>
   <div class="news">
-    <p class="dateline quiet"><span class="topic">{story.topic}</span><time datetime={story.eventDate}>{formatDate(story.eventDate)}</time></p>
-    <h2 id={`story-${story.id}`}><a href={href(path)}>{story.question}</a></h2>
-    <p>{lead ? story.summary : firstSentences(story.summary, 2)}</p>
-    {lead && <p><a class="main-button" href={href(path)} {...titled}>Read the story</a></p>}
+    <p class="dateline quiet"><span class="topic">{story.topic}</span><When story={story} /></p>
+    <h2 id={`story-${story.id}`}><a href={path}>{story.question}</a></h2>
+    <p>{story.card}</p>
+    {lead && <p><a class="main-button" href={path} aria-describedby={`story-${story.id}`}>Read the story</a></p>}
+    {lead && <div class="past"><ShortQuote quoteId={quote} /></div>}
   </div>
   {community && (
     <div class="readers">
-      {lead ? <Stand story={story} level={3} answers /> : <div class="bar needs-js" data-pulse={story.id}><OpinionBar sides={story.vote} /></div>}
+      {lead ? <Stand story={story} level={3} answers /> : <div data-pulse={story.id}><OpinionBar sides={story.vote} /></div>}
+      <p class="quiet" data-comments={story.id}></p>
       <div class="top-comment" data-top={story.id} hidden>
         <h3>Top comment</h3>
-        <a href={href(path)}><span class="words"></span></a>
+        <a href={path}><span class="words"></span></a>
         <p class="by quiet"></p>
       </div>
     </div>
   )}
-  <div class="past">
-    {previews.map(({ quote, person, year }) => (
-      <figure>
-        <Portrait person={person} width="3.25rem" />
-        <div>
-          <blockquote><a href={href(`${path}#r-${quote.id}`)}>“{showKey(quote.key)}”</a></blockquote>
-          <figcaption>{person.name}, {year}</figcaption>
-        </div>
-      </figure>
-    ))}
-  </div>
-  <p class="more">
-    {community && <a class="needs-js" href={href(`${path}#discussion`)} data-comments={story.id} {...titled}>Join the discussion</a>}
-    <a href={href(`${path}#past`)} {...titled}>{sides.length > 1 ? `Read ${count} quotes from both sides` : `Read all ${count} quotes`}</a>
-  </p>
+  {!lead && <div class="past"><ShortQuote quoteId={quote} /></div>}
 </article>
 
 <style>
-  article { display: flex; flex-direction: column; gap: 1.1rem; background: var(--field); border: 1px solid var(--line); border-radius: 0.75rem; overflow: hidden; padding-bottom: 1.4rem; --pad: clamp(1.1rem, 2.2vw, 1.6rem); }
-  article > :not(.picture) { margin-inline: var(--pad); }
-  .picture { background: #23262b; }
-  .news { display: grid; gap: 0.6rem; align-content: start; }
+  article { --pad: clamp(1.1rem, 2.2vw, 1.6rem); position: relative; display: flex; flex-direction: column; background: var(--field); border: 1px solid var(--line); border-radius: 0.75rem; overflow: hidden; padding-bottom: var(--pad); }
+  article > :not(.picture) { margin: 1.1rem var(--pad) 0; }
+  .picture { grid-row: 1; background: #23262b; }
+  .news { grid-row: 2; display: grid; gap: 0.6rem; align-content: start; }
   .news > p { text-wrap: pretty; }
-  h2 { font-size: clamp(1.375rem, 1.25rem + 0.6vw, 1.625rem); line-height: 1.16; letter-spacing: -0.026em; font-weight: 800; text-wrap: balance; }
+  h2 { font-size: var(--size-h3); line-height: 1.16; letter-spacing: -0.026em; font-weight: 800; text-wrap: balance; }
   h2 a { color: inherit; text-decoration: none; }
-  h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
-  .past { display: grid; gap: 1.1rem; margin-top: auto; padding-top: 1.1rem; border-top: 1px solid var(--line); }
-  figure { margin: 0; display: flex; gap: 0.9rem; }
-  /* Cut short on purpose: the whole quote, and what it was about, is in the story. */
-  blockquote { font: 400 1.0625rem/1.42 var(--serif); }
-  blockquote a { color: inherit; text-decoration: none; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
-  blockquote a:hover { text-decoration: underline; }
-  figcaption { margin-top: 0.25rem; font-weight: 650; font-size: 0.875rem; color: var(--accent); }
+  h2 a::after { content: ''; position: absolute; inset: 0; }
+  article:hover h2 a { text-decoration: underline; text-decoration-thickness: 2px; }
+  .readers { grid-row: 3; }
+  article > .past { grid-row: 4; margin-top: auto; }
+  article > .past::before { content: ''; display: block; margin-block: 1.1rem; border-top: 1px solid var(--line); }
+
+  /* These lead somewhere of their own, so they sit above the card's link. */
+  .lead .readers, .top-comment, .main-button { position: relative; z-index: 1; }
+  article > .readers:not(:has(.stand, .results:not([hidden]), [data-comments]:not(:empty), .top-comment:not([hidden]))) { display: none; }
+  [data-comments] { margin-top: 0.3rem; }
+  [data-comments]:empty { display: none; }
   .top-comment { margin-top: 0.9rem; padding: 0.8rem 1rem; background: var(--wash); border-radius: 0.5rem; }
   .top-comment[hidden] { display: none; }
-  .top-comment h3 { font-size: 0.875rem; font-weight: 700; }
+  .top-comment h3 { font-size: var(--size-small); font-weight: 700; }
   .top-comment a { color: inherit; text-decoration: none; }
   .top-comment a:hover { text-decoration: underline; }
   .words { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; margin-top: 0.15rem; line-height: 1.45; overflow-wrap: anywhere; }
-  .by { font-size: 0.875rem; overflow-wrap: anywhere; }
-  .more { display: flex; flex-wrap: wrap; gap: 0.2rem 1.4rem; font-weight: 650; font-size: 0.9375rem; }
-  .more a { padding-block: 0.25rem; }
+  .by { overflow-wrap: anywhere; }
 
-  .lead h2 { font-size: clamp(1.75rem, 1.2rem + 2.1vw, 2.75rem); line-height: 1.07; letter-spacing: -0.036em; }
+  .lead h2 { font-size: var(--size-h2); line-height: 1.07; letter-spacing: -0.036em; }
+  .lead .past { margin-top: 0.6rem; }
+  /* The answer to a vote has this quote or a better one. */
+  .lead:has(.picked) .past { display: none; }
+  .lead > .readers { margin-top: 1.6rem; }
   @media (min-width: 58rem) {
-    .lead { display: grid; grid-template-columns: 1.25fr 1fr; gap: 1.6rem 0; }
-    .lead .picture { height: 100%; }
+    .lead { display: grid; grid-template-columns: 1.25fr 1fr; }
     .lead .picture :global(img) { height: 100%; object-fit: cover; }
-    .lead .news { align-content: center; padding-block: 1.6rem; gap: 0.9rem; margin-left: 2rem; }
-    .lead .past { border: 0; margin-top: 0; padding-top: 0; align-content: start; margin-left: 2rem; }
-    .lead .more { grid-column: 1 / -1; }
-    .lead:not(:has(.readers)) .past { grid-column: 1 / -1; margin-left: var(--pad); grid-template-columns: 1fr 1fr; }
+    .lead > .news { grid-row: 1; align-content: center; gap: 0.9rem; margin: 0; padding: var(--pad) var(--pad) var(--pad) 2rem; }
+    .lead > .readers { grid-row: 2; grid-column: 1 / -1; }
   }
 </style>
