@@ -13,7 +13,7 @@ const STYLE = `
   .draft { margin: 0; padding: 0.75rem 1rem; background: var(--mark); color: var(--ink); text-align: center; line-height: 1.5; }
   .draft a { color: inherit; font-weight: 700; }
   /* Menus, comments and quote votes can't work in a single file, and there are no votes to show. */
-  nav[aria-label="Main"], .menu-button, .talk, .closing, .fit, .discuss, .now, .stand .result, .parts li:has([href="#discussion"]) { display: none !important; }
+  nav[aria-label="Main"], .menu-button, .talk, .again, .fit, .discuss, .now, .stand .state, .parts li:has([href="#discussion"]) { display: none !important; }
   .stand button { cursor: default; }`;
 
 /** A story page from the built site as one file, with its pictures, letters and colors inside. */
@@ -36,7 +36,7 @@ export function draftPage(site: string, id: string, pullRequest?: string): strin
     .replace(/ srcset="[^"]*"/g, '')
     .replace(/ src="(\/[^"]+)"/g, (_, path) => ` src="${inside(path)}"`)
     .replaceAll(` href="${BASE}`, ` href="${LIVE}`)
-    .replace(/<button type="button" data-side=/g, '<button type="button" disabled data-side=')
+    .replace(/<button(?=[^>]* data-side=)/g, '<button disabled')
     .replace(/<html\b/, '<html data-js')
     .replace(/<title>(.*?)(?: \| Wisdom Reprinted)?<\/title>/, (_, title) => `<title>Draft: ${title}</title>
       <meta name="claude:search" content="A draft news story for the owner to read before it is published. It shows the story as the site would, with its sources and the quotes on each side." />

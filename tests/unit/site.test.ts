@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import type { Story } from '../../src/lib/schema.ts';
-import { activeTopics, arrange, firstSentences, formatDate, freshness, href, isStale, moreStories, previewSides, showKey, when } from '../../src/lib/site.ts';
+import { activeTopics, arrange, firstSentences, formatDate, freshness, href, isStale, moreStories, previewSides, showKey, takeTurns, when } from '../../src/lib/site.ts';
 
 test('href adds the base exactly once', () => {
   expect(href('/stories/a/', '/wisdom-reprinted')).toBe('/wisdom-reprinted/stories/a/');
@@ -74,6 +74,12 @@ test('more stories start with the same topic, then the newest, and leave out the
   const current = story('now', 'World', '2026-12-10');
   const all = [story('old-world', 'World', '2026-01-01'), story('new', 'AI', '2026-12-20'), current, story('newer', 'Economy', '2026-12-22'), story('last', 'AI', '2025-01-01')];
   expect(moreStories(current, all, 3).map((s) => s.id)).toEqual(['old-world', 'newer', 'new']);
+});
+
+test('the quotes of two sides take turns, and the longer side finishes alone', () => {
+  expect(takeTurns([['a', 'b', 'c'], ['x']])).toEqual([{ side: 1, item: 'a' }, { side: 2, item: 'x' }, { side: 1, item: 'b' }, { side: 1, item: 'c' }]);
+  expect(takeTurns([['a'], ['x', 'y']])).toEqual([{ side: 1, item: 'a' }, { side: 2, item: 'x' }, { side: 2, item: 'y' }]);
+  expect(takeTurns([['a', 'b']])).toEqual([{ side: 1, item: 'a' }, { side: 1, item: 'b' }]);
 });
 
 test('short cards take turns showing each side, unless the record leans one way', () => {

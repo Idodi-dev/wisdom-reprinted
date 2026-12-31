@@ -10,17 +10,19 @@ const { story } = Astro.props;
 const speakers = Object.fromEntries(storyVoices(story).map(({ quote, person }) => [quote.id, person.name]));
 const sides = [...story.vote, BOTH];
 ---
-<section class="discussion" id="discussion" data-story={story.id} data-speakers={JSON.stringify(speakers)} data-sides={JSON.stringify(sides)} aria-labelledby="talk" data-pagefind-ignore>
+<section class="discussion hang" id="discussion" data-story={story.id} data-speakers={JSON.stringify(speakers)} data-sides={JSON.stringify(sides)} aria-labelledby="talk" data-pagefind-ignore>
   <h2 id="talk">Discussion</h2>
-  <p class="no-js">The discussion needs JavaScript.</p>
-  <div class="write needs-js"></div>
-  <div class="order" role="group" aria-label="Sort comments" hidden>
-    <button type="button" data-order="top" aria-pressed="true">Top</button>
-    <button type="button" data-order="new" aria-pressed="false">New</button>
+  <div>
+    <p class="no-js">The discussion needs JavaScript.</p>
+    <div class="write needs-js"></div>
+    <div class="order" role="group" aria-label="Sort comments" hidden>
+      <button type="button" data-order="top" aria-pressed="true">Top</button>
+      <button type="button" data-order="new" aria-pressed="false">New</button>
+    </div>
+    <p class="note" role="status" tabindex="-1"></p>
+    <ol class="thread"></ol>
+    <div class="foot"></div>
   </div>
-  <p class="note" role="status" tabindex="-1"></p>
-  <ol class="thread"></ol>
-  <div class="foot"></div>
 </section>
 
 <script>
@@ -30,14 +32,13 @@ const sides = [...story.vote, BOTH];
 
 <style>
   .discussion { scroll-margin-top: 4rem; }
-  h2 { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.375rem); line-height: 1.15; letter-spacing: -0.03em; font-weight: 800; }
+  h2 { font-size: var(--size-h2); line-height: 1.15; letter-spacing: -0.03em; font-weight: 800; }
   :global(html[data-js]) .no-js { display: none; }
   .order { display: flex; gap: 0.35rem; margin-top: 2rem; }
   .order[hidden] { display: none; }
-  .order button { padding: 0.35rem 1rem; border-radius: 2rem; font-weight: 650; font-size: 0.9375rem; color: var(--quiet); }
+  .order button { padding: 0.35rem 1rem; border-radius: 2rem; font-weight: 650; font-size: var(--size-small); color: var(--quiet); }
   .order button:hover { background: var(--wash); color: var(--ink); }
   .order button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
-  .write { margin-top: 1.1rem; }
   .thread { margin: 1rem 0 0; padding: 0; list-style: none; }
   /* The rest is added by the script, so these rules have to reach inside. */
   .discussion :global(ol) { margin: 0; padding: 0; list-style: none; }
@@ -45,13 +46,13 @@ const sides = [...story.vote, BOTH];
   .discussion :global(li:focus), .note:focus { outline: none; }
   .discussion :global(li:focus > .body) { background: var(--mark); box-shadow: 0 0 0 0.4rem var(--mark); border-radius: 0.1rem; }
   .discussion :global(li li) { margin-top: 1rem; padding-left: clamp(0.7rem, 2.5vw, 1.25rem); border-left: 2px solid var(--line); }
-  .discussion :global(.who) { display: flex; flex-wrap: wrap; gap: 0 0.75rem; font-size: 0.9375rem; overflow-wrap: anywhere; }
-  .discussion :global(time), .discussion :global(.gone), .discussion :global(.hint), .discussion :global(.liked-by), .discussion :global(.ask) { color: var(--quiet); font-size: 0.9375rem; }
-  .discussion :global(.body) { margin-top: 0.25rem; font-size: 1.0625rem; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
-  .discussion :global(.minds) { display: inline-block; margin-top: 0.5rem; padding: 0.1rem 0.7rem; background: var(--mark); border-radius: 2rem; font-size: 0.875rem; font-weight: 700; }
-  .discussion :global(.only-you) { margin-top: 0.3rem; font-size: 0.9375rem; font-weight: 600; }
+  .discussion :global(.who) { display: flex; flex-wrap: wrap; gap: 0 0.75rem; font-size: var(--size-small); overflow-wrap: anywhere; }
+  .discussion :global(time), .discussion :global(.gone), .discussion :global(.hint), .discussion :global(.liked-by), .discussion :global(.ask) { color: var(--quiet); font-size: var(--size-small); }
+  .discussion :global(.body) { margin-top: 0.25rem; font-size: var(--size-text); line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+  .discussion :global(.minds) { display: inline-block; margin-top: 0.5rem; padding: 0.1rem 0.7rem; background: var(--mark); border-radius: 2rem; font-size: var(--size-small); font-weight: 700; }
+  .discussion :global(.only-you) { margin-top: 0.3rem; font-size: var(--size-small); font-weight: 600; }
   .discussion :global(.choices) { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.1rem; margin-top: 0.35rem; }
-  .discussion :global(.choices button), .discussion :global(.plain) { padding: 0.3rem 0; color: var(--quiet); font-size: 0.9375rem; font-weight: 600; }
+  .discussion :global(.choices button), .discussion :global(.plain) { padding: 0.3rem 0; color: var(--quiet); font-size: var(--size-small); font-weight: 600; }
   .discussion :global(.choices button:hover), .discussion :global(.plain) { color: var(--ink); text-decoration: underline; text-underline-offset: 0.18em; }
   .discussion :global(.choices .like) { padding: 0.2rem 0.85rem; border: 1px solid var(--quiet); border-radius: 2rem; color: var(--ink); font-variant-numeric: tabular-nums; }
   .discussion :global(.choices .like[aria-pressed='true']) { background: var(--ink); border-color: var(--ink); color: var(--paper); }
@@ -59,7 +60,7 @@ const sides = [...story.vote, BOTH];
   .note:empty, .discussion :global(.problem:empty), .discussion :global(.about:empty) { display: none; }
   .discussion :global(li form) { margin-top: 0.75rem; }
   .discussion :global(label) { font-weight: 700; }
-  .discussion :global(.about) { font-size: 0.9375rem; }
+  .discussion :global(.about) { font-size: var(--size-small); }
   .discussion :global(textarea) { display: block; width: 100%; min-height: 6.5rem; margin-top: 0.5rem; padding: 0.7rem 0.9rem; font: inherit; color: var(--ink); background: var(--field); border: 2px solid var(--quiet); border-radius: 0.5rem; resize: vertical; }
   .discussion :global(textarea:focus-visible) { outline-offset: 0; }
   .discussion :global(.hint) { margin-top: 0.4rem; }

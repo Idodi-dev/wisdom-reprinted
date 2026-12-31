@@ -12,8 +12,7 @@ test('a draft shows the whole story and loads nothing', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Publish or reject it on GitHub' })).toBeVisible();
   // The voting choices are there to read, but do nothing.
-  await expect(page.locator('.stand button')).toHaveCount(3);
-  await expect(page.locator('.stand button').first()).toBeVisible();
+  await expect(page.locator('.stand button').filter({ visible: true })).toHaveCount(3);
   await expect(page.locator('.stand button').first()).toBeDisabled();
   // Every picture is really in the file.
   expect(await page.locator('img:visible').evaluateAll((all) => (all as HTMLImageElement[]).every((img) => img.src.startsWith('data:')))).toBe(true);
@@ -24,8 +23,8 @@ test('a draft shows the whole story and loads nothing', async ({ page }) => {
 
 test('a draft hides what cannot work in it', async ({ page }) => {
   await page.setContent(draft());
-  for (const name of ['Sign in', 'Search', 'Discuss this quote', 'Join the discussion']) await expect(page.getByRole('link', { name })).toHaveCount(0);
-  await expect(page.getByText('Is this quote relevant?').filter({ visible: true })).toHaveCount(0);
+  for (const name of ['Sign in', 'Search', 'Discuss this quote', 'Discussion']) await expect(page.getByRole('link', { name })).toHaveCount(0);
+  await expect(page.getByText('Relevant?').filter({ visible: true })).toHaveCount(0);
   await expect(page.getByRole('navigation', { name: 'Main' })).toHaveCount(0);
 });
 

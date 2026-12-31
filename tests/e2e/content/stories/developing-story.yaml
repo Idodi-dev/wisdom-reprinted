@@ -19,5 +19,7 @@ groups:
     replies:
       - { quote: overlap, link: Sample link note. }
       - { quote: protected, link: Sample link note. }
+oneSidedNote: The sample record leans toward the first choice. This second sentence only explains why.
 updates:
   - { "on": 2026-12-10, text: Sample update. }
+  - { "on": 2026-12-05, text: Older sample update. }

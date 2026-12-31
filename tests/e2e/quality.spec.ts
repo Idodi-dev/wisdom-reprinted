@@ -36,6 +36,19 @@ for (const path of paths) {
   });
 }
 
+for (const path of ['', 'stories/settled-story/']) {
+  test(`keeps to seven text sizes: /${path}`, async ({ page }) => {
+    await page.goto(path);
+    const sizes = await page.evaluate(() => {
+      const words = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, (node) => (node.textContent!.trim() && node.parentElement!.checkVisibility() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP));
+      const found = new Set<string>();
+      while (words.nextNode()) found.add(getComputedStyle(words.currentNode.parentElement!).fontSize);
+      return [...found];
+    });
+    expect(sizes.length, sizes.join(', ')).toBeLessThanOrEqual(7);
+  });
+}
+
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`no accessibility problems in search results in ${colorScheme} mode`, async ({ page }) => {
     await page.emulateMedia({ colorScheme });

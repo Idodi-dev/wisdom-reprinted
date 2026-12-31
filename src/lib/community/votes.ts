@@ -10,7 +10,7 @@ interface Tally {
 type Choice = boolean | null;
 
 const describe = ({ fits, total }: Tally) =>
-  total === 0 ? 'No votes yet' : `${fits} of ${total} ${total === 1 ? 'reader says' : 'readers say'} yes`;
+  total === 0 ? '' : `${fits} of ${total} ${total === 1 ? 'reader says' : 'readers say'} yes`;
 
 /** Connect one quote's buttons. Returns a function that fills in what the service knows. */
 function connect(area: HTMLElement, announce: (text: string) => void) {
@@ -55,7 +55,7 @@ function connect(area: HTMLElement, announce: (text: string) => void) {
         saved = tally!;
         savedChoice = choice;
       }
-      announce(`${wanted === null ? 'Vote removed' : 'Vote saved'}. ${describe(saved)}.`);
+      announce([wanted === null ? 'Vote removed' : 'Vote saved', describe(saved)].filter(Boolean).join('. ') + '.');
     } catch (error) {
       const { code, message } = error as CommunityError;
       if ((code === 'not_signed_in' || code === 'not_member') && wanted !== null) return signInFirst(wanted);

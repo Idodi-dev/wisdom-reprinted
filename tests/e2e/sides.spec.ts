@@ -69,7 +69,7 @@ test('the vote choices are not the names over the quotes', async ({ page }) => {
   await startService(page);
   await page.goto(story);
   await expect(stand(page).area.locator('.name')).toHaveText(['Choose the first', 'Choose the second', 'Both have a point']);
-  await expect(page.locator('.groups h3')).toHaveText(['One sample argument', 'Another argument']);
+  await expect(page.locator('.pair .name')).toHaveText(['One sample argument', 'Another argument']);
 });
 
 test('a visitor\'s side stays on their device until they join, then counts', async ({ page }) => {
@@ -127,6 +127,19 @@ test('the front page shows votes and comments only where there are some, with on
   await page.reload();
   await expect(card.locator('.tally')).toHaveText('10 votes');
   expect(service.calls.filter(({ name }) => name === 'story_pulse')).toHaveLength(1);
+});
+
+test('after the quotes a reader can vote again, and every vote box on the page follows', async ({ page }) => {
+  await startService(page);
+  await page.goto('stories/settled-story/');
+  const again = page.getByRole('region', { name: 'What do you think now?' });
+  await again.getByRole('button', { name: 'Choose the second' }).click();
+  await expect(stand(page).side(2)).toHaveAttribute('aria-pressed', 'true');
+  await expect(stand(page).area.locator('.answer')).toHaveCount(2);
+  // The quotes are right above this one, so it doesn't repeat them.
+  await expect(again.locator('.answer')).toHaveCount(0);
+  await stand(page).side(1).click();
+  await expect(again.getByRole('button', { name: 'Choose the first' })).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('a card without votes or comments leaves no gap for them', async ({ page }) => {

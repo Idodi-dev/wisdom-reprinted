@@ -6,7 +6,7 @@ import StoryPicture from './StoryPicture.astro';
 import When from './When.astro';
 import { community } from '../lib/community/config.ts';
 import type { Story } from '../lib/schema.ts';
-import { href } from '../lib/site.ts';
+import { href, lastUpdate } from '../lib/site.ts';
 
 /** A story in one sentence and one quote. The whole card is one link. */
 interface Props {
@@ -23,7 +23,7 @@ const quote = story.groups[side]!.replies[0]!.quote;
 <article class:list={{ lead }}>
   <div class="picture"><StoryPicture story={story} sizes={lead ? '(min-width: 58rem) 40rem, 100vw' : '(min-width: 66rem) 23rem, (min-width: 44rem) 35rem, 100vw'} first={lead} /></div>
   <div class="news">
-    <p class="dateline quiet"><span class="topic">{story.topic}</span><When story={story} /></p>
+    <p class="dateline quiet"><span class="topic">{story.topic}</span><When date={story.eventDate} updated={lastUpdate(story)} /></p>
     <h2 id={`story-${story.id}`}><a href={path}>{story.question}</a></h2>
     <p>{story.card}</p>
     {lead && <p><a class="main-button" href={path} aria-describedby={`story-${story.id}`}>Read the story</a></p>}

@@ -94,6 +94,15 @@ export function previewSides(stories: Story[], start: number, speakerOf: (quote:
   });
 }
 
+/** The day a story last changed, if it has. */
+export const lastUpdate = (story: Story) => story.updates.map(({ on }) => on).sort().at(-1);
+
+/** Both sides' quotes in turns: one from the first side, one from the second, and so on. */
+export function takeTurns<T>(sides: T[][]): { side: number; item: T }[] {
+  const rounds = Math.max(...sides.map((items) => items.length));
+  return Array.from({ length: rounds }, (_, i) => sides.flatMap((items, side) => (i < items.length ? [{ side: side + 1, item: items[i]! }] : []))).flat();
+}
+
 /** The name people know someone by: "Madison", but "Franklin D. Roosevelt", since two Roosevelts are quoted. */
 export function shortName(name: string): string {
   return name.endsWith('Roosevelt') ? name : name.split(' ').at(-1)!;
