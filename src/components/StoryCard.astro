@@ -38,7 +38,7 @@ const titled = { 'aria-describedby': `story-${story.id}` };
   </div>
   {community && (
     <div class="readers">
-      {lead ? <Stand story={story} level={3} /> : <div class="bar needs-js" data-pulse={story.id}><OpinionBar sides={story.vote} /></div>}
+      {lead ? <Stand story={story} level={3} answers /> : <div class="bar needs-js" data-pulse={story.id}><OpinionBar sides={story.vote} /></div>}
       <div class="top-comment" data-top={story.id} hidden>
         <h3>Top comment</h3>
         <a href={href(path)}><span class="words"></span></a>

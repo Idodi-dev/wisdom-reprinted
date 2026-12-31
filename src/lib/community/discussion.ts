@@ -322,7 +322,6 @@ function connect(area: HTMLElement) {
     main.scrollIntoView({ block: 'center' });
     main.querySelector('textarea')!.focus({ preventScroll: true });
   };
-  area.addEventListener('write', startWriting);
   for (const link of document.querySelectorAll<HTMLElement>('.discuss')) {
     link.addEventListener('click', (event) => {
       event.preventDefault();

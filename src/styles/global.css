@@ -19,7 +19,18 @@
   --sans: 'Public Sans Variable', system-ui, sans-serif;
   --serif: 'Source Serif 4 Variable', Georgia, serif;
   --measure: 68ch;
+  /* Six sizes for everything a reader reads: small print, text, large text, and three headings. */
+  --size-small: 0.9375rem;
+  --size-text: 1.0625rem;
+  --size-large: 1.25rem;
+  --size-h3: clamp(1.375rem, 1.25rem + 0.6vw, 1.625rem);
+  --size-h2: clamp(1.75rem, 1.4rem + 1.4vw, 2.375rem);
+  --size-h1: clamp(2.125rem, 1.3rem + 3.7vw, 4.125rem);
 }
+/* The color of the side something belongs to. */
+.on1 { --side: var(--side1); }
+.on2 { --side: var(--side2); }
+.on3 { --side: var(--side3); }
 :root[data-theme='light'] { color-scheme: light; }
 :root[data-theme='dark'] { color-scheme: dark; }
 
@@ -29,7 +40,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 400 1.0625rem/1.6 var(--sans);
+  font: 400 var(--size-text)/1.6 var(--sans);
   overflow-wrap: break-word;
 }
 h1, h2, h3, h4, h5, p, ul, blockquote { margin: 0; }
@@ -57,6 +68,6 @@ footer p { max-width: 36rem; margin-inline: auto; text-wrap: balance; }
 /* Most counts and votes arrive after the page does. Without JavaScript there is nothing to wait for. */
 html:not([data-js]) .needs-js { display: none !important; }
 
-.quiet { color: var(--quiet); font-size: 0.9375rem; }
+.quiet { color: var(--quiet); font-size: var(--size-small); }
 .dateline { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.9375rem; }
 .topic { font-weight: 700; }

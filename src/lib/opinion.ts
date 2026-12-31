@@ -10,6 +10,25 @@ export interface Totals {
   both: number;
 }
 
+/** With fewer votes than this, percentages say nothing about readers, so they stay hidden. */
+export const SHOW_RESULTS_AT = 10;
+
+/** A quote shown in reply to a vote. Without one, the page says that this side has none. */
+export interface Answer {
+  label: string;
+  side: Side;
+  quote?: string;
+}
+/** One quote that agrees with a vote and one that doesn't. The editors put the best one for this first in each group. */
+export function answersTo(vote: Side, groups: { heading: string; replies: { quote: string }[] }[]): Answer[] {
+  const first = (side: Side) => groups[side - 1]?.replies[0]?.quote;
+  if (vote === 3) {
+    return groups[2] ? [{ label: 'Matches your vote', side: 3, quote: first(3) }] : groups.map(({ heading }, i) => ({ label: heading, side: (i + 1) as Side, quote: first((i + 1) as Side) }));
+  }
+  const other = vote === 1 ? 2 : 1;
+  return [{ label: 'Matches your vote', side: vote, quote: first(vote) }, { label: 'The other side', side: other, quote: first(other) }];
+}
+
 /** Whole percentages for side 1, side 2 and the middle, which always add up to 100. */
 export function shares({ side1, side2, both }: Totals): [number, number, number] {
   const total = side1 + side2 + both;

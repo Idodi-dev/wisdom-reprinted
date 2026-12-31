@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { answerFor, bestMatches, matchVoices, shares, type Match, type StoryVoices } from '../../src/lib/opinion.ts';
+import { answerFor, answersTo, bestMatches, matchVoices, shares, type Match, type StoryVoices } from '../../src/lib/opinion.ts';
 import { ago, listNames, shortName } from '../../src/lib/site.ts';
 import { buildThread, type Comment } from '../../src/lib/thread.ts';
 
@@ -11,6 +11,22 @@ describe('percentages', () => {
     for (let a = 0; a < 9; a++) for (let b = 0; b < 9; b++) for (let c = 1; c < 9; c++) {
       expect(shares({ side1: a, side2: b, both: c }).reduce((x, y) => x + y)).toBe(100);
     }
+  });
+});
+
+describe('the quotes that answer a vote', () => {
+  const group = (heading: string, ...quotes: string[]) => ({ heading, replies: quotes.map((quote) => ({ quote })) });
+  const two = [group('Power is safe', 'a1', 'a2'), group('Power corrupts', 'b1')];
+  test('one that agrees, then one from the other side', () => {
+    expect(answersTo(1, two)).toEqual([{ label: 'Matches your vote', side: 1, quote: 'a1' }, { label: 'The other side', side: 2, quote: 'b1' }]);
+    expect(answersTo(2, [...two, group('It depends', 'c1')])).toEqual([{ label: 'Matches your vote', side: 2, quote: 'b1' }, { label: 'The other side', side: 1, quote: 'a1' }]);
+  });
+  test('"both have a point" gets one that weighs both, or one from each side under its own name', () => {
+    expect(answersTo(3, [...two, group('It depends', 'c1')])).toEqual([{ label: 'Matches your vote', side: 3, quote: 'c1' }]);
+    expect(answersTo(3, two)).toEqual([{ label: 'Power is safe', side: 1, quote: 'a1' }, { label: 'Power corrupts', side: 2, quote: 'b1' }]);
+  });
+  test('a side nobody spoke for has no quote', () => {
+    expect(answersTo(2, two.slice(0, 1))).toEqual([{ label: 'Matches your vote', side: 2, quote: undefined }, { label: 'The other side', side: 1, quote: 'a1' }]);
   });
 });
 

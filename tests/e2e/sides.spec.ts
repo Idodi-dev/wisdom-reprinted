@@ -8,33 +8,61 @@ const stand = (page: Page, id = 'settled-story') => {
   return { area, side: (n: 1 | 2 | 3) => area.locator(`button[data-side="${n}"]`), tally: area.locator('.tally') };
 };
 
-test('a story shows where readers stand, and a member\'s vote moves it', async ({ page }) => {
+test('the tenth vote brings out the results, and nothing shows before it', async ({ page }) => {
   const service = await startService(page, { name: 'Anna', totals: { 'settled-story': [5, 3, 1] } });
   await signedIn(page);
   await page.goto(story);
   const { area, side, tally } = stand(page);
-  await expect(tally).toHaveText('9 votes');
-  await expect(side(1)).toHaveText(/Choose the first\s+56%/);
+  await expect(area).toContainText('Be one of the first to vote.');
+  await expect(tally).toBeHidden();
+  await expect(side(1)).toHaveText(/^Choose the first\s*$/);
   await side(2).click();
   await expect(tally).toHaveText('10 votes');
+  await expect(side(1)).toHaveText(/Choose the first\s+50%/);
   await expect(side(2)).toHaveText(/40%/);
   await expect(side(2)).toHaveAttribute('aria-pressed', 'true');
-  // The reader learns right away whose words are on their side.
-  await expect(area).toContainText('Quotes that match your vote: Madison and Voice, under "Another argument".');
-  await expect(area.getByRole('link', { name: 'Another argument' })).toHaveAttribute('href', '/wisdom-reprinted/stories/settled-story/#side-2');
+  await expect(area.getByText('Results show after 10 votes.')).toBeHidden();
   await side(2).click();
-  await expect(tally).toHaveText('9 votes');
+  await expect(tally).toBeHidden();
+  await expect(side(1)).toHaveText(/^Choose the first\s*$/);
   await expect(side(2)).toHaveAttribute('aria-pressed', 'false');
   await expect.poll(() => service.sides).toEqual({});
 });
 
-test('"Add a comment" goes straight to the comment box, which knows the vote', async ({ page }) => {
+test('a member who votes early learns when the results show', async ({ page }) => {
   await startService(page, { name: 'Anna' });
   await signedIn(page);
   await page.goto(story);
   await stand(page).side(1).click();
-  await stand(page).area.getByRole('button', { name: 'Add a comment' }).click();
-  await expect(page.getByRole('textbox', { name: 'You voted "Choose the first". Why?' })).toBeFocused();
+  await expect(stand(page).area.getByText('Results show after 10 votes.')).toBeVisible();
+  await expect(stand(page).area.getByText('Be one of the first')).toBeHidden();
+});
+
+test('a vote is answered with one quote that agrees and one that does not', async ({ page }) => {
+  await startService(page);
+  await page.goto(story);
+  const { area, side } = stand(page);
+  const answers = area.locator('.answer');
+  await expect(answers).toHaveCount(0);
+  await side(2).click();
+  await expect(answers).toHaveText([/^\s*Matches your vote\s*“\.\.\.right here\. A last sentence”\s*James Madison, 1788\s*$/, /^\s*The other side\s*“The key sentence sits in the middle—right here\.”\s*James Madison, 1788\s*$/]);
+  await expect(answers.first().getByRole('link', { name: 'James Madison, 1788' })).toHaveAttribute('href', '/wisdom-reprinted/stories/settled-story/#r-overlap');
+  await side(1).click();
+  await expect(answers.first()).toContainText('The key sentence');
+  await expect(answers.last()).toContainText('A last sentence');
+  // Nobody here weighs both sides, so the reader gets one quote from each.
+  await side(3).click();
+  await expect(answers).toHaveText([/^\s*One sample argument/, /^\s*Another argument/]);
+  await side(3).click();
+  await expect(answers).toHaveCount(0);
+});
+
+test('the comment box asks a voter why', async ({ page }) => {
+  await startService(page);
+  await page.goto(story);
+  await expect(page.getByRole('textbox', { name: 'Add a comment' })).toBeVisible();
+  await stand(page).side(1).click();
+  await expect(page.getByRole('textbox', { name: 'You voted "Choose the first". Why?' })).toBeVisible();
 });
 
 test('the vote choices are not the names over the quotes', async ({ page }) => {
@@ -45,11 +73,11 @@ test('the vote choices are not the names over the quotes', async ({ page }) => {
 });
 
 test('a visitor\'s side stays on their device until they join, then counts', async ({ page }) => {
-  const service = await startService(page, { totals: { 'settled-story': [1, 0, 0] } });
+  const service = await startService(page, { totals: { 'settled-story': [9, 0, 0] } });
   await page.goto(story);
   await stand(page).side(3).click();
-  await expect(stand(page).area).toContainText('Your vote is saved on this device.');
-  await expect(stand(page).tally).toHaveText('1 vote');
+  await expect(stand(page).area).toContainText('Sign in to add your vote to the count.');
+  await expect(stand(page).tally).toBeHidden();
   expect(service.calls.some(({ name }) => name === 'pick_side')).toBe(false);
   await page.reload();
   await expect(stand(page).side(3)).toHaveAttribute('aria-pressed', 'true');
@@ -61,7 +89,8 @@ test('a visitor\'s side stays on their device until they join, then counts', asy
   await page.getByLabel("I'm 13 or older").check();
   await page.getByRole('button', { name: 'Join' }).click();
   await expect(page).toHaveURL(/stories\/settled-story\/#stand-settled-story$/);
-  await expect(stand(page).tally).toHaveText('2 votes');
+  await expect(stand(page).tally).toHaveText('10 votes');
+  await expect(stand(page).area).not.toContainText('Sign in');
   await expect(stand(page).side(3)).toHaveAttribute('aria-pressed', 'true');
   expect(service.sides).toEqual({ 'settled-story': 3 });
   expect(await page.evaluate(() => localStorage.getItem('wisdom-sides'))).toBeNull();
@@ -157,8 +186,8 @@ test('a member sees what their comments did and who answered', async ({ page }) 
 
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`voting has no accessibility problems in ${colorScheme} mode`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme });
-    await startService(page, { totals: { 'settled-story': [3, 1, 1], 'developing-story': [1, 4, 2] }, top: { 'settled-story': { id: 7, name: 'Ben', body: 'Good.', likes: 4 } } });
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    await startService(page, { totals: { 'settled-story': [6, 3, 1], 'developing-story': [1, 4, 2] }, top: { 'settled-story': { id: 7, name: 'Ben', body: 'Good.', likes: 4 } } });
     for (const [path, id] of [['', 'developing-story'], ['your-matches/', 'settled-story']] as const) {
       await page.goto(path);
       await stand(page, id).side(1).click();
