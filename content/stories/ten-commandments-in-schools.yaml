@@ -7,7 +7,7 @@ vote:
   - Require the display
   - Don't require the display
 eventDate: 2026-12-14
-checkedOn: 2026-12-29
+checkedOn: 2027-01-01
 status: developing
 summary: >-
   On December 14, 2026, the Supreme Court declined to hear three cases about laws in Texas
@@ -46,9 +46,11 @@ background:
   - heading: What happens next
     text: >-
       Other cases could still reach the Supreme Court. A judge blocked a similar law in
-      some Arkansas school districts, and an appeals court is reviewing that decision. Alabama's law takes
-      effect on January 1. The next Texas attorney general has said he will not defend
-      his state's law.
+      some Arkansas school districts, and an appeals court is reviewing that decision. In
+      Alabama, a requirement to display them began on January 1: in history classrooms for
+      grades five through 12, and in a common area such as a cafeteria. Schools may use
+      donated posters or money. The next Texas attorney general has said he will not
+      defend his state's law.
 sources:
   - name: "Texas Legislature: the text of Senate Bill 10"
     url: https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00010F.htm
@@ -64,6 +66,12 @@ sources:
     kind: news
   - name: "NPR: report on the decision"
     url: https://www.npr.org/2026/12/14/nx-s1-6078503/supreme-court-texas-ten-commandments
+    kind: news
+  - name: "WBMA News: Alabama's display requirement"
+    url: https://abc3340.com/newsletter-daily/alabama-schools-to-display-ten-commandments-posters-beginning-in-january
+    kind: news
+  - name: "WECT and WAFF: Alabama's law"
+    url: https://www.wect.com/2026/08/05/this-state-is-now-requiring-ten-commandments-be-displayed-history-classrooms/
     kind: news
 groups:
   - heading: Religion supports good citizens
@@ -113,4 +121,6 @@ groups:
           Is school the right place for this, or is home? Kennedy asked people to
           respect the court and also to take their faith more seriously. This time
           the court has let the displays stay without ruling on them.
-updates: []
+updates:
+  - on: 2027-01-01
+    text: Alabama's requirement to display the Ten Commandments began on January 1.
