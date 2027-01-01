@@ -22,3 +22,5 @@ The "What was happening then" notes come mostly from the quoted documents themse
 | Franklin, the poor | Printed in the London Chronicle in 1766; checked December 29, 2026 | [Project Gutenberg, note before the essay](https://www.gutenberg.org/ebooks/40236) |
 | Franklin, salaries | The Convention postponed his idea without debate; checked December 30, 2026 | [Notes of the Convention, June 2](https://avalon.law.yale.edu/18th_century/debates_602.asp) |
 | Franklin, salaries | The Constitution pays the president; checked December 30, 2026 | [National Archives: the Constitution](https://www.archives.gov/founding-docs/constitution-transcript) |
+| Lincoln, 1851 letter | John D. Johnston was his stepbrother; checked January 1, 2027 | [National Park Service: Sarah Bush Johnston Lincoln](https://www.nps.gov/liho/historyculture/sarabush.htm) |
+| Franklin, the sick | He wrote in the newspapers for the hospital, and the Assembly added money once donors gave enough; checked January 1, 2027 | [Franklin's Autobiography](https://www.gutenberg.org/cache/epub/20203/pg20203.txt) |
