@@ -1,0 +1,129 @@
+topic: Society
+question: Should health coverage require work?
+card: >-
+  A 2025 law now requires many adults on Medicaid, the health program for people with low
+  incomes, to work, study or volunteer.
+vote:
+  - Require work
+  - Don't require work
+eventDate: 2027-01-01
+checkedOn: 2027-01-01
+status: developing
+summary: >-
+  On January 1, 2027, new work rules took effect for many adults on Medicaid, the
+  government health program for people with low incomes. Those covered by the rules must
+  work, volunteer or take part in job programs for 80 hours a month, attend school at least
+  half-time, or earn a set amount, unless they are exempt. A 2025 law signed by President
+  Trump requires it. More than half of the states plan to wait until July before turning
+  away or removing anyone for falling short.
+picture:
+  alt: "A large concrete office building with rows of deep-set windows"
+  caption: "The headquarters of the Department of Health and Human Services in Washington, which oversees Medicaid."
+  credit: "Carol M. Highsmith, Library of Congress, public domain"
+  sourceName: Library of Congress
+  sourceUrl: "https://www.loc.gov/item/2013634632/"
+background:
+  - heading: Who the rules cover
+    text: >-
+      A law known as the Affordable Care Act let states open Medicaid to more adults with low
+      incomes. The new rules mostly apply to those adults, aged 19 to 64. Forty-three
+      states and Washington, D.C., cover people in groups that must follow them.
+  - heading: What people must do
+    text: >-
+      People can meet the rule through work, community service, a work program, schooling,
+      or a mix. Earning at least $580 a month also counts. States check when someone applies
+      and again at renewal. If a state can't confirm it, the person gets 30 days to show
+      they qualify. Otherwise they can be turned down or removed, and may apply again.
+  - heading: Who is exempt
+    text: >-
+      Exempt groups include pregnant women, parents of children 13 and under, people in
+      drug or alcohol treatment, and those considered "medically frail," meaning too ill or
+      disabled in certain ways. Two federal judges, in October and December, struck down
+      parts of how the administration had defined or checked that last group.
+  - heading: What each side says
+    text: >-
+      Supporters, such as Representative Brett Guthrie, the Kentucky Republican who leads
+      the House Energy and Commerce Committee, say able-bodied adults should work,
+      volunteer, study or give care in return for free coverage, and that this protects the
+      program for the most vulnerable. Critics say people who qualify will lose coverage
+      over paperwork. The Congressional Budget Office, which estimates costs for Congress,
+      projected that the rules would leave 5.3 million more people uninsured by 2034.
+  - heading: What happens next
+    text: >-
+      The administration lets states hold off on denying or ending coverage through June.
+      They still have to ask people whether they meet the rules. Nineteen states and
+      Washington, D.C., have asked for more time than that. Montana, Nebraska and Iowa
+      started early, in 2026.
+sources:
+  - name: "Medicaid.gov: what Medicaid is"
+    url: https://www.medicaid.gov/medicaid
+    kind: official
+  - name: "U.S. Congress: the 2025 law, section 71119"
+    url: https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm
+    kind: official
+  - name: "Centers for Medicare and Medicaid Services: the rule explained"
+    url: https://www.cms.gov/newsroom/fact-sheets/medicaid-community-engagement-requirement-certain-individuals-interim-final-rule-comment-period-cms
+    kind: official
+  - name: "House Energy and Commerce Committee: Chairman Guthrie's statement"
+    url: https://energycommerce.house.gov/posts/chairman-guthrie-supports-cms-rulemaking-on-commonsense-medicaid-community-engagement-requirements
+    kind: official
+  - name: "NBC News: states delaying enforcement"
+    url: https://www.nbcnews.com/health/health-care/medicaid-work-requirements-26-states-are-delaying-enforcement-new-rule-rcna613513
+    kind: news
+  - name: "Ballotpedia News: where states stand"
+    url: https://news.ballotpedia.org/2026/12/08/most-states-subject-to-medicaid-work-requirements-plan-to-delay-enforcement/
+    kind: news
+  - name: "National Law Review: the two court rulings"
+    url: https://natlawreview.com/article/medicaid-work-requirements-second-federal-court-strikes-down-key-parts-cmss
+    kind: news
+  - name: "Healthcare Dive: the budget office estimate"
+    url: https://www.healthcaredive.com/news/Breaking-down-uninsured-numbers-under-Trumps-spending-law/877505/
+    kind: news
+groups:
+  - heading: Help should ask for work
+    replies:
+      - quote: franklin-leading-out-of-poverty
+        link: >-
+          Can help that asks nothing leave people worse off? Franklin thought so, and
+          supporters of work rules raise a similar worry. He was writing about tax-funded
+          aid to the poor in England, not health care, and in harsh terms.
+      - quote: lincoln-dollar-for-dollar
+        link: >-
+          Should help be tied to effort? Lincoln offered money only alongside work,
+          believing a bare handout would not solve the problem. He was dealing with one
+          man he knew well, which a state office is not.
+      - quote: roosevelt-relief-narcotic
+        link: >-
+          Does support without work harm the person who gets it? Roosevelt said it
+          could. His answer was for government to provide jobs, and this passage is about
+          relief payments, not medical care.
+  - heading: Care should come first
+    replies:
+      - quote: roosevelt-medical-care
+        link: >-
+          Is medical care something everyone should be able to count on? Roosevelt
+          counted it among the basics of a free life. Today's dispute is whether working
+          can be asked in return.
+      - quote: franklin-sick-deserving-or-not
+        link: >-
+          Should the sick have to prove they deserve help? Franklin said care should
+          reach the deserving and undeserving alike. He was far tougher on other aid to
+          the poor, as his quote on the other side shows.
+      - quote: roosevelt-sickness-insurance
+        link: >-
+          Who should carry the cost when people fall ill or lose work? Roosevelt wanted
+          insurance that many would pay into. That differs from Medicaid, which is paid
+          for with taxes, but the worry about leaving people uncovered is shared.
+  - heading: Weigh both sides
+    replies:
+      - quote: jefferson-poor-and-vagabonds
+        link: >-
+          Can a society care for people and expect work too? Jefferson described a system
+          that supported those unable to work, including the sick, and made others labor
+          for their keep. The hard part is still deciding who is which.
+      - quote: lincoln-what-government-is-for
+        link: >-
+          When should government step in? Lincoln said it should do what people cannot do
+          well enough for themselves. Today's two sides disagree about where health
+          coverage falls.
+updates: []
